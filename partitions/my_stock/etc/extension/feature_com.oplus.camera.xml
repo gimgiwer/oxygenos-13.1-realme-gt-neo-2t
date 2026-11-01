@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extend_features>
+    <!-- Realme Street Photography Mode & Focal Lengths (16mm, 24mm, 50mm, 120mm) -->
+    <app_feature name="com.oplus.camera.feature.street"/>
+    <!-- Dual-View Video (Simultaneous Front + Rear Video Recording) -->
+    <app_feature name="com.oplus.camera.feature.multi_video"/>
+    <!-- Double Exposure Mode -->
+    <app_feature name="com.oplus.camera.feature.double_exposure"/>
+    <!-- Professional Night Mode -->
+    <app_feature name="com.oplus.camera.feature.night_pro"/>
+    <!-- Long Exposure -->
+    <app_feature name="com.oplus.camera.feature.long_exposure"/>
+    <!-- Super Text Recognition -->
+    <app_feature name="com.oplus.camera.feature.super_text"/>
+    <!-- Cinematic Movie Mode -->
+    <app_feature name="com.oplus.camera.feature.movie"/>
+    <!-- Tilt-Shift Mode -->
+    <app_feature name="com.oplus.camera.feature.tilt.shift"/>
+    <!-- RAW Capture -->
+    <app_feature name="com.oplus.camera.feature.raw"/>
+    <!-- High Resolution 64MP Ultra HD (Native OmniVision OV64B) -->
+    <app_feature name="com.oplus.camera.feature.high_resolution"/>
+    <!-- Kodak & Film Simulation LUT Filters -->
+    <app_feature name="com.oplus.camera.feature.filter"/>
+</extend_features>

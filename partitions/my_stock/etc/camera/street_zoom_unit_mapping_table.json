@@ -1,0 +1,182 @@
+[
+  {
+    "ratio": "0.6",
+    "focal_length": "16"
+  },
+  {
+    "ratio": "0.7",
+    "focal_length": "18"
+  },
+  {
+    "ratio": "0.8",
+    "focal_length": "20"
+  },
+  {
+    "ratio": "0.9",
+    "focal_length": "22"
+  },
+  {
+    "ratio": "1.0",
+    "focal_length": "24"
+  },
+  {
+    "ratio": "1.1",
+    "focal_length": "27"
+  },
+  {
+    "ratio": "1.2",
+    "focal_length": "29"
+  },
+  {
+    "ratio": "1.3",
+    "focal_length": "32"
+  },
+  {
+    "ratio": "1.4",
+    "focal_length": "34"
+  },
+  {
+    "ratio": "1.5",
+    "focal_length": "37"
+  },
+  {
+    "ratio": "1.6",
+    "focal_length": "40"
+  },
+  {
+    "ratio": "1.7",
+    "focal_length": "42"
+  },
+  {
+    "ratio": "1.8",
+    "focal_length": "45"
+  },
+  {
+    "ratio": "1.9",
+    "focal_length": "47"
+  },
+  {
+    "ratio": "2.0",
+    "focal_length": "50"
+  },
+  {
+    "ratio": "2.1",
+    "focal_length": "52"
+  },
+  {
+    "ratio": "2.2",
+    "focal_length": "55"
+  },
+  {
+    "ratio": "2.3",
+    "focal_length": "57"
+  },
+  {
+    "ratio": "2.4",
+    "focal_length": "59"
+  },
+  {
+    "ratio": "2.5",
+    "focal_length": "62"
+  },
+  {
+    "ratio": "2.6",
+    "focal_length": "64"
+  },
+  {
+    "ratio": "2.7",
+    "focal_length": "66"
+  },
+  {
+    "ratio": "2.8",
+    "focal_length": "69"
+  },
+  {
+    "ratio": "2.9",
+    "focal_length": "71"
+  },
+  {
+    "ratio": "3.0",
+    "focal_length": "73"
+  },
+  {
+    "ratio": "3.1",
+    "focal_length": "76"
+  },
+  {
+    "ratio": "3.2",
+    "focal_length": "78"
+  },
+  {
+    "ratio": "3.3",
+    "focal_length": "80"
+  },
+  {
+    "ratio": "3.4",
+    "focal_length": "83"
+  },
+  {
+    "ratio": "3.5",
+    "focal_length": "85"
+  },
+  {
+    "ratio": "3.6",
+    "focal_length": "87"
+  },
+  {
+    "ratio": "3.7",
+    "focal_length": "90"
+  },
+  {
+    "ratio": "3.8",
+    "focal_length": "92"
+  },
+  {
+    "ratio": "3.9",
+    "focal_length": "94"
+  },
+  {
+    "ratio": "4.0",
+    "focal_length": "97"
+  },
+  {
+    "ratio": "4.1",
+    "focal_length": "99"
+  },
+  {
+    "ratio": "4.2",
+    "focal_length": "101"
+  },
+  {
+    "ratio": "4.3",
+    "focal_length": "104"
+  },
+  {
+    "ratio": "4.4",
+    "focal_length": "106"
+  },
+  {
+    "ratio": "4.5",
+    "focal_length": "108"
+  },
+  {
+    "ratio": "4.6",
+    "focal_length": "111"
+  },
+  {
+    "ratio": "4.7",
+    "focal_length": "113"
+  },
+  {
+    "ratio": "4.8",
+    "focal_length": "115"
+  },
+  {
+    "ratio": "4.9",
+    "focal_length": "118"
+  },
+  {
+    "ratio": "5.0",
+    "focal_length": "120"
+  }
+]

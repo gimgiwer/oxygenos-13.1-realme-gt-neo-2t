@@ -1,0 +1,695 @@
+[
+  {
+    "CityTag": ["agra","安哥拉"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-earth.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["beijing","beijingshi","北京","北京市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-glazed-tile.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["changsha", "changshashi","长沙","长沙市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["chengdu", "chengdushi","成都","成都市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["chongqing","chongqingshi","重庆","重庆市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-3dcity.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["florence","firenze","toscana", "tuscany","scandicci","florence","佛罗伦萨","托斯卡纳","托斯卡纳大区","斯坎迪奇镇"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-earth.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["gansu","lanzhoushi","甘肃","甘肃省","兰州","兰州市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-desert.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["goa","果阿","果阿邦"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-lake.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["guangzhou","guangzhoushi","广州","广州市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-old-times.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["guizhou","guiyang","guiyangshi","贵阳","贵阳市","贵州","贵州省"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["guilin","guilinshi","桂林","桂林市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-azure-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["hainan", "haikoushi","海南","海南省","海口","海口市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-beach.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["hangzhou","hangzhoushi","杭州","杭州市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-quietly-ele.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["jaipur","斋浦尔"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-earth.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["kyoto", "kyôto","京都","京都市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-japan.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["ma'an","maan","马安","马安镇"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-earth.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["milan" , "milano", "lombardia", "lombardy","米兰","伦巴第","伦巴第大区"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-earth.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["nanjing","nanjingshi","南京","南京市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["qinghai", "xiningshi","青海","青海省","西宁","西宁市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-blue-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["shanghai","shanghaishi","上海","上海市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-3dcity.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["suzhou","suzhoushi","苏州","苏州市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-azure-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["thailand","泰国","ประเทศไทย"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-lake.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["tianjin","tianjinshi","天津","天津市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-old-times.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["tokyo", "tôkyô","东京","东京市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-japan.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["udaipur","乌代布尔"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-lake.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["venice", "venezia","metropolitancityofvenice","cittãmetropolitanadivenezia","veneto","威尼斯","威尼斯大都会","威尼托"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-lake.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["wuhan","wuhanshi","武汉","武汉市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["xi'an", "xianshi","xian","西安","西安市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-crisp-fall.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["xiamen", "xiamenshi","厦门","厦门市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["xinjianguygurzizhiqu", "xinjiang", "akesudiqu" , "hamishi" , "bayingolinmongolautonomousprefecture","新疆维吾尔自治区","新疆","阿克苏地区","哈密","哈密市","巴音郭楞蒙古自治州"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["xizangzizhiqu","xizang","lhasa","tibet","西藏自治区","西藏","拉萨","拉萨市","lasashi"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "domestic",
+    "Value": ["gt-blue-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Kolkata"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Mumbai"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-3dcity.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Bikaner"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Jaisalmer","kishanghat"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["New Delhi","newdelhi","新德里"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Lyon"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Marseille"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-blue-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["paris", "île-de-france","巴黎","巴黎市","法国"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Warsaw","warszawa"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Cracow","kraków"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Sopot"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Madrid","马德里","马德里市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Barcelona","巴萨罗那","巴萨罗那市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-desert.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Sevilla","塞维利亚"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-blue-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["rome", "roma","罗马"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Palermo","巴勒莫"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-desert.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Florence","firenze","佛罗伦萨"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Berlin","柏林"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Köln","科隆","bergheim"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["München","慕尼黑","muenchen"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-desert.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Moscow","moskva","莫斯科","москва"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["St. Petersburg","gatchinskydistrict","sankt-peterburg","санкт-петербург"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-old-times.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Novosibirsk","novosibirsk","новосибирск"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Cairo","marouf","开罗","addawawin","qasrelnil","ismailia","محافظة القاهرة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Giza","thaneyah","الجيزة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Alexandria","emberouzwamoharrambeik","ezbetsaad","الإسكندرية"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-old-times.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Oran","ولاية وهران"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-beach.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Alger","sidim'hamed","kouba","Algiers"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-3dcity.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Constantine","constantine","ولاية قسنطينة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Baghdad","baghdad","karkh","بغداد محافظة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-blue-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Mosul","Nineveh","نينوى محافظة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Basra","basrah","البصرة محافظة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Dubai","دبي"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Abu Dhabi","abudhabi","أبو ظبي"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Sharjah","إمارة الشارقة"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Saigon","tânphú","quận1","phố Hồ"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Hanoi","đốngđa","Hà Nội"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-crisp-fall.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Halong","thànhphốhạlong","Quảng Ninh"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-beach.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Bangkok","krungthepmahanakhon","曼谷","Krung","กรุงเทพมหานคร"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Chiang Mai","tambonsopmaekha","amphoemueangchiangmai","เชียงใหม่"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Pattaya","芭堤雅","muangpattaya","芭達雅","Chon Buri","ชลบุรี"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-blue-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Phuket","Phuket","tambonkathu","ภูเก็ต"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Chiang Rai","amphoemueangchiangrai","เชียงราย"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Manado","tikala","kecamatantuminting","mapanget","Sulawesi","Maluku"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-azure-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Jakarta","kecamatancakung","kecamatantebet","kecamatansetiabudi","kecamatanmenteng"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Flores","elar","wewaria","kecamatanendetengah","Tenggara"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Waisai","瓦伊赛","瓦伊賽","Papua"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-quietly-ele.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Bali","busungbiu","kecamatanabang"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-beach.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Kuala Lumpur","kualalumpur"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-3dcity.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Malacca","melaka"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Penang","georgetown","Pulau Pinang"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-crisp-fall.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Sabah","kotakinabal","kinabatangan","基纳巴唐岸"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Pahang","kuantan"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Baguio","baguio"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-azure-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Manila","quezoncity"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Cebu","cebucity","宿霧市"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-coco-grove.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Davao","davaocit","davaocity"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-crisp-fall.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Quezon"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-desert.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Sunamganj","sunamganjdistrict","সুনামগঞ্জ"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-azure-water.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Saintmartin","cox'sbazardistrict","马里戈特","marigot","collectivitédesaint-martin","Saint-Martin","কক্সবাজারজেলা"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-after-glow.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Rangamati","রাঙামাটি","兰加马蒂"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-quietly-ele.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Cox' s Bazar","cox'sbazar","科克斯巴扎尔","কক্সবাজার"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-beach.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Dhaka","ঢাকা"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-24hour-city.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Karachi"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-beach.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Lahore"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-steaming.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Islamabad"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-crisp-fall.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Multan"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-glazed-tile.cube.rgb.bin"]
+  },
+  {
+    "CityTag": ["Peshawar"],
+    "Type": "String",
+    "Count": "1",
+    "Locality": "overseas",
+    "Value": ["gt-mountainous.cube.rgb.bin"]
+  }
+]
