@@ -1,0 +1,67 @@
+{
+  "system_fonts": [
+    {
+      "name": "Geist-Regular.ttf",
+      "family": "sans-serif",
+      "weight": 400
+    },
+    {
+      "name": "Geist-Italic.ttf",
+      "family": "sans-serif",
+      "weight": 400,
+      "style": "italic"
+    },
+    {
+      "name": "Geist-VariableFont_wght.ttf",
+      "family": "sans-serif",
+      "variable": true
+    },
+    {
+      "name": "Geist-Italic-VariableFont_wght.ttf",
+      "family": "sans-serif",
+      "variable": true,
+      "style": "italic"
+    },
+    {
+      "name": "JetBrainsMonoNerdFont-Regular.ttf",
+      "family": "monospace",
+      "weight": 400
+    },
+    {
+      "name": "JetBrainsMonoNerdFont-Bold.ttf",
+      "family": "monospace",
+      "weight": 700
+    },
+    {
+      "name": "SourceSerif4-Regular.ttf",
+      "family": "serif",
+      "weight": 400
+    },
+    {
+      "name": "SourceSerif4-Italic.ttf",
+      "family": "serif",
+      "weight": 400,
+      "style": "italic"
+    },
+    {
+      "name": "SourceSerif4-Bold.ttf",
+      "family": "serif",
+      "weight": 700
+    },
+    {
+      "name": "SourceSerif4-BoldItalic.ttf",
+      "family": "serif",
+      "weight": 700,
+      "style": "italic"
+    },
+    {
+      "name": "NotoColorEmoji.ttf",
+      "family": "emoji",
+      "source": "Apple Color Emoji (iOS 16.4+ Unicode 15.0)",
+      "features": [
+        "flags",
+        "skintones"
+      ]
+    }
+  ]
+}

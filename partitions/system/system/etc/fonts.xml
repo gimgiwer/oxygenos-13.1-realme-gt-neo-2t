@@ -1,395 +1,730 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-    WARNING: Parsing of this file by third-party apps is not supported. The
-    file, and the font files it refers to, will be renamed and/or moved out
-    from their respective location in the next Android release, and/or the
-    format or syntax of the file may change significantly. If you parse this
-    file for information about system fonts, do it at your own risk. Your
-    application will almost certainly break with the next major Android
-    release.
-
-    In this file, all fonts without names are added to the default list.
-    Fonts are chosen based on a match: full BCP-47 language tag including
-    script, then just language, and finally order (the first font containing
-    the glyph).
-
-    Order of appearance is also the tiebreaker for weight matching. This is
-    the reason why the 900 weights of Roboto precede the 700 weights - we
-    prefer the former when an 800 weight is requested. Since bold spans
-    effectively add 300 to the weight, this ensures that 900 is the bold
-    paired with the 500 weight, ensuring adequate contrast.
-
-    TODO(rsheeter) update comment; ordering to match 800 to 900 is no longer required
--->
+<?xml version="1.0" ?>
 <familyset version="23">
-    <!-- first font is default -->
     <family name="sans-serif">
-        <font weight="100" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="100" />
+        <font weight="100" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="100"/>
         </font>
-        <font weight="200" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="200" />
-        </font>
-        <font weight="300" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="300" />
-        </font>
-        <font weight="400" style="normal">SysFont-Static-Regular.ttf</font>
-        <font weight="500" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="500" />
-        </font>
-        <font weight="600" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="600" />
-        </font>
-        <font weight="700" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="700" />
-        </font>
-        <font weight="800" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="800" />
-        </font>
-        <font weight="900" style="normal">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="0" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="900" />
-        </font>
-        <font weight="100" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="100" />
-        </font>
-        <font weight="200" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="200" />
-        </font>
-        <font weight="300" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="300" />
-        </font>
-        <font weight="400" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="400" />
-        </font>
-        <font weight="500" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="500" />
-        </font>
-        <font weight="600" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="600" />
-        </font>
-        <font weight="700" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="700" />
-        </font>
-        <font weight="800" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="800" />
-        </font>
-        <font weight="900" style="italic">SysFont-Regular.ttf
-            <axis tag="ital" stylevalue="1" />
-            <axis tag="wdth" stylevalue="100" />
-            <axis tag="wght" stylevalue="900" />
-        </font>
-    </family>
-    <family >
-        <font weight="100" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="100" />
-        </font>
-        <font weight="200" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="200" />
-        </font>
-        <font weight="300" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="300" />
-        </font>
-        <font weight="400" style="normal">RobotoStatic-Regular.ttf</font>
-        <font weight="500" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="500" />
-        </font>
-        <font weight="600" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="600" />
-        </font>
-        <font weight="700" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="700" />
-        </font>
-        <font weight="800" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="800" />
-        </font>
-        <font weight="900" style="normal">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="0" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="900" />
-        </font>
-        <font weight="100" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="100" />
-        </font>
-        <font weight="200" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="200" />
-        </font>
-        <font weight="300" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="300" />
-        </font>
-        <font weight="400" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="400" />
-        </font>
-        <font weight="500" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="500" />
-        </font>
-        <font weight="600" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="600" />
-        </font>
-        <font weight="700" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="700" />
-        </font>
-        <font weight="800" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="800" />
-        </font>
-        <font weight="900" style="italic">Roboto-Regular.ttf
-          <axis tag="ital" stylevalue="1" />
-          <axis tag="wdth" stylevalue="100" />
-          <axis tag="wght" stylevalue="900" />
-        </font>
-   </family>
-    <!-- #ifdef OPLUS_FEATURE_FONT_FLIP -->
-    <!-- JiFeng.Tan@ANDROID.UIFramework, 2019-05-13 : Modified for SysSans fonts-->
-    <family name="sys-sans-en">
-        <font weight="100" style="normal"  postScriptName="OPlusSans3.1_En" >SysSans-En-Regular.ttf
+        <font weight="200" style="normal">
+            Geist-Regular.ttf
             <axis tag="wght" stylevalue="200"/>
         </font>
-        <font weight="300" style="normal"  postScriptName="OPlusSans3.1_En" >SysSans-En-Regular.ttf
-            <axis tag="wght" stylevalue="350"/>
+        <font weight="300" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
         </font>
-        <font weight="400" style="normal"  postScriptName="OPlusSans3.1_En" >SysSans-En-Regular.ttf
-            <axis tag="wght" stylevalue="550"/>
+        <font weight="400" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal"  postScriptName="OPlusSans3.1_En" >SysSans-En-Regular.ttf
+        <font weight="500" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            Geist-Regular.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="700" style="normal"  postScriptName="OPlusSans3.1_En" >SysSans-En-Regular.ttf
+        <font weight="800" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            Geist-Italic.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="900" style="normal"  postScriptName="OPlusSans3.1_En" >SysSans-En-Regular.ttf
-            <axis tag="wght" stylevalue="1000"/>
+        <font weight="800" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">
+            Geist-Italic.ttf
+            <axis tag="wght" stylevalue="900"/>
         </font>
     </family>
-
+    <family name="sys-sans-en">
+        <font weight="100" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal" postScriptName="OPlusSans3.1_En">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
     <family name="op-sans-en">
-        <font style="normal" postScriptName="OSans" weight="100">OPSans-En-Regular.ttf
-            <axis stylevalue="200" tag="wght" />
+        <font weight="100" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="100"/>
         </font>
-        <font style="normal" postScriptName="OSans" weight="300">OPSans-En-Regular.ttf
-            <axis stylevalue="350" tag="wght" />
+        <font weight="200" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
         </font>
-        <font style="normal" postScriptName="OSans" weight="400">OPSans-En-Regular.ttf
-            <axis stylevalue="550" tag="wght" />
+        <font weight="300" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
         </font>
-        <font style="normal" postScriptName="OSans" weight="500">OPSans-En-Regular.ttf
-            <axis stylevalue="700" tag="wght" />
+        <font weight="400" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
         </font>
-        <font style="normal" postScriptName="OSans" weight="700">OPSans-En-Regular.ttf
-            <axis stylevalue="700" tag="wght" />
+        <font weight="500" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
         </font>
-        <font style="normal" postScriptName="OSans" weight="900">OPSans-En-Regular.ttf
-            <axis stylevalue="1000" tag="wght" />
+        <font weight="600" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal" postScriptName="OSans">
+            Geist-Regular.ttf
+            <axis tag="wght" stylevalue="900"/>
         </font>
     </family>
-    <!-- #endif /* OPLUS_FEATURE_FONT_FLIP */ -->
-    <!-- Note that aliases must come after the fonts they reference. -->
-    <alias name="sans-serif-thin" to="sans-serif" weight="100" />
-    <alias name="sans-serif-light" to="sans-serif" weight="300" />
-    <alias name="sans-serif-medium" to="sans-serif" weight="500" />
-    <alias name="sans-serif-black" to="sans-serif" weight="900" />
-    <alias name="arial" to="sans-serif" />
-    <alias name="helvetica" to="sans-serif" />
-    <alias name="tahoma" to="sans-serif" />
-    <alias name="verdana" to="sans-serif" />
-
-    <family name="sans-serif-condensed">
-      <font weight="100" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="100" />
-      </font>
-      <font weight="200" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="200" />
-      </font>
-      <font weight="300" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="300" />
-      </font>
-      <font weight="400" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="400" />
-      </font>
-      <font weight="500" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="500" />
-      </font>
-      <font weight="600" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="600" />
-      </font>
-      <font weight="700" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="700" />
-      </font>
-      <font weight="800" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="800" />
-      </font>
-      <font weight="900" style="normal">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="0" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="900" />
-      </font>
-      <font weight="100" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="100" />
-      </font>
-      <font weight="200" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="200" />
-      </font>
-      <font weight="300" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="300" />
-      </font>
-      <font weight="400" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="400" />
-      </font>
-      <font weight="500" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="500" />
-      </font>
-      <font weight="600" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="600" />
-      </font>
-      <font weight="700" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="700" />
-      </font>
-      <font weight="800" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="800" />
-      </font>
-      <font weight="900" style="italic">Roboto-Regular.ttf
-        <axis tag="ital" stylevalue="1" />
-        <axis tag="wdth" stylevalue="75" />
-        <axis tag="wght" stylevalue="900" />
-      </font>
-    </family>
-    <alias name="sans-serif-condensed-light" to="sans-serif-condensed" weight="300" />
-    <alias name="sans-serif-condensed-medium" to="sans-serif-condensed" weight="500" />
-
     <family name="serif">
-        <font weight="400" style="normal" postScriptName="NotoSerif">NotoSerif-Regular.ttf</font>
-        <font weight="700" style="normal">NotoSerif-Bold.ttf</font>
-        <font weight="400" style="italic">NotoSerif-Italic.ttf</font>
-        <font weight="700" style="italic">NotoSerif-BoldItalic.ttf</font>
+        <font weight="200" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="300" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="400" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="500" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="600" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="700" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="800" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="900" style="normal" postScriptName="SourceSerif4-Regular">
+            SourceSerif4-Regular.ttf
+            <axis tag="wght" stylevalue="900"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="200" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="300" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="400" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="500" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="600" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="700" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="800" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
+        <font weight="900" style="italic" postScriptName="SourceSerif4-Italic">
+            SourceSerif4-Italic.ttf
+            <axis tag="wght" stylevalue="900"/>
+            <axis tag="opsz" stylevalue="20"/>
+        </font>
     </family>
-    <alias name="serif-bold" to="serif" weight="700" />
-    <alias name="times" to="serif" />
-    <alias name="times new roman" to="serif" />
-    <alias name="palatino" to="serif" />
-    <alias name="georgia" to="serif" />
-    <alias name="baskerville" to="serif" />
-    <alias name="goudy" to="serif" />
-    <alias name="fantasy" to="serif" />
-    <alias name="ITC Stone Serif" to="serif" />
-
     <family name="monospace">
+        <font weight="100" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">
+            JetBrainsMono-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="100" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">
+            JetBrainsMono-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+    </family>
+    <family>
+        <font weight="100" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+    <family>
+        <font weight="400" style="normal">
+            STIXTwoText-VF.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">
+            STIXTwoText-VF.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            STIXTwoText-VF.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            STIXTwoText-VF.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="400" style="italic">
+            STIXTwoText-Italic-VF.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            STIXTwoText-Italic-VF.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            STIXTwoText-Italic-VF.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            STIXTwoText-Italic-VF.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+    <family>
+        <font weight="400" style="normal">SymbolsNerdFont-Regular.ttf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal">FiraMath-Regular.otf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal">STIXTwoMath-Regular.otf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal">XCharter-Math.otf</font>
+    </family>
+    <family>
+        <font weight="100" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+    <family>
+        <font weight="400" style="normal">SymbolsNerdFont-Regular.ttf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal">FiraMath-Regular.otf</font>
+    </family>
+    <alias name="geist" to="sans-serif"/>
+    <alias name="Geist" to="sans-serif"/>
+    <alias name="sans-serif-regular" to="sans-serif"/>
+    <alias name="sans-serif-book" to="sans-serif"/>
+    <alias name="droid-sans" to="sans-serif"/>
+    <alias name="Droid Sans" to="sans-serif"/>
+    <alias name="androidclock" to="sans-serif"/>
+    <alias name="AndroidClock" to="sans-serif"/>
+    <alias name="OPlusSans 3.0" to="sans-serif"/>
+    <alias name="OPlusSans 3.0-medium" to="sans-serif" weight="500"/>
+    <alias name="OplusSans2.14_No" to="sans-serif"/>
+    <alias name="system-ui" to="sans-serif"/>
+    <alias name="ui-sans-serif" to="sans-serif"/>
+    <alias name="Google Sans" to="sans-serif"/>
+    <alias name="google-sans" to="sans-serif"/>
+    <alias name="Google Sans Flex" to="sans-serif"/>
+    <alias name="Google Sans Text" to="sans-serif"/>
+    <alias name="google-sans-text" to="sans-serif"/>
+    <alias name="google-sans-text-medium" to="sans-serif" weight="500"/>
+    <alias name="google-sans-text-bold" to="sans-serif" weight="700"/>
+    <alias name="Inter" to="sans-serif"/>
+    <alias name="inter" to="sans-serif"/>
+    <alias name="Segoe UI" to="sans-serif"/>
+    <alias name="segoe ui" to="sans-serif"/>
+    <alias name="Helvetica Neue" to="sans-serif"/>
+    <alias name="helvetica neue" to="sans-serif"/>
+    <alias name="SF Pro" to="sans-serif"/>
+    <alias name="SF Pro Text" to="sans-serif"/>
+    <alias name="SF Pro Display" to="sans-serif"/>
+    <alias name="Open Sans" to="sans-serif"/>
+    <alias name="open sans" to="sans-serif"/>
+    <alias name="Calibri" to="sans-serif"/>
+    <alias name="calibri" to="sans-serif"/>
+    <alias name="Cantarell" to="sans-serif"/>
+    <alias name="cantarell" to="sans-serif"/>
+    <alias name="Noto Sans" to="sans-serif"/>
+    <alias name="noto sans" to="sans-serif"/>
+    <alias name="Liberation Sans" to="sans-serif"/>
+    <alias name="DejaVu Sans" to="sans-serif"/>
+    <alias name="sans-serif-thin" to="sans-serif" weight="100"/>
+    <alias name="sans-serif-light" to="sans-serif" weight="300"/>
+    <alias name="sans-serif-medium" to="sans-serif" weight="500"/>
+    <alias name="sans-serif-black" to="sans-serif" weight="900"/>
+    <alias name="arial" to="sans-serif"/>
+    <alias name="helvetica" to="sans-serif"/>
+    <alias name="tahoma" to="sans-serif"/>
+    <alias name="verdana" to="sans-serif"/>
+    <family name="sans-serif-condensed">
+        <font weight="100" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">
+            Geist-Italic.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="75"/>
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+    <alias name="sans-serif-condensed-light" to="sans-serif-condensed" weight="300"/>
+    <alias name="sans-serif-condensed-medium" to="sans-serif-condensed" weight="500"/>
+    <alias name="serif-bold" to="serif" weight="700"/>
+    <alias name="lora" to="serif"/>
+    <alias name="Lora" to="serif"/>
+    <alias name="noto-serif" to="serif"/>
+    <alias name="Noto Serif" to="serif"/>
+    <alias name="times" to="serif"/>
+    <alias name="times new roman" to="serif"/>
+    <alias name="palatino" to="serif"/>
+    <alias name="georgia" to="serif"/>
+    <alias name="ui-serif" to="serif"/>
+    <alias name="cambria" to="serif"/>
+    <alias name="Cambria" to="serif"/>
+    <alias name="Liberation Serif" to="serif"/>
+    <alias name="liberation serif" to="serif"/>
+    <alias name="DejaVu Serif" to="serif"/>
+    <alias name="dejavu serif" to="serif"/>
+    <alias name="baskerville" to="serif"/>
+    <alias name="goudy" to="serif"/>
+    <alias name="fantasy" to="serif"/>
+    <alias name="ITC Stone Serif" to="serif"/>
+    <family name="droid-sans-mono-legacy">
         <font weight="400" style="normal">DroidSansMono.ttf</font>
     </family>
-    <alias name="sans-serif-monospace" to="monospace" />
-    <alias name="monaco" to="monospace" />
-
+    <alias name="jetbrainsmono-nf" to="monospace"/>
+    <alias name="JetBrainsMono NF" to="monospace"/>
+    <alias name="JetBrainsMono Nerd Font" to="monospace"/>
+    <alias name="droid-sans-mono" to="monospace"/>
+    <alias name="Droid Sans Mono" to="monospace"/>
+    <alias name="sans-serif-monospace" to="monospace"/>
+    <alias name="monaco" to="monospace"/>
+    <alias name="jetbrains-mono" to="monospace"/>
+    <alias name="JetBrains Mono" to="monospace"/>
+    <alias name="ui-monospace" to="monospace"/>
+    <alias name="Google Sans Code" to="monospace"/>
+    <alias name="google-sans-code" to="monospace"/>
+    <alias name="Consolas" to="monospace"/>
+    <alias name="consolas" to="monospace"/>
+    <alias name="Courier New" to="monospace"/>
+    <alias name="courier new" to="monospace"/>
+    <alias name="Courier" to="monospace"/>
+    <alias name="courier" to="monospace"/>
+    <alias name="Menlo" to="monospace"/>
+    <alias name="menlo" to="monospace"/>
+    <alias name="SF Mono" to="monospace"/>
+    <alias name="sf mono" to="monospace"/>
+    <alias name="Source Code Pro" to="monospace"/>
+    <alias name="source code pro" to="monospace"/>
+    <alias name="Liberation Mono" to="monospace"/>
+    <alias name="liberation mono" to="monospace"/>
+    <alias name="DejaVu Sans Mono" to="monospace"/>
+    <alias name="Noto Sans Mono" to="monospace"/>
+    <alias name="noto-sans-mono" to="monospace"/>
     <family name="serif-monospace">
         <font weight="400" style="normal" postScriptName="CutiveMono-Regular">CutiveMono.ttf</font>
     </family>
-    <alias name="courier" to="serif-monospace" />
-    <alias name="courier new" to="serif-monospace" />
-
+    <alias name="courier" to="monospace"/>
+    <alias name="courier new" to="monospace"/>
     <family name="casual">
         <font weight="400" style="normal">ComingSoon.ttf</font>
     </family>
-
     <family name="cursive">
         <font weight="400" style="normal" postScriptName="DancingScript">DancingScript-Regular.ttf
         </font>
         <font weight="700" style="normal">DancingScript-Bold.ttf</font>
     </family>
-
     <family name="sans-serif-smallcaps">
         <font weight="400" style="normal">CarroisGothicSC-Regular.ttf</font>
     </family>
-
     <family name="source-sans-pro">
         <font weight="400" style="normal">SourceSansPro-Regular.ttf</font>
         <font weight="400" style="italic">SourceSansPro-Italic.ttf</font>
@@ -399,12 +734,9 @@
         <font weight="700" style="italic">SourceSansPro-BoldItalic.ttf</font>
     </family>
     <alias name="source-sans-pro-semi-bold" to="source-sans-pro" weight="600"/>
-
-    <!-- fallback fonts -->
     <family lang="osans-ext">
         <font style="normal" postScriptName="OSans-Ext-Regular" weight="500">OSans-Ext-Regular.otf</font>
     </family>
-
     <family lang="und-Arab" variant="elegant">
         <font weight="400" style="normal" postScriptName="NotoNaskhArabic">
             NotoNaskhArabic-Regular.ttf
@@ -434,20 +766,20 @@
             NotoSansEthiopic-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifEthiopic-Regular">NotoSerifEthiopic-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifEthiopic-Regular">
+            NotoSerifEthiopic-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifEthiopic-Regular">NotoSerifEthiopic-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifEthiopic-Regular">
+            NotoSerifEthiopic-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifEthiopic-Regular">NotoSerifEthiopic-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifEthiopic-Regular">
+            NotoSerifEthiopic-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifEthiopic-Regular">NotoSerifEthiopic-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifEthiopic-Regular">
+            NotoSerifEthiopic-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -491,20 +823,20 @@
             NotoSansArmenian-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifArmenian-Regular">NotoSerifArmenian-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifArmenian-Regular">
+            NotoSerifArmenian-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifArmenian-Regular">NotoSerifArmenian-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifArmenian-Regular">
+            NotoSerifArmenian-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifArmenian-Regular">NotoSerifArmenian-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifArmenian-Regular">
+            NotoSerifArmenian-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifArmenian-Regular">NotoSerifArmenian-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifArmenian-Regular">
+            NotoSerifArmenian-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -525,20 +857,20 @@
             NotoSansGeorgian-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGeorgian-Regular">NotoSerifGeorgian-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifGeorgian-Regular">
+            NotoSerifGeorgian-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGeorgian-Regular">NotoSerifGeorgian-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifGeorgian-Regular">
+            NotoSerifGeorgian-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGeorgian-Regular">NotoSerifGeorgian-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifGeorgian-Regular">
+            NotoSerifGeorgian-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGeorgian-Regular">NotoSerifGeorgian-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifGeorgian-Regular">
+            NotoSerifGeorgian-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -559,20 +891,20 @@
             NotoSansDevanagari-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifDevanagari-Regular">NotoSerifDevanagari-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifDevanagari-Regular">
+            NotoSerifDevanagari-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifDevanagari-Regular">NotoSerifDevanagari-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifDevanagari-Regular">
+            NotoSerifDevanagari-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifDevanagari-Regular">NotoSerifDevanagari-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifDevanagari-Regular">
+            NotoSerifDevanagari-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifDevanagari-Regular">NotoSerifDevanagari-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifDevanagari-Regular">
+            NotoSerifDevanagari-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -594,29 +926,25 @@
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
-
-    <!-- All scripts of India should come after Devanagari, due to shared
-         danda characters.
-    -->
     <family lang="und-Gujr" variant="elegant">
         <font weight="400" style="normal" postScriptName="NotoSansGujarati">
             NotoSansGujarati-Regular.ttf
         </font>
         <font weight="700" style="normal">NotoSansGujarati-Bold.ttf</font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGujarati-Regular">NotoSerifGujarati-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifGujarati-Regular">
+            NotoSerifGujarati-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGujarati-Regular">NotoSerifGujarati-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifGujarati-Regular">
+            NotoSerifGujarati-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGujarati-Regular">NotoSerifGujarati-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifGujarati-Regular">
+            NotoSerifGujarati-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGujarati-Regular">NotoSerifGujarati-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifGujarati-Regular">
+            NotoSerifGujarati-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -643,20 +971,20 @@
             NotoSansGurmukhi-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGurmukhi-Regular">NotoSerifGurmukhi-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifGurmukhi-Regular">
+            NotoSerifGurmukhi-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGurmukhi-Regular">NotoSerifGurmukhi-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifGurmukhi-Regular">
+            NotoSerifGurmukhi-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGurmukhi-Regular">NotoSerifGurmukhi-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifGurmukhi-Regular">
+            NotoSerifGurmukhi-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifGurmukhi-Regular">NotoSerifGurmukhi-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifGurmukhi-Regular">
+            NotoSerifGurmukhi-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -695,20 +1023,20 @@
             NotoSansTamil-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTamil-Regular">NotoSerifTamil-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifTamil-Regular">
+            NotoSerifTamil-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTamil-Regular">NotoSerifTamil-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifTamil-Regular">
+            NotoSerifTamil-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTamil-Regular">NotoSerifTamil-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifTamil-Regular">
+            NotoSerifTamil-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTamil-Regular">NotoSerifTamil-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifTamil-Regular">
+            NotoSerifTamil-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -747,20 +1075,20 @@
             NotoSansMalayalam-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifMalayalam-Regular">NotoSerifMalayalam-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifMalayalam-Regular">
+            NotoSerifMalayalam-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifMalayalam-Regular">NotoSerifMalayalam-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifMalayalam-Regular">
+            NotoSerifMalayalam-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifMalayalam-Regular">NotoSerifMalayalam-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifMalayalam-Regular">
+            NotoSerifMalayalam-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifMalayalam-Regular">NotoSerifMalayalam-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifMalayalam-Regular">
+            NotoSerifMalayalam-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -799,20 +1127,20 @@
             NotoSansBengali-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifBengali-Regular">NotoSerifBengali-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifBengali-Regular">
+            NotoSerifBengali-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifBengali-Regular">NotoSerifBengali-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifBengali-Regular">
+            NotoSerifBengali-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifBengali-Regular">NotoSerifBengali-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifBengali-Regular">
+            NotoSerifBengali-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifBengali-Regular">NotoSerifBengali-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifBengali-Regular">
+            NotoSerifBengali-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -851,20 +1179,20 @@
             NotoSansTelugu-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTelugu-Regular">NotoSerifTelugu-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifTelugu-Regular">
+            NotoSerifTelugu-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTelugu-Regular">NotoSerifTelugu-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifTelugu-Regular">
+            NotoSerifTelugu-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTelugu-Regular">NotoSerifTelugu-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifTelugu-Regular">
+            NotoSerifTelugu-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifTelugu-Regular">NotoSerifTelugu-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifTelugu-Regular">
+            NotoSerifTelugu-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -903,20 +1231,20 @@
             NotoSansKannada-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifKannada-Regular">NotoSerifKannada-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifKannada-Regular">
+            NotoSerifKannada-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifKannada-Regular">NotoSerifKannada-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifKannada-Regular">
+            NotoSerifKannada-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifKannada-Regular">NotoSerifKannada-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifKannada-Regular">
+            NotoSerifKannada-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifKannada-Regular">NotoSerifKannada-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifKannada-Regular">
+            NotoSerifKannada-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -966,20 +1294,20 @@
             NotoSansSinhala-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="400" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifSinhala-Regular">NotoSerifSinhala-VF.ttf
+        <font weight="400" style="normal" fallbackFor="serif" postScriptName="NotoSerifSinhala-Regular">
+            NotoSerifSinhala-VF.ttf
             <axis tag="wght" stylevalue="400"/>
         </font>
-        <font weight="500" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifSinhala-Regular">NotoSerifSinhala-VF.ttf
+        <font weight="500" style="normal" fallbackFor="serif" postScriptName="NotoSerifSinhala-Regular">
+            NotoSerifSinhala-VF.ttf
             <axis tag="wght" stylevalue="500"/>
         </font>
-        <font weight="600" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifSinhala-Regular">NotoSerifSinhala-VF.ttf
+        <font weight="600" style="normal" fallbackFor="serif" postScriptName="NotoSerifSinhala-Regular">
+            NotoSerifSinhala-VF.ttf
             <axis tag="wght" stylevalue="600"/>
         </font>
-        <font weight="700" style="normal" fallbackFor="serif"
-              postScriptName="NotoSerifSinhala-Regular">NotoSerifSinhala-VF.ttf
+        <font weight="700" style="normal" fallbackFor="serif" postScriptName="NotoSerifSinhala-Regular">
+            NotoSerifSinhala-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
     </family>
@@ -1070,12 +1398,9 @@
         </font>
         <font weight="700" style="normal">NotoSansLaoUI-Bold.ttf</font>
     </family>
-    <!-- ifdef OPLUS_FEATURE_FONT_FLIP -->
-    <!-- Bard.Zhang@ANDROID.UIFramework 2019-10-01 Add for : Burmese Zg in webview -->
     <family variant="elegant">
-        <font style="normal" weight="400" postScriptName="Roboto-Thin" >SysFont-Myanmar.ttf</font>
+        <font style="normal" weight="400" postScriptName="Roboto-Thin">SysFont-Myanmar.ttf</font>
     </family>
-    <!-- endif /* OPLUS_FEATURE_FONT_FLIP */ -->
     <family lang="und-Mymr" variant="elegant">
         <font weight="400" style="normal">NotoSansMyanmar-Regular.otf</font>
         <font weight="500" style="normal">NotoSansMyanmar-Medium.otf</font>
@@ -1088,8 +1413,6 @@
         <font weight="500" style="normal">NotoSansMyanmarUI-Medium.otf</font>
         <font weight="700" style="normal">NotoSansMyanmarUI-Bold.otf</font>
     </family>
-    <!-- #ifdef OPLUS_FEATURE_FONT_FLIP -->
-    <!-- Bard.Zhang@ANDROID.UIFramework Add for Burmess -->
     <family lang="und-Mymr-MM" variant="elegant">
         <font weight="400" style="normal">NotoSansMyanmar-Regular.otf</font>
         <font weight="500" style="normal">NotoSansMyanmar-Medium.otf</font>
@@ -1115,7 +1438,6 @@
     <family lang="und-Mymr-ZG" variant="elegant">
         <font weight="400" style="normal">MyanmarZg.ttf</font>
     </family>
-    <!-- #endif /* OPLUS_FEATURE_FONT_FLIP */ -->
     <family lang="und-Thaa">
         <font weight="400" style="normal" postScriptName="NotoSansThaana">
             NotoSansThaana-Regular.ttf
@@ -1395,7 +1717,6 @@
             NotoSansSylotiNagri-Regular.ttf
         </font>
     </family>
-    <!-- Esrangela should precede Eastern and Western Syriac, since it's our default form. -->
     <family lang="und-Syre">
         <font weight="400" style="normal" postScriptName="NotoSansSyriacEstrangela">
             NotoSansSyriacEstrangela-Regular.ttf
@@ -1431,33 +1752,9 @@
             NotoSansTaiViet-Regular.ttf
         </font>
     </family>
-    <!-- #ifdef OPLUS_FEATURE_FONT_FLIP -->
-    <!-- JiFeng.Tan@ANDROID.UIFramework, 2017-12-06 : Modified for Tibetan fonts-->
-    <!--
-    <family lang="und-Tibt">
-        <font weight="400" style="normal" postScriptName="NotoSerifTibetan-Regular">
-            NotoSerifTibetan-VF.ttf
-            <axis tag="wght" stylevalue="400"/>
-        </font>
-        <font weight="500" style="normal" postScriptName="NotoSerifTibetan-Regular">
-            NotoSerifTibetan-VF.ttf
-            <axis tag="wght" stylevalue="500"/>
-        </font>
-        <font weight="600" style="normal" postScriptName="NotoSerifTibetan-Regular">
-            NotoSerifTibetan-VF.ttf
-            <axis tag="wght" stylevalue="600"/>
-        </font>
-        <font weight="700" style="normal" postScriptName="NotoSerifTibetan-Regular">
-            NotoSerifTibetan-VF.ttf
-            <axis tag="wght" stylevalue="700"/>
-        </font>
-    </family>
-    -->
-    <!--  #else /* OPLUS_FEATURE_FONT_FLIP */-->
     <family lang="und-Tibt">
         <font weight="400" style="normal">FZZWXBTOT_Uni.ttf</font>
     </family>
-    <!-- #endif /* OPLUS_FEATURE_FONT_FLIP */ -->
     <family lang="und-Tfng">
         <font weight="400" style="normal">NotoSansTifinagh-Regular.otf</font>
     </family>
@@ -1471,74 +1768,286 @@
         </font>
     </family>
     <family>
+        <font weight="100" style="normal">AndroidClock.ttf</font>
+        <font weight="200" style="normal">AndroidClock.ttf</font>
+        <font weight="300" style="normal">AndroidClock.ttf</font>
+        <font weight="400" style="normal">AndroidClock.ttf</font>
+        <font weight="500" style="normal">AndroidClock.ttf</font>
+        <font weight="600" style="normal">AndroidClock.ttf</font>
+        <font weight="700" style="normal">AndroidClock.ttf</font>
+        <font weight="800" style="normal">AndroidClock.ttf</font>
+        <font weight="900" style="normal">AndroidClock.ttf</font>
+    </family>
+    <family>
         <font weight="400" style="normal">NotoSansSymbols-Regular-Subsetted.ttf</font>
     </family>
-    <!-- JiFeng.Tan@ANDROID.UIFramework, 2019-05-13 : Modified for SysSans fonts-->
-    <!--
-    <family lang="zh-Hans">
-        <font weight="400" style="normal" index="2">NotoSansCJKjp-Regular.otc</font>
-        <font weight="400" style="normal" index="2" fallbackFor="serif">NotoSerifCJKjp-Regular.otc</font>
-    </family>
-    <family lang="zh-Hant,zh-Bopo">
-        <font weight="400" style="normal" index="3">NotoSansCJKjp-Regular.otc</font>
-        <font weight="400" style="normal" index="3" fallbackFor="serif">NotoSerifCJKjp-Regular.otc</font>
-    </family>
-    --> <!--  #else /* OPLUS_FEATURE_FONT_FLIP */-->
-    <family lang="zh-Hans">
-        <font weight="100" style="normal" postScriptName="OPlusSans3.1_GB18030" >SysSans-Hans-Regular.ttf
+    <family>
+        <font weight="100" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">
+            InterVariable.ttf
             <axis tag="wght" stylevalue="200"/>
         </font>
-        <font weight="300" style="normal" postScriptName="OPlusSans3.1_GB18030" >SysSans-Hans-Regular.ttf
+        <font weight="300" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">
+            InterVariable.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">
+            InterVariable-Italic.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+    <family>
+        <font weight="100" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">RobotoStatic-Regular.ttf</font>
+        <font weight="500" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="0"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">
+            Roboto-Regular.ttf
+            <axis tag="ital" stylevalue="1"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+    <family>
+        <font weight="400" style="normal">SymbolsNerdFont-Regular.ttf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal">FiraMath-Regular.otf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal" fallbackFor="serif">
+            Lora-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="700" style="normal" fallbackFor="serif">
+            Lora-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="400" style="italic" fallbackFor="serif">
+            Lora-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="700" style="italic" fallbackFor="serif">
+            Lora-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+    <family lang="zh-Hans">
+        <font weight="100" style="normal" postScriptName="OPlusSans3.1_GB18030">
+            SysSans-Hans-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal" postScriptName="OPlusSans3.1_GB18030">
+            SysSans-Hans-Regular.ttf
             <axis tag="wght" stylevalue="350"/>
         </font>
-        <font weight="400" style="normal" postScriptName="OPlusSans3.1_GB18030" >SysSans-Hans-Regular.ttf
+        <font weight="400" style="normal" postScriptName="OPlusSans3.1_GB18030">
+            SysSans-Hans-Regular.ttf
             <axis tag="wght" stylevalue="550"/>
         </font>
-        <font weight="500" style="normal" postScriptName="OPlusSans3.1_GB18030" >SysSans-Hans-Regular.ttf
+        <font weight="500" style="normal" postScriptName="OPlusSans3.1_GB18030">
+            SysSans-Hans-Regular.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="700" style="normal" postScriptName="OPlusSans3.1_GB18030" >SysSans-Hans-Regular.ttf
+        <font weight="700" style="normal" postScriptName="OPlusSans3.1_GB18030">
+            SysSans-Hans-Regular.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="900" style="normal" postScriptName="OPlusSans3.1_GB18030" >SysSans-Hans-Regular.ttf
+        <font weight="900" style="normal" postScriptName="OPlusSans3.1_GB18030">
+            SysSans-Hans-Regular.ttf
             <axis tag="wght" stylevalue="1000"/>
         </font>
     </family>
     <family lang="zh-Hant,zh-Bopo">
-        <font weight="100" style="normal" postScriptName="OPlusSans3.1_Big5" >SysSans-Hant-Regular.ttf
+        <font weight="100" style="normal" postScriptName="OPlusSans3.1_Big5">
+            SysSans-Hant-Regular.ttf
             <axis tag="wght" stylevalue="200"/>
         </font>
-        <font weight="300" style="normal" postScriptName="OPlusSans3.1_Big5" >SysSans-Hant-Regular.ttf
+        <font weight="300" style="normal" postScriptName="OPlusSans3.1_Big5">
+            SysSans-Hant-Regular.ttf
             <axis tag="wght" stylevalue="350"/>
         </font>
-        <font weight="400" style="normal" postScriptName="OPlusSans3.1_Big5" >SysSans-Hant-Regular.ttf
+        <font weight="400" style="normal" postScriptName="OPlusSans3.1_Big5">
+            SysSans-Hant-Regular.ttf
             <axis tag="wght" stylevalue="550"/>
         </font>
-        <font weight="500" style="normal" postScriptName="OPlusSans3.1_Big5" >SysSans-Hant-Regular.ttf
+        <font weight="500" style="normal" postScriptName="OPlusSans3.1_Big5">
+            SysSans-Hant-Regular.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="700" style="normal" postScriptName="OPlusSans3.1_Big5" >SysSans-Hant-Regular.ttf
+        <font weight="700" style="normal" postScriptName="OPlusSans3.1_Big5">
+            SysSans-Hant-Regular.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
-        <font weight="900" style="normal" postScriptName="OPlusSans3.1_Big5" >SysSans-Hant-Regular.ttf
+        <font weight="900" style="normal" postScriptName="OPlusSans3.1_Big5">
+            SysSans-Hant-Regular.ttf
             <axis tag="wght" stylevalue="1000"/>
         </font>
     </family>
-    <!-- #endif /* OPLUS_FEATURE_FONT_FLIP */ -->
     <family lang="ja">
         <font weight="400" style="normal" index="0" postScriptName="NotoSansCJKjp-Regular">
             NotoSansCJK-Regular.ttc
         </font>
-        <font weight="400" style="normal" index="0" fallbackFor="serif"
-              postScriptName="NotoSerifCJKjp-Regular">NotoSerifCJK-Regular.ttc
+        <font weight="400" style="normal" index="0" fallbackFor="serif" postScriptName="NotoSerifCJKjp-Regular">NotoSerifCJK-Regular.ttc
         </font>
     </family>
     <family lang="ko">
         <font weight="400" style="normal" index="1" postScriptName="NotoSansCJKjp-Regular">
             NotoSansCJK-Regular.ttc
         </font>
-        <font weight="400" style="normal" index="1" fallbackFor="serif"
-              postScriptName="NotoSerifCJKjp-Regular">NotoSerifCJK-Regular.ttc
+        <font weight="400" style="normal" index="1" fallbackFor="serif" postScriptName="NotoSerifCJKjp-Regular">NotoSerifCJK-Regular.ttc
         </font>
     </family>
     <family lang="und-Zsye" ignore="true">
@@ -1553,10 +2062,6 @@
     <family lang="und-Zsym">
         <font weight="400" style="normal">NotoSansSymbols-Regular-Subsetted2.ttf</font>
     </family>
-    <!--
-        Tai Le, Yi, Mongolian, and Phags-pa are intentionally kept last, to make sure they don't
-        override the East Asian punctuation for Chinese.
-    -->
     <family lang="und-Tale">
         <font weight="400" style="normal" postScriptName="NotoSansTaiLe">NotoSansTaiLe-Regular.ttf
         </font>
@@ -1750,5 +2255,45 @@
             NotoSerifYezidi-VF.ttf
             <axis tag="wght" stylevalue="700"/>
         </font>
+    </family>
+    <family name="math">
+        <font weight="400" style="normal">FiraMath-Regular.otf</font>
+    </family>
+    <family name="symbols-nerd-font">
+        <font weight="400" style="normal">SymbolsNerdFont-Regular.ttf</font>
+    </family>
+    <alias name="roboto" to="sans-serif"/>
+    <alias name="Roboto" to="sans-serif"/>
+    <alias name="roboto-regular" to="sans-serif"/>
+    <alias name="roboto-thin" to="sans-serif" weight="100"/>
+    <alias name="roboto-light" to="sans-serif" weight="300"/>
+    <alias name="roboto-medium" to="sans-serif" weight="500"/>
+    <alias name="roboto-bold" to="sans-serif" weight="700"/>
+    <alias name="roboto-black" to="sans-serif" weight="900"/>
+    <alias name="Helvetica" to="sans-serif"/>
+    <alias name="Arial" to="sans-serif"/>
+    <alias name="Tahoma" to="sans-serif"/>
+    <alias name="Verdana" to="sans-serif"/>
+    <alias name="liberation sans" to="sans-serif"/>
+    <alias name="dejavu sans" to="sans-serif"/>
+    <alias name="Monaco" to="monospace"/>
+    <alias name="dejavu sans mono" to="monospace"/>
+    <alias name="Source Serif 4" to="serif"/>
+    <alias name="source-serif-4" to="serif"/>
+    <alias name="Source Serif Pro" to="serif"/>
+    <alias name="source-serif-pro" to="serif"/>
+    <alias name="Times" to="serif"/>
+    <alias name="Times New Roman" to="serif"/>
+    <alias name="Georgia" to="serif"/>
+    <alias name="Fira Math" to="math"/>
+    <alias name="fira-math" to="math"/>
+    <alias name="math-sans" to="math"/>
+    <alias name="Symbols Nerd Font" to="symbols-nerd-font"/>
+    <alias name="Symbols Nerd Font Mono" to="symbols-nerd-font"/>
+    <family>
+        <font weight="400" style="normal">unifont.otf</font>
+    </family>
+    <family>
+        <font weight="400" style="normal">unifont_upper.otf</font>
     </family>
 </familyset>
