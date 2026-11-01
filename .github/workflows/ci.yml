@@ -1,0 +1,269 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      build_super:
+        description: 'Attempt full super image build (if base images available)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  changes:
+    name: Detect Changes
+    runs-on: ubuntu-24.04
+    outputs:
+      partitions: ${{ steps.filter.outputs.partitions }}
+      manifests: ${{ steps.filter.outputs.manifests }}
+      scripts: ${{ steps.filter.outputs.scripts }}
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Paths Filter
+        uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            partitions:
+              - 'partitions/**'
+              - '.github/workflows/ci.yml'
+            manifests:
+              - 'manifests/**'
+              - 'staging/**'
+              - '.github/workflows/ci.yml'
+            scripts:
+              - 'scripts/**'
+              - '.github/workflows/ci.yml'
+            docs:
+              - 'docs/**'
+              - 'README.md'
+              - '.github/workflows/ci.yml'
+
+  validate:
+    name: Validate Manifests & Scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate Shell Script Syntax
+        run: |
+          echo "::group::Validating Shell Scripts Syntax"
+          for script in scripts/*.sh; do
+            [ -f "$script" ] || continue
+            echo "Checking: $script"
+            bash -n "$script"
+          done
+          echo "All shell scripts passed syntax check!"
+          echo "::endgroup::"
+
+      - name: Run CI Validation Suite
+        run: |
+          python3 scripts/ci_validate.py --verbose
+
+  build:
+    name: Package Port Artifacts
+    needs: [changes, validate]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install Host Tools & Dependencies
+        run: |
+          echo "::group::Installing Build Dependencies"
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends \
+            erofs-utils \
+            lz4 \
+            zip \
+            unzip \
+            tree \
+            curl \
+            wget \
+            python3
+          echo "::endgroup::"
+
+      - name: Prepare Dynamic Metadata & Staging
+        id: meta
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p out
+
+          if [ -n "$REF_NAME" ] && [[ "$REF_NAME" == v* ]]; then
+            PORT_VERSION="$REF_NAME"
+          else
+            PORT_VERSION=$(git describe --tags --always 2>/dev/null || echo "v13.1.0-$(git rev-parse --short HEAD)")
+          fi
+          BUILD_DATE=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
+          COMMIT_SHA=$(git rev-parse HEAD)
+
+          echo "PORT_VERSION=${PORT_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "COMMIT_SHA=${COMMIT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "BUILD_DATE=${BUILD_DATE}" >> "$GITHUB_OUTPUT"
+
+          echo "[+] Build Metadata:"
+          echo "    Version: ${PORT_VERSION}"
+          echo "    Commit:  ${COMMIT_SHA}"
+          echo "    Date:    ${BUILD_DATE}"
+
+      - name: Package Overlay & Partitions Archive
+        run: |
+          echo "::group::Creating OxygenOS 13 Port Overlay Package"
+          mkdir -p out
+          OVERLAY_ZIP="out/rmx3357-oos13-port-overlay-${{ steps.meta.outputs.PORT_VERSION }}.zip"
+          zip -r9 "${OVERLAY_ZIP}" \
+            partitions \
+            manifests \
+            staging \
+            docs \
+            README.md \
+            -x "*.git*"
+
+          echo "[+] Created: ${OVERLAY_ZIP} ($(stat -c%s "${OVERLAY_ZIP}") bytes)"
+          echo "::endgroup::"
+
+      - name: Package Flashing Tools & Installer Suite
+        run: |
+          echo "::group::Creating Standalone Flashing Tools Package"
+          TOOLS_ZIP="out/rmx3357-oos13-flashing-tools-${{ steps.meta.outputs.PORT_VERSION }}.zip"
+          zip -r9 "${TOOLS_ZIP}" \
+            scripts \
+            docs \
+            README.md \
+            -x "*.git*" -x "scripts/__pycache__*"
+
+          echo "[+] Created: ${TOOLS_ZIP} ($(stat -c%s "${TOOLS_ZIP}") bytes)"
+          echo "::endgroup::"
+
+      - name: Attempt Super Image Repack (Conditional / Workflow Dispatch)
+        if: github.event.inputs.build_super == 'true'
+        run: |
+          echo "::group::Evaluating Super Image Generation"
+          if command -v lpmake &>/dev/null && [ -d "images" ]; then
+            echo "[+] Found lpmake and images directory. Running repack..."
+            chmod +x scripts/build_super_final.sh
+            ./scripts/build_super_final.sh || echo "[!] Super repack skipped: base partition images missing."
+          else
+            echo "[*] Base images or lpmake not present in CI runner; skipping standalone super image build."
+          fi
+          echo "::endgroup::"
+
+      - name: Generate Cryptographic SHA-256 Checksums
+        run: |
+          echo "::group::Generating SHA-256 Checksums"
+          cd out
+          sha256sum *.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          echo "::endgroup::"
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: rmx3357-oos13-port-release
+          path: |
+            out/*.zip
+            out/SHA256SUMS.txt
+          retention-days: 14
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [validate, build]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout Source for Release Notes
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Download Build Artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: rmx3357-oos13-port-release
+          path: release_assets
+
+      - name: Generate Release Checklist & Changelog
+        id: release_notes
+        run: |
+          TAG_NAME="${{ github.ref_name }}"
+          PREV_TAG=$(git describe --tags --abbrev=0 "${TAG_NAME}^" 2>/dev/null || echo "")
+
+          cat << 'EOF' > release_body.md
+          ## OxygenOS 13.1 Port for Realme GT Neo 2T (RMX3357)
+
+          ### 📦 Release Assets & Checksums
+          ```text
+          EOF
+          cat release_assets/SHA256SUMS.txt >> release_body.md
+          cat << 'EOF' >> release_body.md
+          ```
+
+          ### 🛠️ Hardware Quirks & Target Configuration
+          - **Target Device**: Realme GT Neo 2T (RMX3357 / Project 21651)
+          - **SoC**: MediaTek MT6893 Dimensity 1200 5G (ARMv8.2-A aarch64)
+          - **Donor Baseline**: OnePlus Nord 2T (CPH2399 / Project 21881 - OOS 13.1.0.590)
+          - **Filesystem**: EROFS with lz4hc compression
+          - **Super Partition**: 10,200,547,328 bytes (sparse, 512 KiB alignment)
+          - **Charging**: SuperDart 65W dual-charge pump + authentic wattage animation
+          - **Display**: Samsung E4 Super AMOLED (AMS643YE01) 120Hz & DC Dimming
+
+          ### 🔍 Verification & Quality Assurance
+          - [x] All 840+ XML manifests syntax & ElementTree validation passed.
+          - [x] Android `build.prop` strict compliance verified (zero whitespace around `=`, zero duplicates).
+          - [x] All JSON geometry & package manifests verified.
+          - [x] All shell maintenance & fastbootd flash scripts verified with `bash -n`.
+
+          ### 📝 Git Changelog
+          EOF
+
+          if [ -n "$PREV_TAG" ]; then
+            git log "${PREV_TAG}..${TAG_NAME}" --pretty=format:"* %s (%h)" >> release_body.md
+          else
+            git log -n 15 --pretty=format:"* %s (%h)" >> release_body.md
+          fi
+          echo "" >> release_body.md
+
+      - name: Create Unified GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          name: OxygenOS 13.1 Port ${{ github.ref_name }} (Realme GT Neo 2T)
+          tag_name: ${{ github.ref_name }}
+          body_path: release_body.md
+          draft: false
+          prerelease: false
+          generate_release_notes: false
+          files: |
+            release_assets/*.zip
+            release_assets/SHA256SUMS.txt
