@@ -1,56 +1,56 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Attributes level="1">
     <Project level="2" index="1">
-        <ProjectCode type="string">21881</ProjectCode>
-        <Baseline type="string">MT6893S</Baseline>
+        <ProjectCode type="string">21651</ProjectCode>
+        <Baseline type="string">MT6893R</Baseline>
         <Panel type="int" name="tcs3701">1</Panel>
-        <LevelMax type="int">15</LevelMax>
+        <LevelMax type="int">9</LevelMax>
         <FileVersion type="int">1</FileVersion>
     </Project>
     <Args level="2" index="2">
         <R level="3" index="1">
-            <RMax type="float">950.0f</RMax>
-            <RMaxCal type="float">950.0f</RMaxCal>
-            <RComp1 type="float">0.0000394896</RComp1>
-            <RComp2 type="float">0.0021000308</RComp2>
-            <RComp3 type="float">0.5155550545</RComp3>
+            <RMax type="float">1210.0f</RMax>
+            <RMaxCal type="float">1210.0f</RMaxCal>
+            <RComp1 type="float">0.0000463</RComp1>
+            <RComp2 type="float">0.00508</RComp2>
+            <RComp3 type="float">0.38457</RComp3>
             <RCompDel type="float">0</RCompDel>
         </R>
         <G level="3" index="2">
-            <GMax type="float">1980.0f</GMax>
-            <GMaxCal type="float">1980.0f</GMaxCal>
-            <GComp1 type="float">0.0000827717</GComp1>
-            <GComp2 type="float">0.0069426717</GComp2>
-            <GComp3 type="float">0.7234507425</GComp3>
+            <GMax type="float">2074.0f</GMax>
+            <GMaxCal type="float">2074.0f</GMaxCal>
+            <GComp1 type="float">0.0000643</GComp1>
+            <GComp2 type="float">0.01464</GComp2>
+            <GComp3 type="float">0.17515</GComp3>
             <GCompDel type="float">0</GCompDel>
         </G>
         <B level="3" index="3">
-            <BMax type="float">1100.0f</BMax>
-            <BMaxCal type="float">1100.0f</BMaxCal>
-            <BComp1 type="float">-0.0000172904</BComp1>
-            <BComp2 type="float">0.0270268153</BComp2>
-            <BComp3 type="float">-0.9518436174</BComp3>
+            <BMax type="float">838.0f</BMax>
+            <BMaxCal type="float">838.0f</BMaxCal>
+            <BComp1 type="float">0.000011819</BComp1>
+            <BComp2 type="float">0.00859</BComp2>
+            <BComp3 type="float">-0.08779</BComp3>
             <BCompDel type="float">0</BCompDel>
         </B>
         <W level="3" index="4">
-            <WMax type="float">3700.0f</WMax>
-            <WMaxCal type="float">330.0f</WMaxCal>
-            <WComp1 type="float">0.0000454187</WComp1>
-            <WComp2 type="float">-0.0064784629</WComp2>
-            <WComp3 type="float">0.1576269523</WComp3>
+            <WMax type="float">3541.0f</WMax>
+            <WMaxCal type="float">581.0f</WMaxCal>
+            <WComp1 type="float">0.0000644</WComp1>
+            <WComp2 type="float">-0.00975</WComp2>
+            <WComp3 type="float">0.32079</WComp3>
             <WCompDel type="float">0</WCompDel>
         </W>
         <Gray level="3" index="5">
-            <Grayscale1 type="float">0.24</Grayscale1>
-            <Grayscale2 type="float">0.49</Grayscale2>
-            <Grayscale3 type="float">0.27</Grayscale3>
+            <Grayscale1 type="float">0.3</Grayscale1>
+            <Grayscale2 type="float">0.5</Grayscale2>
+            <Grayscale3 type="float">0.2</Grayscale3>
         </Gray>
         <Cal level="3" index="6">
             <LevelCalArg type="float">0.91</LevelCalArg>
-            <RawRouCoeLevel1 type="float">0.090</RawRouCoeLevel1>
+            <RawRouCoeLevel1 type="float">0.11</RawRouCoeLevel1>
             <RawRouCoeLevel2 type="float">0.032</RawRouCoeLevel2>
             <RawRouCoeLevel3 type="float">0.140</RawRouCoeLevel3>
-            <RawRouCoeLevel4 type="float">0.06</RawRouCoeLevel4>
+            <RawRouCoeLevel4 type="float">0.035</RawRouCoeLevel4>
             <CalCoe type="float">900.0</CalCoe>
         </Cal>
         <RawArrays level="3" index="7">
@@ -179,31 +179,31 @@
         <SeperateLux>
             <RetType type="int">0</RetType>
             <ParagraphCount type="int">5</ParagraphCount>
-            <SeperatePoint1 type="float">28</SeperatePoint1>
-            <SeperatePoint2 type="float">53.5</SeperatePoint2>
-            <SeperatePoint3 type="float">87.5</SeperatePoint3>
-            <SeperatePoint4 type="float">115</SeperatePoint4>
+            <SeperatePoint1 type="float">21</SeperatePoint1>
+            <SeperatePoint2 type="float">45</SeperatePoint2>
+            <SeperatePoint3 type="float">67</SeperatePoint3>
+            <SeperatePoint4 type="float">127</SeperatePoint4>
             <SP1value1 type="float">0</SP1value1>
-            <SP1value2 type="float">0.090</SP1value2>
-            <SP2value1 type="float">-0.001020</SP2value1>
-            <SP2value2 type="float">0.118549</SP2value2>
-            <SP3value1 type="float">-0.000559</SP3value1>
-            <SP3value2 type="float">0.093897</SP3value2>
-            <SP4value1 type="float">-0.000436</SP4value1>
-            <SP4value2 type="float">0.083182</SP4value2>
+            <SP1value2 type="float">0.11</SP1value2>
+            <SP2value1 type="float">-0.001</SP2value1>
+            <SP2value2 type="float">0.1281</SP2value2>
+            <SP3value1 type="float">-0.0027</SP3value1>
+            <SP3value2 type="float">0.2309</SP3value2>
+            <SP4value1 type="float">-0.0004</SP4value1>
+            <SP4value2 type="float">0.0777</SP4value2>
             <SP5value1 type="float">0</SP5value1>
-            <SP5value2 type="float">0.03300</SP5value2>
+            <SP5value2 type="float">0.02</SP5value2>
         </SeperateLux>
         <FingerPrintFunction>
             <AlphaFunctionType type="int">5</AlphaFunctionType>
             <AlphaParagraphCount type="int">2</AlphaParagraphCount>
-            <FPSeperatePoint1 type="float">230</FPSeperatePoint1>
+            <FPSeperatePoint1 type="float">360</FPSeperatePoint1>
             <FPSeperatePoint2 type="float">0</FPSeperatePoint2>
             <FPSeperatePoint3 type="float">0</FPSeperatePoint3>
-            <FPParameter1 type="float">0.55</FPParameter1>
-            <FPParameter2 type="float">0</FPParameter2>
-            <FPParameter3 type="float">2.5</FPParameter3>
-            <FPParameter4 type="float">-0.324</FPParameter4>
+            <FPParameter1 type="float">2.8504</FPParameter1>
+            <FPParameter2 type="float">-0.167</FPParameter2>
+            <FPParameter3 type="float">0</FPParameter3>
+            <FPParameter4 type="float">1.1</FPParameter4>
             <FPParameter5 type="float">0</FPParameter5>
             <FPParameter6 type="float">0</FPParameter6>
         </FingerPrintFunction>
@@ -212,29 +212,29 @@
             <DCParagraphCount type="int">1</DCParagraphCount>
             <DCSeperatePoint1 type="float">0</DCSeperatePoint1>
             <DCSeperatePoint2 type="float">0</DCSeperatePoint2>
-            <DCSeperatePoint3 type="float">0</DCSeperatePoint3>
-            <DCParameter1 type="float">1</DCParameter1>
-            <DCParameter2 type="float">0</DCParameter2>
+            <DCSeperatePoint3 type="float">259</DCSeperatePoint3>
+            <DCParameter1 type="float">5.036</DCParameter1>
+            <DCParameter2 type="float">-0.275</DCParameter2>
             <DCParameter3 type="float">0</DCParameter3>
             <DCParameter4 type="float">0</DCParameter4>
             <DCParameter5 type="float">0</DCParameter5>
             <DCParameter6 type="float">0</DCParameter6>
         </DCFunction>
         <PWMFunction>
-            <PWMFunctionType type="int">3</PWMFunctionType>
+            <PWMFunctionType type="int">7</PWMFunctionType>
             <PWMParagraphCount type="int">2</PWMParagraphCount>
-            <PWMSeperatePoint1 type="float">230</PWMSeperatePoint1>
-            <PWMSeperatePoint2 type="float">0</PWMSeperatePoint2>
+            <PWMSeperatePoint1 type="float">4</PWMSeperatePoint1>
+            <PWMSeperatePoint2 type="float">1490</PWMSeperatePoint2>
             <PWMSeperatePoint3 type="float">0</PWMSeperatePoint3>
             <PWMRlimit type="float">0</PWMRlimit>
             <PWMGlimit type="float">0</PWMGlimit>
             <PWMBlimit type="float">0</PWMBlimit>
-            <PWMParameter1 type="float">1.1</PWMParameter1>
-            <PWMParameter2 type="float">0.75</PWMParameter2>
-            <PWMParameter3 type="float">0</PWMParameter3>
-            <PWMParameter4 type="float">0</PWMParameter4>
-            <PWMParameter5 type="float">0</PWMParameter5>
-            <PWMParameter6 type="float">0</PWMParameter6>
+            <PWMParameter1 type="float">0.0002726</PWMParameter1>
+            <PWMParameter2 type="float">-0.06442</PWMParameter2>
+            <PWMParameter3 type="float">11.85239</PWMParameter3>
+            <PWMParameter4 type="float">0.00035273</PWMParameter4>
+            <PWMParameter5 type="float">-0.34629</PWMParameter5>
+            <PWMParameter6 type="float">230.62853</PWMParameter6>
         </PWMFunction>
         <SpecialCustom>
             <HighLightReport type="int">0</HighLightReport>
@@ -243,10 +243,10 @@
             <LowLightStable type="int">0</LowLightStable>
             <SmoothQueue type="int">0</SmoothQueue>
             <MaxLevel type="float">2047</MaxLevel>
-            <DCLevelMax type="float">2047</DCLevelMax>
+            <DCLevelMax type="float">260</DCLevelMax>
             <ScreenDiff type="float">0</ScreenDiff>
-            <ApolloLight type="float">1</ApolloLight>
-            <ApolloMaxBrightness type="int">8191</ApolloMaxBrightness>
+            <ApolloLight type="float">0</ApolloLight>
+            <ApolloMaxBrightness type="int">2047</ApolloMaxBrightness>
             <LowLightAccuracy type="float">3.0</LowLightAccuracy>
         </SpecialCustom>
     </Args>

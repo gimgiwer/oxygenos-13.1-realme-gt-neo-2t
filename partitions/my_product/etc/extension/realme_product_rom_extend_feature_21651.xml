@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<extend_features>
+    <app_feature name="athena.ams.max.cached.processes" args="String:12|64-8|48-6|32-4|16"/>
+    <!-- userid 206625, for Need to add the super multi-screen shortcut switch to the default last page of the control center -->
+    <app_feature name="com.android.systemui.support_onelauncher"/>
+    <!-- bugid 5744664, Add the feature of GC after the first unlock -->
+    <app_feature name="com.android.launcher.gc_when_user_present"/>
+    <!-- Battery health display & 80% charge threshold -->
+    <app_feature name="os.charge.settings.batterysettings.batteryhealth"/>
+    <app_feature name="com.oplus.battery.one_key_power_save"/>
+    <!-- Never screen timeout in Settings -->
+    <app_feature name="com.android.settings.show_never_timeout" args="Boolean:true"/>
+    <!-- Remove persistent developer mode notification -->
+    <app_feature name="com.android.systemui.send_developer_mode_notification" args="Boolean:false"/>
+    <!-- Two-line desktop app labels -->
+    <app_feature name="com.android.launcher.APP_NAME_SHOW_IN_TWO_LINES"/>
+</extend_features>

@@ -1,0 +1,36 @@
+{
+  "target_device": "Realme GT Neo 2T (RMX3357)",
+  "sensor_type": "Goodix Optical Under-Display Fingerprint Sensor (UDFPS)",
+  "hal_service": "vendor.oplus.hardware.biometrics.fingerprint@2.1-service",
+  "fod_animation_packages": [
+    {
+      "package": "SystemUIFingerprintRes_13_0_FY.apk",
+      "style": "FY (Fireworks)"
+    },
+    {
+      "package": "SystemUIFingerprintRes_13_0_JD.apk",
+      "style": "JD (Starlight)"
+    },
+    {
+      "package": "SystemUIFingerprintRes_13_0_LY.apk",
+      "style": "LY (Neon)"
+    },
+    {
+      "package": "SystemUIFingerprintRes_13_0_NONE.apk",
+      "style": "NONE (Clean)"
+    },
+    {
+      "package": "SystemUIFingerprintRes_13_0_SW.apk",
+      "style": "SW (Gravity)"
+    },
+    {
+      "package": "SystemUIFingerprintRes_13_0_XW.apk",
+      "style": "XW (Aurora)"
+    },
+    {
+      "package": "SystemUIFingerprintRes_13_0_ZF.apk",
+      "style": "ZF (Cosmic)"
+    }
+  ],
+  "aosp_overlay": "RealmeUdfpsOverlay.apk"
+}
