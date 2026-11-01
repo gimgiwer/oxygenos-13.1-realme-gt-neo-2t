@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <configVersion name="2022.06.30" number="20220630">
     <androidVersion name="AndroidT" number="33" />
     <maxNum name="1000" />
@@ -18,8 +18,18 @@
         <item name="com.android.providers.media" />
         <item name="com.google.android.permissioncontroller.overlay.oplus" />
     </related>
-
     <allowed>
+        <item name="*" />
+        <item name="ru.sberbankmobile" />
+        <item name="com.idamob.tinkoff.android" />
+        <item name="ru.alfabank.mobile.android" />
+        <item name="ru.vtb24.mobilebanking.android" />
+        <item name="ru.yandex.taxi" />
+        <item name="ru.yandex.yandexmaps" />
+        <item name="ru.ozon.app.android" />
+        <item name="com.wildberries.ru" />
+        <item name="com.vkontakte.android" />
+        <item name="com.avito.android" />
         <item name="com.tencent.mm" />
         <item name="com.tencent.mobileqq" />
         <item name="com.sina.weibo" />
@@ -47,8 +57,18 @@
         <item name="com.jingyao.easybike" />
         <item name="com.didapinche.booking" />
         <item name="com.snapchat.android" />
+        <item name="ru.tinkoff.activities" />
+        <item name="ru.vtb.invest" />
+        <item name="ru.sberbank.sberinvestor" />
+        <item name="ru.yandex.searchplugin" />
+        <item name="com.yandex.browser" />
+        <item name="com.wildberries.work" />
+        <item name="ru.vk.store" />
+        <item name="ru.oneme.app" />
+        <item name="ru.gosuslugi" />
+        <item name="org.thunderdog.challegram" />
+        <item name="com.discord" />
     </allowed>
-
     <opallowed>
         <item name="com.alibaba.mobileim" />
         <item name="com.qzone" />
@@ -90,41 +110,38 @@
         <item name="com.okcupid.okcupid" />
         <item name="com.match.android.matchmobile" />
     </opallowed>
-
     <chooseRecentTask>
-        <item name = "com.sina.weibo/.wxapi.WXEntryActivity" />
-        <item name = "com.tencent.mobileqq/.wxapi.WXEntryActivity" />
-        <item name = "com.xunmeng.pinduoduo/.wxapi.WXEntryActivity" />
-        <item name = "com.tencent.tmgp.sgame/.wxapi.WXEntryActivity" />
-        <item name = "com.tencent.mm/.plugin.webview.ui.tools.QQCallbackUI" />
-        <item name = "com.taobao.taobao/com.taobao.login4android.activity.AlipaySSOResultActivity" />
-        <item name = "com.taobao.taobao/.apshare.ShareEntryActivity" />
-        <item name = "com.taobao.taobao/.weibo.WeiboShareActivity" />
-        <item name = "com.alibaba.android.rimet/com.alibaba.android.rimet.apshare.ShareEntryActivity" />
-        <item name = "com.xunmeng.pinduoduo/com.xunmeng.pinduoduo.auth.pay.qqpay.QQCallbackActivity" />
-        <item name = "com.xunmeng.pinduoduo/com.tencent.tauth.AuthActivity" />
-        <item name = "com.taobao.idlefish/com.taobao.idlefish.ResultActivity" />
-        <item name = "com.alibaba.android.rimet/com.alipay.sdk.app.AlipayResultActivity" />
-        <item name = "*/com.sina.weibo.sdk.share.WbShareResultActivity" />
-        <item name = "*/com.tencent.tauth.AuthActivity" />
-        <item name = "*/.wxapi.WXEntryActivity" />
-        <item name = "*/.wxapi.WXPayEntryActivity" />
-        <item name = "*/com.tencent.midas.wx.APMidasWXPayActivity" />
-        <item name = "*/com.tencent.midas.qq.APMidasQQWalletActivity" />
-        <item name = "*/.sinaapi.WBShareActivity" />
-        <item name = "*/com.alipay.sdk.app.AlipayResultActivity" />
-        <item name = "*/com.alibaba.android.rimet.wxapi.WXEntryActivity" />
+        <item name="com.sina.weibo/.wxapi.WXEntryActivity" />
+        <item name="com.tencent.mobileqq/.wxapi.WXEntryActivity" />
+        <item name="com.xunmeng.pinduoduo/.wxapi.WXEntryActivity" />
+        <item name="com.tencent.tmgp.sgame/.wxapi.WXEntryActivity" />
+        <item name="com.tencent.mm/.plugin.webview.ui.tools.QQCallbackUI" />
+        <item name="com.taobao.taobao/com.taobao.login4android.activity.AlipaySSOResultActivity" />
+        <item name="com.taobao.taobao/.apshare.ShareEntryActivity" />
+        <item name="com.taobao.taobao/.weibo.WeiboShareActivity" />
+        <item name="com.alibaba.android.rimet/com.alibaba.android.rimet.apshare.ShareEntryActivity" />
+        <item name="com.xunmeng.pinduoduo/com.xunmeng.pinduoduo.auth.pay.qqpay.QQCallbackActivity" />
+        <item name="com.xunmeng.pinduoduo/com.tencent.tauth.AuthActivity" />
+        <item name="com.taobao.idlefish/com.taobao.idlefish.ResultActivity" />
+        <item name="com.alibaba.android.rimet/com.alipay.sdk.app.AlipayResultActivity" />
+        <item name="*/com.sina.weibo.sdk.share.WbShareResultActivity" />
+        <item name="*/com.tencent.tauth.AuthActivity" />
+        <item name="*/.wxapi.WXEntryActivity" />
+        <item name="*/.wxapi.WXPayEntryActivity" />
+        <item name="*/com.tencent.midas.wx.APMidasWXPayActivity" />
+        <item name="*/com.tencent.midas.qq.APMidasQQWalletActivity" />
+        <item name="*/.sinaapi.WBShareActivity" />
+        <item name="*/com.alipay.sdk.app.AlipayResultActivity" />
+        <item name="*/com.alibaba.android.rimet.wxapi.WXEntryActivity" />
     </chooseRecentTask>
-
     <chooseSkipChoose>
-        <pkg name="*" >
-            <item name = "com.sina.weibo/com.taobao.share.view.WeiboShareActivity" />
-            <item name = "com.sina.weibo/.composerinde.ComposerDispatchActivity" />
-            <item name = "com.eg.android.AlipayGphone/com.alipay.android.app.TransProcessPayActivity" />
-            <item name = "com.eg.android.AlipayGphone/com.alipay.android.msp.ui.views.MspContainerActivity" />
+        <pkg name="*">
+            <item name="com.sina.weibo/com.taobao.share.view.WeiboShareActivity" />
+            <item name="com.sina.weibo/.composerinde.ComposerDispatchActivity" />
+            <item name="com.eg.android.AlipayGphone/com.alipay.android.app.TransProcessPayActivity" />
+            <item name="com.eg.android.AlipayGphone/com.alipay.android.msp.ui.views.MspContainerActivity" />
         </pkg>
     </chooseSkipChoose>
-
     <crossAuthority>
         <item name="media" />
         <item name="mms" />
@@ -140,5 +157,4 @@
         <item name="com.google.android.apps.photos.contentprovider" />
         <item name="com.google.android.apps.docs.storage" />
     </crossAuthority>
-
 </configVersion>

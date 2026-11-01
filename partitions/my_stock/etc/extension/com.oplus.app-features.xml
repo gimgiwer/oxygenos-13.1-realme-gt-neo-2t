@@ -9,4 +9,25 @@
 	<app_feature name="os.tool.onetrace.thermal.metric" args="boolean:false"/>
 	<app_feature name="os.tool.onetrace.performance.ottrace" args="boolean:false"/>
 	<app_feature name="os.tool.onetrace.performance.ood" args="boolean:false"/>
+	<app_feature name="com.android.systemui.device_rm"/>
+	<app_feature name="com.android.systemui.customized_project_charging_anim"/>
+	<app_feature name="com.android.systemui.support_33w_show_supervooc_or_superdart"/>
+	<app_feature name="com.android.systemui.support.show_charging_wattage"/>
+	<app_feature name="com.android.systemui.show_charging_with_ultraDart"/>
+	<app_feature name="com.android.systemui.pc_synergy" args="boolean:true"/>
+	<!-- LuckyTool Native Feature Unlocks -->
+	<app_feature name="com.android.systemui.send_developer_mode_notification" args="boolean:false"/>
+	<app_feature name="com.android.systemui.otg_auto_close_alarm_disable" args="boolean:true"/>
+	<app_feature name="com.android.settings.show_never_timeout" args="boolean:true"/>
+	<app_feature name="com.android.settings.verification_dialog.disable" args="boolean:true"/>
+	<app_feature name="com.android.launcher.APP_NAME_SHOW_IN_TWO_LINES" args="boolean:true"/>
+	<app_feature name="com.oplus.battery.phoneusage.screenon.hide" args="boolean:false"/>
+	<app_feature name="oplus.camera.disable_flashlight_strength" args="boolean:false"/>
+	<app_feature name="com.oplus.10bits.heic.encode.support" args="boolean:true"/>
+	<app_feature name="com.oplus.feature.video.10bit.support" args="boolean:true"/>
+	<app_feature name="com.oplus.camera.support.frame.watermark" args="boolean:true"/>
+	<app_feature name="com.oplus.camera.support.ai.master.watermark" args="boolean:true"/>
+	<app_feature name="com.oplus.director.filter.support" args="boolean:true"/>
+	<app_feature name="com.oplus.photo.master.filter.type.list" args="String:Radiance.cube.rgb.bin,Serenity.cube.rgb.bin,Emerald.cube.rgb.bin"/>
+	<app_feature name="com.oplus.portrait.master.filter.type.list" args="String:Radiance.cube.rgb.bin,Serenity.cube.rgb.bin,Emerald.cube.rgb.bin"/>
 </extend_features>

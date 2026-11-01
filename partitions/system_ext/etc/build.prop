@@ -59,9 +59,15 @@ dalvik.vm.ps-min-first-save-ms = 3000
 debug.onetrace.tag=0
 debug.onetrace.native.tag=0
 persist.sys.horae.enable=1
-persist.sys.oplus.nandswap.condition=true
-persist.sys.oplus.nandswap=true
-persist.sys.oplus.hybridswap_app_memcg=true
+persist.sys.oplus.nandswap.condition=false
+persist.sys.oplus.nandswap=false
+persist.sys.oplus.hybridswap_app_memcg=false
+persist.sys.oplus.nandswap.swapsize=0
+persist.sys.oplus.nandswap.swapsize.curr=0
+persist.sys.oplus.nandswap.lvl=0
+ro.oplus.nandswap.support=false
+ro.oplus.market.name=realme GT Neo 2T
+ro.oplus.market.enname=realme GT Neo 2T
 persist.sys.midasd.enable=1
 persist.bluetooth.disableabsvol=false
 persist.bluetooth.absvolume_support=true
@@ -71,6 +77,7 @@ persist.vendor.service.bt.iotinfo.report.enable=true
 persist.bluetooth.bqr.event_mask=14
 persist.bluetooth.bqr.min_interval_ms=6000
 persist.bluetooth.a2dp.lhdc=true
+persist.bluetooth.a2dp_offload.disabled=false
 persist.sys.oplus.bt.diagnose_tool_on=true
 persist.sys.bluetooth.wearcheck_support=true
 persist.sys.oplus.bt.cache_hcilog_mode=1
@@ -97,7 +104,7 @@ persist.bluetooth.apc_enable=true
 persist.sys.bluetooth.random=true
 persist.sys.oplus.bt.binaural_record=true
 persist.vendor.oplus.vendorxml.enable=1
-persist.vendor.enable.hans=true
+persist.vendor.enable.hans=false
 persist.vendor.enable.preload=true
 persist.vendor.enable.cpulimit=true
 ro.build.version.oplus.api=26
@@ -105,7 +112,7 @@ ro.build.version.oplus.sub_api=8
 # oplus add props end
 # end of file
 # build prop start
-ro.oplus.image.system_ext.brand=oneplus
+ro.oplus.image.system_ext.brand=realme
 ro.oplus.image.system_ext.area=gdpr
 ro.oplus.image.system_ext.date=2023-11-01 23:03:46
 ro.oplus.image.system_ext.date.utc=1698851026
@@ -125,3 +132,57 @@ ro.oplus.camera.speechassist=true
 # Do not write image version and type prop for /system_ext.oneplus_gdpr
 # Do not write image version and type prop for /system_ext.system_ext_patch.release
 ro.oplus.image.system_ext.version=.f8979cb3
+
+# Realme GT Neo 2T (RMX3357) Customizations
+ro.oplus.callrecord=1
+persist.sys.oplus.callrecord=1
+ro.telephony.call_recording=1
+audio.safemedia.bypass=true
+persist.audio.safemedia.bypass=true
+ro.config.ce_limit_volume=false
+ro.oplus.audio.effect.ce_limit=false
+persist.sys.oplus.audio.limit=0
+
+# 5G & Telephony NR/VoWiFi/VoNR Unlocks
+ro.oplus.radio.hide_nr_switch=0
+ro.oplus.radio.auto_nr_mode=3
+ro.vendor.mtk_ps1_rat=N/C/Lf/Lt/W/G
+ro.telephony.default_network=33,33
+persist.vendor.mtk.vonr.enable=3
+persist.vendor.mtk.wfc.enable=1
+persist.radio.is_vonr_enabled_0=true
+persist.radio.is_vonr_enabled_1=true
+persist.vendor.radio.smart_5g=1
+persist.vendor.radio.5g=1
+persist.vendor.radio.5g_mode=sa_nsa
+persist.vendor.radio.smart.5g=1
+persist.vendor.radio.nr_disable=0
+persist.vendor.radio.volte_support=1
+persist.vendor.radio.vowifi_support=1
+persist.vendor.radio.vonr_support=1
+persist.vendor.radio.vilte_support=1
+persist.vendor.radio.viwifi_support=1
+ro.oplus.telephony.volte_support=1
+ro.oplus.telephony.vowifi_support=1
+ro.oplus.telephony.vonr_support=1
+ro.oplus.telephony.dual_5g_support=1
+ro.oplus.telephony.smart_5g_support=1
+persist.sys.oplus.radio.5g_sa=1
+
+# OPlus Features: Multi-App, Super Volume, Audio & Fast Pair
+persist.sys.multiapp.allapps=true
+ro.oplus.multiapp.support_all=true
+ro.oplus.audio.support.meta_audio=1
+ro.oplus.audio.super_volume=true
+persist.sys.volume.super_mode=1
+ro.oplus.bt.earphone_fast_pair=true
+persist.bluetooth.fast_pair.enabled=true
+
+# NeoCore Companion ART Runtime & Garbage Collection Tuning (In-ROM Native)
+dalvik.vm.heapstartsize=12m
+dalvik.vm.heapgrowthlimit=512m
+dalvik.vm.heapsize=768m
+dalvik.vm.heaptargetutilization=0.70
+dalvik.vm.heapminfree=12m
+dalvik.vm.heapmaxfree=48m
+dalvik.vm.dex2oat64.enabled=true

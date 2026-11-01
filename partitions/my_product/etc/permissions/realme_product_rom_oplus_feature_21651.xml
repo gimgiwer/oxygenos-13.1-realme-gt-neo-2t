@@ -1,0 +1,66 @@
+<oplus-config>
+
+    <!-- ifdef VENDOR_EDIT -->
+    <!-- lifeng@PSW.AD.RM.Feature.0000, 2021/01/28, Add for gt mode feature -->
+    <oplus-feature name="oplus.software.support.gt.mode" />
+    <!-- endif VENDOR_EDIT -->
+    <!-- steve.shen@OPTI, 2021/03/12, Add for animation scroll opt -->
+    <!-- belong to Android team -->
+    <oplus-feature name="oplus.software.scroll.animation_opt" />
+    <!-- LuoChuang@ANDROID.INPUT, 2021/12/04 -->
+    <oplus-feature name="oplus.software.long_press_powerkey_shutdown"/>
+
+    <!-- Radio, 5G SA/NSA, VoNR, VoWiFi, Dual 5G support -->
+    <oplus-feature name="oplus.software.radio.support_5g" />
+    <oplus-feature name="oplus.software.radio.show_5g_nr_mode" />
+    <oplus-feature name="oplus.software.radio.support_dual_nr" />
+    <oplus-feature name="oplus.software.radio.dual_nr_enabled" />
+    <oplus-feature name="oplus.software.radio.dual_nr_toggle_enabled" />
+    <oplus-feature name="oplus.software.radio.vonr_switch_enabled" />
+    <oplus-feature name="oplus.software.radio.smart5g_sa_enabled" />
+    <oplus-feature name="oplus.software.radio.smart_wificalling" />
+    <oplus-feature name="oplus.software.radio.show_hd_plus" />
+    <oplus-feature name="oplus.software.radio.custom_ecclist_writable" />
+
+
+    <!-- Display, Visuals & DC Dimming -->
+    <oplus-feature name="oplus.software.display.dcbacklight.support" />
+    <oplus-feature name="oplus.software.display.osie_aipq_support" />
+    <oplus-feature name="oplus.software.display.video_color_boost_support" />
+    <oplus-feature name="oplus.software.display.game_color_plus_v2_support" />
+    <oplus-feature name="oppo.game.color.plus.v2.support" />
+    <oplus-feature name="oplus.software.display.edgelight_support" />
+    <oplus-feature name="oplus.software.display.wcg_2.0_support" />
+
+    <!-- Super Volume 200%/300% & Spatial Audio -->
+    <oplus-feature name="oplus.software.audio.super_volume" />
+    <oplus-feature name="oplus.software.audio.super_volume_3x" />
+    <oplus-feature name="oplus.software.audio.super_volume_call_earpiece" />
+    
+    <!-- Biometrics, FOD & Sensors -->
+    <oplus-feature name="oplus.software.fingeprint_quick_launch" />
+    <oplus-feature name="oplus.software.fingerprint_quick_launch" />
+    <oplus-feature name="oplus.software.fingerprint.heartrate_support" />
+    <oplus-feature name="oppo.autolight.userotate.support" />
+
+    <!-- Connectivity, SLA, Dual Wi-Fi & PC Synergy -->
+    <oplus-feature name="oplus.software.wlan.dual_wifi" />
+    <oplus-feature name="oplus.software.wlan.sla" />
+    <oplus-feature name="oplus.software.pcconnect.support" />
+    <oplus-feature name="oplus.software.linker.support" />
+    <oplus-feature name="oplus.software.support_fluid_entry" />
+    <oplus-feature name="com.oplus.software.support.mini_capsule" />
+
+    <!-- Smart Sensing & Media Features -->
+    <oplus-feature name="oplus.software.aon_luminance_control" />
+    <oplus-feature name="oplus.software.background_stream_tileservice_enabled" />
+    <oplus-feature name="oplus.software.sidebar.background_stream_support" />
+
+    <!-- LuckyTool Native Feature Unlocks -->
+    <oplus-feature name="oplus.software.screen_off_never_support" />
+    <oplus-feature name="oplus.software.key_quickoperate_torch" />
+    <oplus-feature name="oplus.software.defaultapp.remove_force_launcher" />
+    <oplus-feature name="oplus.software.support.zoom.multi_mode" />
+    <oplus-feature name="oplus.software.wms.disable_preload_splash" />
+    <oplus-feature name="oplus.software.game.cold.start.speedup.enable" />
+</oplus-config>

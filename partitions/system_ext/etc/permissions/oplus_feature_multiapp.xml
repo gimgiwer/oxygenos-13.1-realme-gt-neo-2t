@@ -2,4 +2,6 @@
     <!-- ZhangJiashu@ANDROID.MULTIUSER, 2022/05/11, add for monitor multi app user's errors-->
     <oplus-feature name="oplus.software.multiapp.error_monitor" />
     <!-- ZhangJiashu@ANDROID.MULTIUSER, 2022/05/11, add end -->
+    <oplus-feature name="oplus.software.multiapp_support_all" />
+    <oplus-feature name="oplus.software.multiapp.all_apps" />
 </oplus-config>

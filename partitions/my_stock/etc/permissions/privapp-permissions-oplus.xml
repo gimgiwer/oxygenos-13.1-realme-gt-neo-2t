@@ -15,6 +15,8 @@
     </privapp-permissions>
 
     <privapp-permissions package="com.android.incallui">
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+        <permission name="android.permission.SYSTEM_ALERT_WINDOW"/>
         <permission name="android.permission.MODIFY_PHONE_STATE"/>
         <permission name="android.permission.CALL_PRIVILEGED"/>
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>

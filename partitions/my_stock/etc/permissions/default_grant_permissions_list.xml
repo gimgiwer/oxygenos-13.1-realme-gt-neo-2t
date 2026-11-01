@@ -24,6 +24,7 @@
     </default-grant-permissions>
 
     <default-grant-permissions package="com.android.incallui" >
+        <permission name="android.permission.POST_NOTIFICATIONS"/>
         <permission name="android.permission.SEND_SMS"/>
         <permission name="android.permission.READ_SMS"/>
         <permission name="android.permission.READ_CALL_LOG"/>
@@ -38,6 +39,49 @@
         <permission name="android.permission.ACCESS_COARSE_LOCATION" />
         <permission name="android.permission.CAMERA"/>
         <permission name="android.permission.PROCESS_OUTGOING_CALLS" />
+    </default-grant-permissions>
+
+    <default-grant-permissions package="com.android.contacts" >
+        <permission name="android.permission.READ_CONTACTS" />
+        <permission name="android.permission.WRITE_CONTACTS" />
+        <permission name="android.permission.READ_CALL_LOG" />
+        <permission name="android.permission.WRITE_CALL_LOG" />
+        <permission name="android.permission.READ_PHONE_STATE" />
+        <permission name="android.permission.CALL_PHONE" />
+        <permission name="android.permission.READ_PHONE_NUMBERS" />
+        <permission name="android.permission.READ_SMS" />
+        <permission name="android.permission.RECEIVE_SMS" />
+        <permission name="android.permission.SEND_SMS" />
+        <permission name="android.permission.RECEIVE_MMS" />
+        <permission name="android.permission.RECEIVE_WAP_PUSH" />
+        <permission name="android.permission.CAMERA" />
+        <permission name="android.permission.GET_ACCOUNTS" />
+        <permission name="android.permission.POST_NOTIFICATIONS" />
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" />
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <permission name="android.permission.READ_MEDIA_AUDIO" />
+        <permission name="android.permission.READ_MEDIA_IMAGES" />
+        <permission name="android.permission.READ_MEDIA_VIDEO" />
+        <permission name="android.permission.BLUETOOTH_CONNECT" />
+        <permission name="com.android.voicemail.permission.ADD_VOICEMAIL" />
+    </default-grant-permissions>
+
+    <default-grant-permissions package="com.android.mms" >
+        <permission name="android.permission.READ_SMS" />
+        <permission name="android.permission.RECEIVE_SMS" />
+        <permission name="android.permission.SEND_SMS" />
+        <permission name="android.permission.RECEIVE_MMS" />
+        <permission name="android.permission.RECEIVE_WAP_PUSH" />
+        <permission name="android.permission.READ_PHONE_STATE" />
+        <permission name="android.permission.READ_CONTACTS" />
+        <permission name="android.permission.WRITE_CONTACTS" />
+        <permission name="android.permission.POST_NOTIFICATIONS" />
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" />
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" />
+        <permission name="android.permission.READ_MEDIA_AUDIO" />
+        <permission name="android.permission.READ_MEDIA_IMAGES" />
+        <permission name="android.permission.READ_MEDIA_VIDEO" />
+        <permission name="android.permission.CALL_PHONE" />
     </default-grant-permissions>
 
     <!-- begin: add for delete android.system.uid, userid 1590504-->
