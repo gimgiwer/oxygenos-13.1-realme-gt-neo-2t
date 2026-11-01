@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configs>
+    <version>0</version>
+  <Policys>
+    <Policy condition="TESTCARD &amp;&amp; OTA">16</Policy>
+    <Policy condition="TESTCARD &amp;&amp; !OTA">-1</Policy>
+    <Policy condition="!TESTCARD &amp;&amp; !HEAD &amp;&amp; !WIFI2G &amp;&amp; !WIFI5G">3</Policy><!--earpiece off-->
+    <Policy condition="!TESTCARD &amp;&amp; HEAD &amp;&amp; !WIFI2G &amp;&amp; !WIFI5G">5</Policy><!--earpiece on-->
+    <Policy condition="!TESTCARD &amp;&amp; !HEAD &amp;&amp; WIFI2G &amp;&amp; !WIFI5G">8</Policy><!--earpiece off & wifi2.4-->
+    <Policy condition="!TESTCARD &amp;&amp; !HEAD &amp;&amp; !WIFI2G &amp;&amp; WIFI5G">8</Policy><!--earpiece off & wifi5-->
+    <Policy condition="!TESTCARD &amp;&amp; HEAD &amp;&amp; WIFI2G &amp;&amp; !WIFI5G">10</Policy><!--earpiece on & wifi2.4-->
+    <Policy condition="!TESTCARD &amp;&amp; HEAD &amp;&amp; !WIFI2G &amp;&amp; WIFI5G">10</Policy><!--earpiece on & wifi5-->
+    <Policy condition="!TESTCARD &amp;&amp; !HEAD &amp;&amp; WIFI2G &amp;&amp; WIFI5G">13</Policy><!--earpiece off & wifi2.4 & wifi5-->
+    <Policy condition="!TESTCARD &amp;&amp; HEAD &amp;&amp; WIFI2G &amp;&amp; WIFI5G">15</Policy><!--earpiece on & wifi2.4 & wifi5-->
+  </Policys>
+  <Events>
+    <Event class="HeadNearEvent" name="HEAD">1</Event>
+    <Event class="WIFI2p4GEvent" name="WIFI2G">3</Event>
+    <Event class="WIFI5GEvent" name="WIFI5G">2</Event>
+    <Event class="TestCardEvent" name="TESTCARD">0</Event>
+    <Event class="SwtpEvent" name="OTA">4</Event>
+  </Events>
+  <ScenarioMap>
+    <Scenario event_mask="0" sns_channel="1">1</Scenario>
+    <Scenario event_mask="0" sns_channel="2">1</Scenario>
+    <Scenario event_mask="0" sns_channel="3">1</Scenario>
+    <Scenario event_mask="0" sns_channel="256">2</Scenario>
+    <Scenario event_mask="0" sns_channel="512">2</Scenario>
+    <Scenario event_mask="0" sns_channel="768">2</Scenario>
+    <Scenario event_mask="0" sns_channel="769">3</Scenario>
+    <Scenario event_mask="0" sns_channel="769">3</Scenario>
+    <Scenario event_mask="0" sns_channel="769">3</Scenario>
+    <Scenario event_mask="0" sns_channel="770">3</Scenario>
+    <Scenario event_mask="0" sns_channel="770">3</Scenario>
+    <Scenario event_mask="0" sns_channel="770">3</Scenario>
+    <Scenario event_mask="0" sns_channel="771">3</Scenario>
+    <Scenario event_mask="0" sns_channel="771">3</Scenario>
+    <Scenario event_mask="0" sns_channel="771">3</Scenario>
+    <Scenario event_mask="0" sns_channel="0">4</Scenario>
+    <Scenario event_mask="2" sns_channel="0">5</Scenario>
+    <Scenario event_mask="8" sns_channel="1">6</Scenario>
+    <Scenario event_mask="8" sns_channel="2">6</Scenario>
+    <Scenario event_mask="8" sns_channel="3">6</Scenario>
+    <Scenario event_mask="4" sns_channel="1">6</Scenario>
+    <Scenario event_mask="4" sns_channel="2">6</Scenario>
+    <Scenario event_mask="4" sns_channel="3">6</Scenario>
+    <Scenario event_mask="8" sns_channel="256">7</Scenario>
+    <Scenario event_mask="8" sns_channel="512">7</Scenario>
+    <Scenario event_mask="8" sns_channel="768">7</Scenario>
+    <Scenario event_mask="4" sns_channel="256">7</Scenario>
+    <Scenario event_mask="4" sns_channel="512">7</Scenario>
+    <Scenario event_mask="4" sns_channel="768">7</Scenario>
+    <Scenario event_mask="8" sns_channel="769">8</Scenario>
+    <Scenario event_mask="8" sns_channel="769">8</Scenario>
+    <Scenario event_mask="8" sns_channel="769">8</Scenario>
+    <Scenario event_mask="8" sns_channel="770">8</Scenario>
+    <Scenario event_mask="8" sns_channel="770">8</Scenario>
+    <Scenario event_mask="8" sns_channel="770">8</Scenario>
+    <Scenario event_mask="8" sns_channel="771">8</Scenario>
+    <Scenario event_mask="8" sns_channel="771">8</Scenario>
+    <Scenario event_mask="8" sns_channel="771">8</Scenario>
+    <Scenario event_mask="4" sns_channel="769">8</Scenario>
+    <Scenario event_mask="4" sns_channel="769">8</Scenario>
+    <Scenario event_mask="4" sns_channel="769">8</Scenario>
+    <Scenario event_mask="4" sns_channel="770">8</Scenario>
+    <Scenario event_mask="4" sns_channel="770">8</Scenario>
+    <Scenario event_mask="4" sns_channel="770">8</Scenario>
+    <Scenario event_mask="4" sns_channel="771">8</Scenario>
+    <Scenario event_mask="4" sns_channel="771">8</Scenario>
+    <Scenario event_mask="4" sns_channel="771">8</Scenario>
+    <Scenario event_mask="8" sns_channel="0">9</Scenario>
+    <Scenario event_mask="4" sns_channel="0">9</Scenario>
+    <Scenario event_mask="10" sns_channel="0">10</Scenario>
+    <Scenario event_mask="6" sns_channel="0">10</Scenario>
+    <Scenario event_mask="12" sns_channel="1">11</Scenario>
+    <Scenario event_mask="12" sns_channel="2">11</Scenario>
+    <Scenario event_mask="12" sns_channel="3">11</Scenario>
+    <Scenario event_mask="12" sns_channel="256">12</Scenario>
+    <Scenario event_mask="12" sns_channel="512">12</Scenario>
+    <Scenario event_mask="12" sns_channel="768">12</Scenario>
+    <Scenario event_mask="12" sns_channel="769">13</Scenario>
+    <Scenario event_mask="12" sns_channel="769">13</Scenario>
+    <Scenario event_mask="12" sns_channel="769">13</Scenario>
+    <Scenario event_mask="12" sns_channel="770">13</Scenario>
+    <Scenario event_mask="12" sns_channel="770">13</Scenario>
+    <Scenario event_mask="12" sns_channel="770">13</Scenario>
+    <Scenario event_mask="12" sns_channel="771">13</Scenario>
+    <Scenario event_mask="12" sns_channel="771">13</Scenario>
+    <Scenario event_mask="12" sns_channel="771">13</Scenario>
+    <Scenario event_mask="12" sns_channel="0">14</Scenario>
+    <Scenario event_mask="14" sns_channel="0">15</Scenario>
+    <Scenario event_mask="1" sns_channel="0">16</Scenario>
+  </ScenarioMap>
+</Configs>
+

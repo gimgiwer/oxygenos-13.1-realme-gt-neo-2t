@@ -1,0 +1,8 @@
+//my_region/etc/NOTICE.xml.gz 1
+//my_region/etc/oplus_carrier_config.xml 49
+//my_region/etc/startup/blacklist_default.xml 51-54
+//my_region/etc/startup/safe_boot_whitelist.xml 55-56
+//my_region/etc/startup/sys_startup_v3_config_list.xml 57-59
+//my_region/etc/startup/sys_startupmanager_config_list.xml 60-62
+//my_region/plugin/LogKitUploadPlugin/LogKitUploadPlugin.apk 64-713
+//my_region/plugin/SafeCenterConfigPlugin/SafeCenterConfigPlugin.apk 714-857

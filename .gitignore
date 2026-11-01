@@ -1,0 +1,26 @@
+# Firmware Image & Binary Exclusions
+*.img
+*.bin
+*.apk
+*.so
+*.vdex
+*.odex
+*.art
+*.dex
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# Intermediate & Temporary Artifacts
+*~
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+temp/
+tmp/
