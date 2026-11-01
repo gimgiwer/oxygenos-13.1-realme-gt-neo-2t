@@ -25,7 +25,7 @@ on post-fs-data
  mkdir /data/debuglogger 0770 shell log
 
 service netdiag /system/bin/netdiag
-    class main
+    disabled
     user shell
     group log system radio sdcard_rw inet shell media_rw net_raw net_admin net_bw_stats readproc net_bt input 
     capabilities NET_ADMIN NET_RAW

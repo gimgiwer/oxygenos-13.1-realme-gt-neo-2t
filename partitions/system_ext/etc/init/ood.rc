@@ -9,7 +9,7 @@ on property:sys.boot_completed=1 && property:persist.sys.ood.enable=0
     stop ood
 
 on property:sys.boot_completed=1 && property:persist.sys.ood.enable=1
-    start ood
+    # start ood
 
 on init
     setprop sys.oplus.ood.onetrace.diag false

@@ -649,11 +649,6 @@ on init
     chmod 0660 /sys/power/wake_lock
     chmod 0660 /sys/power/wake_unlock
 
-    chown system system /sys/class/qcom-haptics/lra_calibration
-    chown system system /sys/class/qcom-haptics/lra_frequency_hz
-    chown system system /sys/class/qcom-haptics/lra_impedance
-    chmod 0220 /sys/class/qcom-haptics/lra_calibration
-    write /sys/class/qcom-haptics/lra_frequency_hz 1
 
 #Qingjun.Wang@Tech.BSP.Haptic, 2020/04/15,  Add for vibration dev file，begin
     # This allows the ledtrig-transient properties to be created here so
@@ -692,10 +687,6 @@ on init
     chown system system /sys/class/leds/vibrator/ram_test
     chown system system /sys/class/leds/vibrator/f0_data
     chmod 0666 /sys/class/leds/vibrator/f0_data
-    chown system system /sys/class/qcom-haptics/lra_calibration
-    chown system system /sys/class/qcom-haptics/lra_frequency_hz
-    chown system system /sys/class/qcom-haptics/lra_impedance
-    chmod 0220 /sys/class/qcom-haptics/lra_calibration
     chmod 0666 /dev/awinic_haptic
     chmod 0777 /sys/class/leds/vibrator/gun_type
     chmod 0777 /sys/class/leds/vibrator/bullet_nr
@@ -705,7 +696,6 @@ on init
     chmod 0666 /sys/class/leds/vibrator/index
     chmod 0660 /sys/class/leds/vibrator/rtp
     chmod 0666 /sys/class/leds/vibrator/motor_old
-    write /sys/class/qcom-haptics/lra_frequency_hz 1
     # Start logd before any other services run to ensure we capture all of their logs.
     start logd
     # Start lmkd before any other services run so that it can register them
@@ -1613,12 +1603,6 @@ on boot
     chown system system /sys/class/leds/vibrator/f0_data
     chmod 0666 /sys/class/leds/vibrator/f0_data
 #tongfeng.Huang@PSW.BSP.CHG.Basic, 2018/12/03,  Add for vibration dev file，end
-    chown system system /sys/class/qcom-haptics/lra_calibration
-    chmod 0220 /sys/class/qcom-haptics/lra_calibration
-    chown system system /sys/class/qcom-haptics/lra_frequency_hz
-    chown system system /sys/class/qcom-haptics/lra_impedance
-    chown system system /sys/class/qcom-haptics/lra_cal_rc_clk_cal_count
-    chown system system /sys/class/qcom-haptics/lra_cal_cl_t_lra_us
     chmod 0666 /dev/awinic_haptic
     chmod 0777 /sys/class/leds/vibrator/gun_type
     chmod 0777 /sys/class/leds/vibrator/bullet_nr

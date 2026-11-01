@@ -9,7 +9,7 @@ on post-fs-data
     chmod 0440 /data/debuglogger/console-ramoops-0
 
 service mobile_log_d /system/bin/mobile_log_d
-    class main
+    disabled
 
 service wifisalogstart /system/bin/mobile_log_d --ftrace wifisa
     oneshot

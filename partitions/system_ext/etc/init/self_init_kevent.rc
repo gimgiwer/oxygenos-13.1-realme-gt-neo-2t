@@ -22,7 +22,7 @@ on post-fs-data
     mkdir /data/persist_log/DCS/kevent 0777 system system
 
 service oplus_kevents /system/system_ext/bin/oplus_kevent
-    class late_start
+    disabled
     user system
     group root system
 # endif /* COLOROS_EDIT */

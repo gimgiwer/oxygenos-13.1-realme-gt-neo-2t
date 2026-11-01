@@ -4,12 +4,12 @@ on post-fs-data
     mkdir /data/debuglogger 0770 shell log
 
 service emdlogger /system/system_ext/bin/emdlogger
-    class main
+    disabled
     user shell
     group log system shell radio sdcard_rw inet sdcard_r media_rw
 
 on property:vold.decrypt=trigger_restart_framework
-    start emdlogger
+    # start emdlogger
 
 on property:persist.vendor.em.dy.debug=1
     stop emdlogger

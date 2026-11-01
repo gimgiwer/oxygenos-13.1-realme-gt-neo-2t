@@ -39,7 +39,7 @@ service debug_assert_tip /system/system_ext/bin/asserttip
     disabled
 
 service criticallog system/system_ext/bin/criticallog
-   class main
+   disabled
    user system
    group system root shell
 

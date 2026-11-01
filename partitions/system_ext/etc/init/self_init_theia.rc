@@ -19,7 +19,7 @@
 #Gang.Yang, 2019/11/08, Add for record theia events
 
 service oplus_theias /system/system_ext/bin/oplus_theia
-    class late_start
+    disabled
     user system
     group root system
     socket theia_socket stream 666 system system

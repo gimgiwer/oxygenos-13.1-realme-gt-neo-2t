@@ -1,4 +1,5 @@
 #!/system/bin/sh
+exit 0
 
 nandswap_tool=/product/bin/nandswap_tool
 swapfile_path=/data/nandswap/swapfile

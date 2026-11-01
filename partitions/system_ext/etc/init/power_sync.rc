@@ -1,0 +1,66 @@
+# ==============================================================================
+# NeoCore Kernel & System Tuning (PID 1 Init Directives)
+# Target: Realme GT Neo 2T (RMX3357 / MediaTek Dimensity 1200 MT6893)
+# Author: gimgiwer (Integrated natively into OxygenOS 13.1 ROM)
+# ==============================================================================
+
+on boot
+    # Virtual Memory & ZRAM Tuning
+    write /proc/sys/vm/swappiness 100
+    write /proc/sys/vm/watermark_scale_factor 150
+    write /proc/sys/vm/vfs_cache_pressure 100
+
+    # Default Balanced Profile Initialization
+    write /proc/sys/kernel/sched_power_profile 2
+    write /sys/kernel/ged/hal/dvfs_margin_value 15
+    write /sys/module/ged/parameters/gx_fb_dvfs_margin 150
+    write /proc/ppm/policy/forcelimit_cpu_core "-1 -1 -1 -1 -1 -1"
+    write /proc/touchpanel/game_switch_enable 1
+
+# Instant High Performance toggle triggers from OxygenOS framework
+on property:sys.oplus.high.performance=1
+    setprop sys.neocore.power_profile 3
+
+on property:sys.oplus.high.performance=0
+    setprop sys.neocore.power_profile 2
+
+# Instant PID 1 reactions for Neocore profiles (Zero Userspace Latency)
+on property:sys.neocore.power_profile=3
+    write /proc/sys/kernel/sched_power_profile 3
+    write /sys/kernel/ged/hal/dvfs_margin_value 15
+    write /sys/module/ged/parameters/gx_fb_dvfs_margin 150
+    write /proc/ppm/policy/forcelimit_cpu_core "-1 -1 -1 -1 -1 -1"
+    write /proc/touchpanel/game_switch_enable 1
+
+on property:sys.neocore.power_profile=0
+    write /proc/sys/kernel/sched_power_profile 0
+    write /sys/kernel/ged/hal/dvfs_margin_value 10
+    write /sys/module/ged/parameters/gx_fb_dvfs_margin 100
+    write /proc/ppm/policy/forcelimit_cpu_core "-1 -1 0 0 -1 -1"
+    write /proc/touchpanel/game_switch_enable 0
+
+on property:sys.neocore.power_profile=1
+    write /proc/sys/kernel/sched_power_profile 1
+    write /sys/kernel/ged/hal/dvfs_margin_value 10
+    write /sys/module/ged/parameters/gx_fb_dvfs_margin 100
+    write /proc/ppm/policy/forcelimit_cpu_core "-1 -1 -1 -1 -1 -1"
+    write /proc/touchpanel/game_switch_enable 1
+
+on property:sys.neocore.power_profile=2
+    write /proc/sys/kernel/sched_power_profile 2
+    write /sys/kernel/ged/hal/dvfs_margin_value 15
+    write /sys/module/ged/parameters/gx_fb_dvfs_margin 150
+    write /proc/ppm/policy/forcelimit_cpu_core "-1 -1 -1 -1 -1 -1"
+    write /proc/touchpanel/game_switch_enable 1
+
+# One-time post-boot native optimization service (runs once after boot_completed)
+service neocore_init /system/bin/sh /system_ext/bin/neocore_init.sh
+    class late_start
+    user root
+    group root system
+    oneshot
+    disabled
+    seclabel u:r:init:s0
+
+on property:sys.boot_completed=1
+    start neocore_init

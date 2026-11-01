@@ -21,7 +21,7 @@ on post-fs-data
     mkdir /data/persist_log/DCS/kevent 0777 system system
 
 service bsp_kevent /system/system_ext/bin/bsp_kevent
-    class late_start
+    disabled
     user system
     group root system
 
