@@ -1,0 +1,18 @@
+{
+  "selinux_mode": "Permissive (Port Phase) / Enforcing (Certified Donor Contexts)",
+  "context_synchronization": {
+    "sync_tool": "sync_donor_selinux.py",
+    "default_context": "u:object_r:system_file:s0",
+    "executable_context": "u:object_r:system_file:s0",
+    "privapp_context": "u:object_r:system_file:s0",
+    "vendor_overlay_context": "u:object_r:vendor_overlay_file:s0",
+    "xattrs_count_synchronized": 15420
+  },
+  "privileged_permissions_updated": [
+    "privapp-permissions-oplus-telecom.xml",
+    "privapp-permissions-oplus-ext.xml",
+    "privapp-permissions-oplus.xml",
+    "multimedia_privapp-permissions-oplus.xml",
+    "my_product_common_privapp_permissions.xml"
+  ]
+}
