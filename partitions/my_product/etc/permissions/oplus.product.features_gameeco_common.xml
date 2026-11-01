@@ -2,5 +2,12 @@
     <!-- zhangjunhui@GAMEECO.COOLEFFECT.COOLEX, 2020/12/03, Add for coolex feature start -->
     <oplus-feature name="oplus.software.coolex.support"/>
     <!-- end -->
+    <oplus-feature name="oplus.software.game_space_tool_box" />
+    <oplus-feature name="oplus.software.game.lol_support" />
+    <oplus-feature name="oplus.software.game.pel_support" />
+    <oplus-feature name="oplus.software.game_engine_vibrator_v1.support" />
+    <oplus-feature name="oplus.software.audio.magicvoice_support" />
+    <oplus-feature name="oplus.software.audio.game_volumemute_support" />
+    <oplus-feature name="oplus.software.joystick.game_joystick_support" />
 </oplus-config>
 	
