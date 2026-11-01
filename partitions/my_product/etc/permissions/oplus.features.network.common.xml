@@ -15,4 +15,7 @@
     <oplus-feature name="oplus.software.radio.only_get_sim_msisdn"/>
     <!-- jimmy.wen@NETWORK.DATA.4448719,2022/10/28, add feature toggle -->
     <oplus-feature name="oplus.software.radio.mms_not_allow_internet"/>
+    <!-- Yehuan@NETWORK.REG.6357884 ,2023/10/10, add recovery SA feature of APM and TAC changed -->
+    <oplus-feature name="oplus.software.radio.sa_apm_control" />
+    <oplus-feature name="oplus.software.radio.sa_tac_control" />
 </oplus-config>

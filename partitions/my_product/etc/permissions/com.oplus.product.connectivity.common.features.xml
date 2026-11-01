@@ -8,8 +8,6 @@
 
 <!-- ZhaoXiang@CONNECTIVITY.WIFI.CONNECT.SMARTWIFI.3055896, 2022/2/25, Add for network switch between wifi and cell -->
     <oplus-feature name="oplus.software.wlan.seamless_switch" />
-<!-- Xiazijian@CONNECTIVITY.WIFI.BASIC.SWITCH, 2021/11/15, Add for hidden camera detection-->
-    <oplus-feature name="oplus.software.wlan.sniffer_capture_with_udp" />
 
 <!-- ZhengDeng@CONNECTIVITY.WIFI.BASIC.P2P.3615099, 2022/09/15, add for AP-GC CONNECT -->
     <oplus-feature name="oplus.software.wlan.ap_gc_connect" />
@@ -52,4 +50,6 @@
 <!-- huangruhong@CONNECTIVITY.NFC.ARCHITECHURE, 2020/08/18,add for felica(NFC Card Emulation) toggle feature  -->
     <oplus-feature name="oplus.software.nfc.felica_support" />
 <!--  NFC end -->
+    <oplus-feature name="oplus.software.wlan.dual_wifi" />
+    <oplus-feature name="oplus.software.wlan.sla" />
 </oplus-config>

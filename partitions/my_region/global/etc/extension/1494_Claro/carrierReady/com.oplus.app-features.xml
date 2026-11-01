@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="com.android.systemui.show_g_for_gprs"/>
+	<app_feature name="com.android.systemui.show_3g_for_h"/>
+	<app_feature name="com.android.systemui.show_4dot5g_for_4gplus"/>
+</extend_features>
+<!-- Timestamp 2023-12-21T10:06:40 #78443 -->

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<carrier_config>
+	<int name="volte_visible" value="1"/>
+	<int name="vowifi_status" value="1"/>
+	<boolean name="carrier_allow_transfer_ims_call_bool" value="true"/>
+	<int name="vowifi_preferred_mode" value="2"/>
+	<boolean name="display_hd_audio_property_bool" value="false"/>
+	<boolean name="allow_hold_video_call_bool" value="true"/>
+	<boolean name="com.google.android.dialer.display_wifi_calling_button_bool" value="true"/>
+	<int name="smart5g_status" value="1"/>
+	<int name="smart5g_visible" value="1"/>
+	<boolean name="carrier_allow_transfer_cs_call_bool" value="true"/>
+	<boolean name="display_call_type_icon_bool" value="false"/>
+</carrier_config>
+<!-- Timestamp 2023-10-30T14:45:11 #58364 -->
