@@ -71,17 +71,6 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Validate Shell Script Syntax
-        run: |
-          echo "::group::Validating Shell Scripts Syntax"
-          for script in scripts/*.sh; do
-            [ -f "$script" ] || continue
-            echo "Checking: $script"
-            bash -n "$script"
-          done
-          echo "All shell scripts passed syntax check!"
-          echo "::endgroup::"
-
       - name: Run CI Validation Suite
         run: |
           python3 scripts/ci_validate.py --verbose
@@ -89,6 +78,16 @@ jobs:
   build:
     name: Package Port Artifacts
     needs: [changes, validate]
+    if: |
+      always() &&
+      (needs.validate.result == 'success') &&
+      (
+        needs.changes.outputs.partitions == 'true' ||
+        needs.changes.outputs.manifests == 'true' ||
+        needs.changes.outputs.scripts == 'true' ||
+        startsWith(github.ref, 'refs/tags/v') ||
+        github.event_name == 'workflow_dispatch'
+      )
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout Source
@@ -136,10 +135,12 @@ jobs:
           echo "    Date:    ${BUILD_DATE}"
 
       - name: Package Overlay & Partitions Archive
+        env:
+          PORT_VERSION: ${{ steps.meta.outputs.PORT_VERSION }}
         run: |
           echo "::group::Creating OxygenOS 13 Port Overlay Package"
           mkdir -p out
-          OVERLAY_ZIP="out/rmx3357-oos13-port-overlay-${{ steps.meta.outputs.PORT_VERSION }}.zip"
+          OVERLAY_ZIP="out/rmx3357-oos13-port-overlay-${PORT_VERSION}.zip"
           zip -r9 "${OVERLAY_ZIP}" \
             partitions \
             manifests \
@@ -152,9 +153,11 @@ jobs:
           echo "::endgroup::"
 
       - name: Package Flashing Tools & Installer Suite
+        env:
+          PORT_VERSION: ${{ steps.meta.outputs.PORT_VERSION }}
         run: |
           echo "::group::Creating Standalone Flashing Tools Package"
-          TOOLS_ZIP="out/rmx3357-oos13-flashing-tools-${{ steps.meta.outputs.PORT_VERSION }}.zip"
+          TOOLS_ZIP="out/rmx3357-oos13-flashing-tools-${PORT_VERSION}.zip"
           zip -r9 "${TOOLS_ZIP}" \
             scripts \
             docs \
@@ -216,8 +219,9 @@ jobs:
 
       - name: Generate Release Checklist & Changelog
         id: release_notes
+        env:
+          TAG_NAME: ${{ github.ref_name }}
         run: |
-          TAG_NAME="${{ github.ref_name }}"
           PREV_TAG=$(git describe --tags --abbrev=0 "${TAG_NAME}^" 2>/dev/null || echo "")
 
           cat << 'EOF' > release_body.md
@@ -257,6 +261,8 @@ jobs:
 
       - name: Create Unified GitHub Release
         uses: softprops/action-gh-release@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           name: OxygenOS 13.1 Port ${{ github.ref_name }} (Realme GT Neo 2T)
           tag_name: ${{ github.ref_name }}

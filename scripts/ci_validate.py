@@ -38,7 +38,8 @@ class CIValidator:
         self.errors.append((str(rel_path), line, message))
         if self.is_github_actions:
             line_str = f",line={line}" if line > 0 else ""
-            print(f"::error file={rel_path}{line_str}::{message}", flush=True)
+            escaped_msg = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::error file={rel_path}{line_str}::{escaped_msg}", flush=True)
         else:
             loc = f":{line}" if line > 0 else ""
             print(f"\033[1;31m[ERROR]\033[0m {rel_path}{loc}: {message}", flush=True)
@@ -48,7 +49,8 @@ class CIValidator:
         self.warnings.append((str(rel_path), line, message))
         if self.is_github_actions:
             line_str = f",line={line}" if line > 0 else ""
-            print(f"::warning file={rel_path}{line_str}::{message}", flush=True)
+            escaped_msg = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::warning file={rel_path}{line_str}::{escaped_msg}", flush=True)
         else:
             loc = f":{line}" if line > 0 else ""
             print(f"\033[1;33m[WARN]\033[0m {rel_path}{loc}: {message}", flush=True)
@@ -87,10 +89,26 @@ class CIValidator:
             has_error = False
 
             try:
-                with open(p, "r", encoding="utf-8", errors="strict") as f:
+                # Check for UTF-8 Byte Order Mark (BOM) forbidden by Android property_service
+                with open(p, "rb") as bf:
+                    header = bf.read(3)
+                    if header == b"\xef\xbb\xbf":
+                        self.add_error(p, "Byte Order Mark (BOM) detected; Android property_service strictly forbids BOM", 1)
+                        has_error = True
+
+                with open(p, "r", encoding="utf-8", errors="strict", newline="") as f:
                     for line_num, line in enumerate(f, start=1):
+                        if "\r" in line:
+                            self.add_error(p, "CRLF (Windows line endings) detected; Android properties require LF", line_num)
+                            has_error = True
+
                         stripped = line.strip()
                         if not stripped or stripped.startswith("#"):
+                            continue
+
+                        if stripped.startswith("="):
+                            self.add_error(p, f"Empty property key before '=' operator: '{stripped}'", line_num)
+                            has_error = True
                             continue
 
                         if "=" not in line:
@@ -175,7 +193,7 @@ class CIValidator:
             self.log_group_end()
             return 0
 
-        sh_files = sorted([p for p in scripts_dir.glob("*.sh")])
+        sh_files = sorted([p for p in scripts_dir.rglob("*.sh")])
         count = len(sh_files)
         bash_bin = shutil.which("bash")
 
