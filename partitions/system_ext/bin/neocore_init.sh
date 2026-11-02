@@ -136,5 +136,34 @@ write_node /proc/net/wlan/dbgLevel "0xff:0x00"
         done
     fi
 ) &
+# 12. Gboard Pixel Exclusive Feature Auto-Provisioning (DirectBoot Aware & Post-Boot DE)
+provision_gboard_flags() {
+    GB_SRC="/system_ext/etc/gboard"
+    [ -d "$GB_SRC" ] || return 0
+
+    GB_PKG="com.google.android.inputmethod.latin"
+    GB_DE_DIR="/data/user_de/0/${GB_PKG}/shared_prefs"
+    GB_CE_DIR="/data/data/${GB_PKG}/shared_prefs"
+
+    GB_OWNER=""
+    if [ -d "/data/data/${GB_PKG}" ]; then
+        GB_OWNER=$(stat -c '%u:%g' "/data/data/${GB_PKG}" 2>/dev/null)
+    elif [ -d "/data/user_de/0/${GB_PKG}" ]; then
+        GB_OWNER=$(stat -c '%u:%g' "/data/user_de/0/${GB_PKG}" 2>/dev/null)
+    fi
+
+    for target in "$GB_DE_DIR" "$GB_CE_DIR"; do
+        mkdir -p "$target" 2>/dev/null
+        cp -f "${GB_SRC}/flag_value.xml" "$target/flag_value.xml" 2>/dev/null
+        cp -f "${GB_SRC}/flag_override.xml" "$target/flag_override.xml" 2>/dev/null
+        chmod 660 "$target/flag_value.xml" "$target/flag_override.xml" 2>/dev/null
+        if [ -n "$GB_OWNER" ]; then
+            chown "$GB_OWNER" "$target/flag_value.xml" "$target/flag_override.xml" 2>/dev/null
+            chown "$GB_OWNER" "$target" 2>/dev/null
+        fi
+    done
+}
+
+provision_gboard_flags
 
 exit 0

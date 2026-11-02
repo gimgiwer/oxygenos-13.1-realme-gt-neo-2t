@@ -34,3 +34,6 @@ persist.vendor.fingerprint.optical.sensorlocation=540,2185
 persist.vendor.fingerprint.optical.iconsize=193
 ro.oplus.display.hbm=1
 ro.oplus.display.hbm.brightness=1024
+
+# Gboard Haptic Engine Tuning (AAC AW8697 / Z-axis)
+ro.com.google.ime.haptic.cutoff=200
