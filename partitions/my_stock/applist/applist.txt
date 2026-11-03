@@ -24,6 +24,3 @@ com.oplus.onet:ONet.apk::false
 com.oneplus.brickmode:OPBreathMode.apk::true
 com.oplus.sos:SOSHelper.apk::false
 com.oplus.wallpapers:Wallpapers.apk::false
-com.oplus.romupdate:RomUpdate.apk::false
-com.oplus.statistics.rom:DCS.apk::false
-com.coloros.bootreg:OplusBootReg.apk::false

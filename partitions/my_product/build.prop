@@ -160,7 +160,7 @@ ro.oplus.audio.voip_record_white_app_support=true
 ro.oplus.image.my_product.version=21651_1310_T.9.0.2024072904024426467179.6519f037
 
 # LuckyTool verified display & audio tweaks
-ro.oplus.gaussianlevel=2
+ro.oplus.gaussianlevel=3
 ro.surface_flinger.supports_background_blur=1
 persist.sys.sf.disable_blurs=0
 ro.oplus.display.disable.volume_blur=0

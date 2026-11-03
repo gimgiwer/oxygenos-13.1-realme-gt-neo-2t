@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <!-- format: mode_auto-mode_90-mode_60-mode_120
      value: 0(unspecified), 1(90Hz), 2(60Hz), 3(120Hz)
-     rateId="1-1-2-0" the preferred refresh rate id per setting mode
+     rateId="3-1-2-3" the preferred refresh rate id per setting mode
      setting mode: auto  ,90hz     ,60hz  ,120hz
      refresh rate: 90hz ,90hz,  60hz  ,default
 -->
@@ -117,16 +117,16 @@
 
 <!-- 游戏名单 -->
   <item package="com.tencent.tmgp.speedmobile" rateId="3-0-2-3" disableViewOverride="true"  adfr="true" />  <!--QQ飞车-->
-  <item package="com.tencent.tmgp.cf" rateId="3-1-2-3" disableViewOverride="true" adfr="true"/>  <!--穿越火线 -->
+  <item package="com.tencent.tmgp.cf" rateId="3-0-2-3" disableViewOverride="true" adfr="true"/>  <!--穿越火线 -->
   <item package="com.protopop.brightridge" rateId="3-1-2-3" disableViewOverride="true"  />  <!--光明山脉 -->
   <item package="com.miHoYo.Yuanshen" rateId="3-1-2-3" disableViewOverride="true"  />  <!--原神 -->
   <item package="com.tencent.tmgp.wuxia" rateId="3-1-2-3" />  <!--天涯明月刀-->
   <item package="com.tencent.tmgp.sgamece" rateId="3-0-2-3" disableViewOverride="true"  />  <!--王者荣耀体验服-->
-  <item package="com.tencent.tmgp.cod" rateId="3-1-2-3" disableViewOverride="true" adfr="true" />  <!--使命召唤_国内-->
+  <item package="com.tencent.tmgp.cod" rateId="3-0-2-3" disableViewOverride="true" adfr="true" />  <!--使命召唤_国内-->
   <item package="com.tencent.tmgp.sgame" rateId="3-0-2-3" disableViewOverride="true" adfr="true" />  <!--王者荣耀-->
-  <item package="com.tencent.tmgp.pubgmhd" rateId="3-1-2-3" disableViewOverride="true"  adfr="true" />  <!--和平精英-->
-  <item package="com.tencent.lolm" rateId="3-1-2-3" disableViewOverride="true" />  <!--英雄联盟-->
-  <item package="com.pubg.imobile" rateId="3-1-2-3" disableViewOverride="true" />  <!--和平精英印度版-->
+  <item package="com.tencent.tmgp.pubgmhd" rateId="3-0-2-3" disableViewOverride="true"  adfr="true" />  <!--和平精英-->
+  <item package="com.tencent.lolm" rateId="3-0-2-3" disableViewOverride="true" />  <!--英雄联盟-->
+  <item package="com.pubg.imobile" rateId="3-0-2-3" disableViewOverride="true" />  <!--和平精英印度版-->
 
 <!--黑名单-->
 <!--20210806新增黑名单-->
@@ -1782,46 +1782,46 @@
 
 <!--Start High rate(120/90) oversea's app-->
   <item package="com.UCMobile.intl" rateId="3-0-2-3" disableViewOverride="true"  />
-  <item package="com.tencent.qt.qtl" rateId="2-0-2-3" />  <!-- 掌上英雄联盟  -->
-  <item package="com.cainiao.wireless" rateId="2-0-2-3" />  <!--菜鸟裹裹-->
-  <item package="com.android.incallui" rateId="2-0-2-3" />  <!-- 通话-->
-  <item package="com.xlptznvr.xlbe" rateId="2-0-2-3" />  <!--闲聊-->
-  <item package="io.liuliu.music" rateId="2-0-2-3" />  <!--音遇-->
-  <item package="com.zhenai.android" rateId="2-0-2-3" />  <!--珍爱网-->
-  <item package="cn.neoclub.uki" rateId="2-0-2-3" />  <!--Uki-->
-  <item package="com.qingshu520.chat"  rateId="2-0-2-3" />  <!--聊客-->
-  <item package="com.welove520.qqsweet" rateId="2-0-2-3" />  <!--情侣空间-->
-  <item package="com.wzf.fan" rateId="2-0-2-3" />  <!--我是谜-->
-  <item package="com.tencent.qqlite" rateId="2-0-2-3" disableViewOverride="true" />  <!--QQ轻聊版(QQ极速版)-->
-  <item package="com.mosheng" rateId="2-0-2-3" />  <!--陌声交友聊天-->
-  <item package="com.skyplatanus.crucio" rateId="2-0-2-3" />  <!--快点-->
-  <item package="com.eg.android.AlipayGphone" rateId="2-0-2-3" />  <!--支付宝 -->
-  <item package="com.tencent.tribe" rateId="2-0-2-3"/>  <!--兴趣部落-->
-  <item package="org.mozilla.firefox" rateId="2-0-2-3" disableViewOverride="true" />  <!--火狐浏览器-->
-  <item package="com.alibaba.android.rimet" rateId="2-0-2-3" />  <!--钉钉-->
-  <item package="com.tencent.wework" rateId="2-0-2-3" />  <!--企业微信-->
-  <item package="com.immomo.momo" rateId="2-0-2-3" />  <!--MOMO陌陌-->
-  <item package="com.weibo.comic" rateId="2-0-2-3" />  <!--微博动漫 -->
-  <item package="com.ss.android.auto" rateId="2-0-2-3" />  <!--懂车帝-->
-  <item package="com.baidu.iknow" rateId="2-0-2-3" />  <!--百度知道-->
-  <item package="com.ss.android.article.lite" rateId="2-0-2-3" />  <!--今日头条极速版-->
-  <item package="com.tencent.news.lite" rateId="2-1-2-3" />  <!--腾讯新闻极速版-->
-  <item package="cn.weli.story" rateId="2-0-2-3" />  <!--微鲤-->
-  <item package="com.netease.newsreader.activity" rateId="2-0-2-3" />  <!--网易新闻-->
-  <item package="com.coohua.xinwenzhuan" rateId="2-0-2-3" />  <!--淘新闻-->
-  <item package="com.cashtoutiao" rateId="2-0-2-3" />  <!--惠头条-->
-  <item package="com.sina.weibolite" rateId="2-0-2-3" />  <!--微博极速版-->
-  <item package="com.chaozh.iReaderFree" rateId="2-0-2-3" />  <!--掌阅-->
-  <item package="com.qidian.QDReader" rateId="2-0-2-3"  />  <!--起点读书-->
-  <item package="com.ophone.reader.ui" rateId="2-0-2-3"  />  <!--咪咕阅读-->
+  <item package="com.tencent.qt.qtl" rateId="3-0-2-3" />  <!-- 掌上英雄联盟  -->
+  <item package="com.cainiao.wireless" rateId="3-0-2-3" />  <!--菜鸟裹裹-->
+  <item package="com.android.incallui" rateId="3-0-2-3" />  <!-- 通话-->
+  <item package="com.xlptznvr.xlbe" rateId="3-0-2-3" />  <!--闲聊-->
+  <item package="io.liuliu.music" rateId="3-0-2-3" />  <!--音遇-->
+  <item package="com.zhenai.android" rateId="3-0-2-3" />  <!--珍爱网-->
+  <item package="cn.neoclub.uki" rateId="3-0-2-3" />  <!--Uki-->
+  <item package="com.qingshu520.chat"  rateId="3-0-2-3" />  <!--聊客-->
+  <item package="com.welove520.qqsweet" rateId="3-0-2-3" />  <!--情侣空间-->
+  <item package="com.wzf.fan" rateId="3-0-2-3" />  <!--我是谜-->
+  <item package="com.tencent.qqlite" rateId="3-0-2-3" disableViewOverride="true" />  <!--QQ轻聊版(QQ极速版)-->
+  <item package="com.mosheng" rateId="3-0-2-3" />  <!--陌声交友聊天-->
+  <item package="com.skyplatanus.crucio" rateId="3-0-2-3" />  <!--快点-->
+  <item package="com.eg.android.AlipayGphone" rateId="3-0-2-3" />  <!--支付宝 -->
+  <item package="com.tencent.tribe" rateId="3-0-2-3"/>  <!--兴趣部落-->
+  <item package="org.mozilla.firefox" rateId="3-0-2-3" disableViewOverride="true" />  <!--火狐浏览器-->
+  <item package="com.alibaba.android.rimet" rateId="3-0-2-3" />  <!--钉钉-->
+  <item package="com.tencent.wework" rateId="3-0-2-3" />  <!--企业微信-->
+  <item package="com.immomo.momo" rateId="3-0-2-3" />  <!--MOMO陌陌-->
+  <item package="com.weibo.comic" rateId="3-0-2-3" />  <!--微博动漫 -->
+  <item package="com.ss.android.auto" rateId="3-0-2-3" />  <!--懂车帝-->
+  <item package="com.baidu.iknow" rateId="3-0-2-3" />  <!--百度知道-->
+  <item package="com.ss.android.article.lite" rateId="3-0-2-3" />  <!--今日头条极速版-->
+  <item package="com.tencent.news.lite" rateId="3-1-2-3" />  <!--腾讯新闻极速版-->
+  <item package="cn.weli.story" rateId="3-0-2-3" />  <!--微鲤-->
+  <item package="com.netease.newsreader.activity" rateId="3-0-2-3" />  <!--网易新闻-->
+  <item package="com.coohua.xinwenzhuan" rateId="3-0-2-3" />  <!--淘新闻-->
+  <item package="com.cashtoutiao" rateId="3-0-2-3" />  <!--惠头条-->
+  <item package="com.sina.weibolite" rateId="3-0-2-3" />  <!--微博极速版-->
+  <item package="com.chaozh.iReaderFree" rateId="3-0-2-3" />  <!--掌阅-->
+  <item package="com.qidian.QDReader" rateId="3-0-2-3"  />  <!--起点读书-->
+  <item package="com.ophone.reader.ui" rateId="3-0-2-3"  />  <!--咪咕阅读-->
   <!--begin For bug  2859193-->
   <item package="com.coloros.assistantscreen" rateId="3-0-0-0" />
   <item package="com.coloros.assistantscreen" activity="com.coloros.assistantscreen/com.oplus.assistantscreen.card.shortcuts.ui.ShortcutSettingActivity" rateId="2-0-0-0" disableViewOverride="true" />
   <item package="com.coloros.assistantscreen" activity="com.coloros.assistantscreen/com.oplus.card.ui.settings.AssistantScreenSettingActivity" rateId="2-0-0-0" disableViewOverride="true" />
   <!--end For bug   2859193-->
-  <item package="com.alicloud.databox" rateId="2-0-2-3" disableViewOverride="true" />  <!--1054230 阿里云盘-->
+  <item package="com.alicloud.databox" rateId="3-0-2-3" disableViewOverride="true" />  <!--1054230 阿里云盘-->
   <!--inputMethodLowRate 为true输入法降帧，默认为false
       enableRateOverride 默认为true,为false表示surfaceview，texture场景不降
       enableFodHighRate true表示可以支持指纹高刷新请求，默认false，部分项目指纹闪屏需要配置 -->
-  <config inputMethodLowRate="false" enableFodHighRate="true" />
+  <config inputMethodLowRate="true" enableFodHighRate="true" />
 </refresh_rate_config>
