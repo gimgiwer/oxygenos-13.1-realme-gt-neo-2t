@@ -125,6 +125,7 @@ if [ ! -f "$FLAG_DIALER" ]; then
     cmd role add-role-holder --user 0 android.app.role.SMS com.android.mms 2>/dev/null || true
     cmd role add-role-holder --user 0 android.app.role.BROWSER org.mozilla.firefox 2>/dev/null || true
     telecom set-default-dialer com.android.contacts 2>/dev/null || true
+    pm disable com.android.contacts/com.android.contacts.InCallServiceImpl 2>/dev/null || true
     telecom set-system-dialer com.android.incallui/com.android.incallui.OplusInCallServiceImpl 2>/dev/null || true
     telecom set-user-selected-outgoing-phone-account com.android.phone/com.android.services.telephony.TelephonyConnectionService 1 0 2>/dev/null || true
 
@@ -226,6 +227,7 @@ settings put global disable_window_blurs 0 2>/dev/null || true
 
 # 12. TELECOM & INCALLUI SYSTEM DIALER OVERRIDE
 echo "[+] Ensuring InCallUI is bound as system in-call HUD..."
+pm disable com.android.contacts/com.android.contacts.InCallServiceImpl 2>/dev/null || true
 telecom set-system-dialer com.android.incallui/com.android.incallui.OplusInCallServiceImpl 2>/dev/null || true
 
 # 13. SOUND & RINGER AUDIBLE ENFORCEMENT
