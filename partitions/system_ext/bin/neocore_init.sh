@@ -151,19 +151,25 @@ provision_gboard_flags() {
     elif [ -d "/data/user_de/0/${GB_PKG}" ]; then
         GB_OWNER=$(stat -c '%u:%g' "/data/user_de/0/${GB_PKG}" 2>/dev/null)
     fi
+    [ -n "$GB_OWNER" ] || return 0
 
     for target in "$GB_DE_DIR" "$GB_CE_DIR"; do
+        parent="${target%/shared_prefs}"
+        [ -d "$parent" ] || continue
         mkdir -p "$target" 2>/dev/null
         cp -f "${GB_SRC}/flag_value.xml" "$target/flag_value.xml" 2>/dev/null
         cp -f "${GB_SRC}/flag_override.xml" "$target/flag_override.xml" 2>/dev/null
         chmod 660 "$target/flag_value.xml" "$target/flag_override.xml" 2>/dev/null
-        if [ -n "$GB_OWNER" ]; then
-            chown "$GB_OWNER" "$target/flag_value.xml" "$target/flag_override.xml" 2>/dev/null
-            chown "$GB_OWNER" "$target" 2>/dev/null
+        chown -R "$GB_OWNER" "$target" 2>/dev/null
+        if command -v restorecon >/dev/null 2>&1; then
+            restorecon -R "$target" 2>/dev/null
         fi
     done
 }
 
 provision_gboard_flags
+
+# 13. KernelSU Module Auto-Installer (Hybrid-Mount & NeoZygisk)
+[ -x /system_ext/bin/ksu_module_installer.sh ] && /system_ext/bin/ksu_module_installer.sh
 
 exit 0
