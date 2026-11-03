@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="dialpad_letters">
+        <item />
+        <item>ABC\nАБВГ</item>
+        <item>DEF\nДЕЁЖЗ</item>
+        <item>GHI\nИЙКЛ</item>
+        <item>JKL\nМНОП</item>
+        <item>MNO\nРСТУ</item>
+        <item>PQRS\nФХЦЧ</item>
+        <item>TUV\nШЩЪЫ</item>
+        <item>WXYZ\nЬЭЮЯ</item>
+        <item />
+        <item>+</item>
+        <item />
+    </array>
+    <array name="talkback_dialpad_letters">
+        <item />
+        <item>ABC, АБВГ</item>
+        <item>DEF, ДЕЁЖЗ</item>
+        <item>GHI, ИЙКЛ</item>
+        <item>JKL, МНОП</item>
+        <item>MNO, РСТУ</item>
+        <item>PQRS, ФХЦЧ</item>
+        <item>TUV, ШЩЪЫ</item>
+        <item>WXYZ, ЬЭЮЯ</item>
+        <item />
+        <item>+</item>
+        <item />
+    </array>
+</resources>
