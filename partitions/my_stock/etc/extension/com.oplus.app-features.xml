@@ -30,4 +30,10 @@
 	<app_feature name="com.oplus.director.filter.support" args="boolean:true"/>
 	<app_feature name="com.oplus.photo.master.filter.type.list" args="String:Radiance.cube.rgb.bin,Serenity.cube.rgb.bin,Emerald.cube.rgb.bin"/>
 	<app_feature name="com.oplus.portrait.master.filter.type.list" args="String:Radiance.cube.rgb.bin,Serenity.cube.rgb.bin,Emerald.cube.rgb.bin"/>
+	<!-- Global Dialer Debloat: Disable Yellow Pages, Business Hall & Ted SDK -->
+	<app_feature name="os.contacts.businesshall.disable"/>
+	<app_feature name="com.android.contacts.disable_roaming_assistant"/>
+	<app_feature name="com.android.contacts.disable_ted_function"/>
+	<app_feature name="os.contacts.insertcontacts.businesscard.disable"/>
+	<app_feature name="os.contacts.insertcontacts.qrcode.disable"/>
 </extend_features>

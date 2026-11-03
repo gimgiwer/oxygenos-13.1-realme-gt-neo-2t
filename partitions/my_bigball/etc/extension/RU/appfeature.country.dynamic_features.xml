@@ -3,4 +3,10 @@
 
     <app_feature name="com.android.incallui.play_busy_tone" />
     <app_feature name="com.android.server.telecom.play_busy_tone" />
+    <!-- Disable Chinese Cloud Services & Yellow Pages in Dialer & InCallUI -->
+    <app_feature name="os.contacts.businesshall.disable" />
+    <app_feature name="com.android.contacts.disable_roaming_assistant" />
+    <app_feature name="com.android.contacts.disable_ted_function" />
+    <app_feature name="os.contacts.insertcontacts.businesscard.disable" />
+    <app_feature name="os.contacts.insertcontacts.qrcode.disable" />
 </extend_features>
