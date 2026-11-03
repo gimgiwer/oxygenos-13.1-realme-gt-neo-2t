@@ -15,7 +15,7 @@
       ]
     },
     "my_stock": {
-      "deleted_count": 51,
+      "deleted_count": 48,
       "deleted_files": [
         "app/COSA/COSA.apk",
         "app/COSA/oat/arm64/COSA.vdex",
@@ -64,9 +64,6 @@
         "priv-app/MDSService/oat/arm64/MDSService.vdex",
         "priv-app/OPSynergy/OPSynergy.apk",
         "priv-app/OPSynergy/oat/arm64/OPSynergy.vdex",
-        "priv-app/OplusBootReg/OplusBootReg.apk",
-        "priv-app/OplusBootReg/oat/arm64/OplusBootReg.odex",
-        "priv-app/OplusBootReg/oat/arm64/OplusBootReg.vdex",
         "priv-app/PlayAutoInstallConfig/PlayAutoInstallConfig.apk"
       ]
     },
