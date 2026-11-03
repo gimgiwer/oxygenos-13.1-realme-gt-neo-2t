@@ -9,12 +9,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-IMAGES_DIR="${SCRIPT_DIR}/images"
+BASE_DIR="/mnt/data/port-oxygenos13-rmx3357"
+IMAGES_DIR="${IMAGES_DIR:-${BASE_DIR}/images}"
 
 VBMETA_IMG="${IMAGES_DIR}/vbmeta.img"
 VBMETA_SYS_IMG="${IMAGES_DIR}/vbmeta_system.img"
 VBMETA_VEND_IMG="${IMAGES_DIR}/vbmeta_vendor.img"
-BOOT_IMG="${IMAGES_DIR}/boot-rmx3357-neocore.img"
+BOOT_IMG="${IMAGES_DIR}/boot-rmx3357-working-v13.img"
 SUPER_IMG="${IMAGES_DIR}/super_final.img"
 METADATA_IMG="${IMAGES_DIR}/metadata.img"
 
