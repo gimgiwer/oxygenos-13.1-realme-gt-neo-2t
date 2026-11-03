@@ -172,4 +172,86 @@ provision_gboard_flags
 # 13. KernelSU Module Auto-Installer (Hybrid-Mount & NeoZygisk)
 [ -x /system_ext/bin/ksu_module_installer.sh ] && /system_ext/bin/ksu_module_installer.sh
 
+# 14. Dynamic Power Settings Watcher (ColorOS Power Tiles & GT Mode Sync)
+sync_power_profile() {
+    [ -w /proc/sys/kernel/sched_power_profile ] || return 0
+
+    read -r _up _ < /proc/uptime 2>/dev/null
+    _sec="${_up%%.*}"
+    _frac="${_up#*.}"
+    _dec="${_frac%${_frac#?}}"
+    _ts="$(( _sec * 10 + ${_dec:-0} ))"
+    if [ "$(( _ts - ${_last_sync_ts:-0} ))" -lt 3 ]; then
+        if [ ! -f /dev/cpuset/.sync_deferred ]; then
+            touch /dev/cpuset/.sync_deferred 2>/dev/null
+            ( sleep 1; rm -f /dev/cpuset/.sync_deferred 2>/dev/null; sync_power_profile ) >/dev/null 2>&1 &
+        fi
+        return 0
+    fi
+    _last_sync_ts=$_ts
+
+    gt_val=$(settings get system gt_mode_state_setting 2>/dev/null)
+    if [ "$gt_val" = "1" ]; then
+        target_profile=3
+        profile_name="GT Mode"
+    else
+        super_val=$(settings get system super_powersave_mode_state 2>/dev/null)
+        if [ "$super_val" = "1" ]; then
+            target_profile=0
+            profile_name="Super Power Saving"
+        else
+            eco_val=$(settings get global low_power 2>/dev/null)
+            if [ "$eco_val" = "1" ]; then
+                target_profile=1
+                profile_name="Power Saving"
+            else
+                target_profile=2
+                profile_name="Balanced"
+            fi
+        fi
+    fi
+
+    if [ "$target_profile" -ne "${last_profile:--1}" ]; then
+        if [ "$target_profile" -eq 0 ]; then
+            [ -w /proc/ppm/policy/forcelimit_cpu_core ] && printf "%s\n" "-1 -1 0 0 -1 -1" > /proc/ppm/policy/forcelimit_cpu_core 2>/dev/null
+        else
+            [ -w /proc/ppm/policy/forcelimit_cpu_core ] && printf "%s\n" "-1 -1 -1 -1 -1 -1" > /proc/ppm/policy/forcelimit_cpu_core 2>/dev/null
+        fi
+
+        if [ "$target_profile" -eq 0 ] || [ "$target_profile" -eq 1 ]; then
+            [ -w /sys/kernel/ged/hal/dvfs_margin_value ] && echo 10 > /sys/kernel/ged/hal/dvfs_margin_value 2>/dev/null
+            [ -w /sys/module/ged/parameters/gx_fb_dvfs_margin ] && echo 100 > /sys/module/ged/parameters/gx_fb_dvfs_margin 2>/dev/null
+        else
+            [ -w /sys/kernel/ged/hal/dvfs_margin_value ] && echo 15 > /sys/kernel/ged/hal/dvfs_margin_value 2>/dev/null
+            [ -w /sys/module/ged/parameters/gx_fb_dvfs_margin ] && echo 150 > /sys/module/ged/parameters/gx_fb_dvfs_margin 2>/dev/null
+        fi
+
+        echo "$target_profile" > /proc/sys/kernel/sched_power_profile 2>/dev/null
+        setprop sys.neocore.power_profile "$target_profile"
+        last_profile=$target_profile
+    fi
+}
+
+# Initial synchronization
+sync_power_profile
+
+# Background inotify watcher for system settings
+(
+    TARGET_DIR="/data/system/users/0"
+    if [ -x /system/bin/inotifyd ]; then
+        while true; do
+            if [ -d "$TARGET_DIR" ]; then
+                inotifyd - "$TARGET_DIR:cy" 2>/dev/null | while read -r event dir file; do
+                    case "$file" in
+                        settings_system.xml|settings_global.xml)
+                            sync_power_profile
+                            ;;
+                    esac
+                done
+            fi
+            sleep 3
+        done
+    fi
+) &
+
 exit 0
