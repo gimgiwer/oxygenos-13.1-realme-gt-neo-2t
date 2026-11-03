@@ -25,3 +25,4 @@ com.oneplus.brickmode:OPBreathMode.apk::true
 com.oplus.sos:SOSHelper.apk::false
 com.oplus.wallpapers:Wallpapers.apk::false
 com.coloros.bootreg:OplusBootReg.apk::false
+com.coloros.findmyphone:FindMyPhone.apk::false
