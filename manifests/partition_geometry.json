@@ -1,0 +1,35 @@
+{
+  "device": "Realme GT Neo 2T (RMX3357)",
+  "donor_device": "OnePlus Nord 2T (CPH2399 / Project 21881)",
+  "soc": "MediaTek MT6893 (Dimensity 1200)",
+  "filesystem": "EROFS (Enhanced Read-Only File System) with lz4hc compression",
+  "super_geometry": {
+    "metadata_size": 65536,
+    "metadata_slots": 2,
+    "device_size_bytes": 10200547328,
+    "block_size": 4096,
+    "alignment": 524288,
+    "alignment_offset": 0,
+    "super_name": "super",
+    "group_name": "main",
+    "group_size_bytes": 10198450176,
+    "sparse": true
+  },
+  "dynamic_partitions": [
+    "vendor",
+    "system",
+    "system_ext",
+    "product",
+    "odm",
+    "my_product",
+    "my_stock",
+    "my_manifest",
+    "my_carrier",
+    "my_region",
+    "my_engineering",
+    "my_company",
+    "my_heytap",
+    "my_preload",
+    "my_bigball"
+  ]
+}

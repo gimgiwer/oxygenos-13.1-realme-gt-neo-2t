@@ -1,0 +1,10 @@
+*.apk
+*.img
+*.jar
+*.jks
+*.keystore
+*.idsig
+__pycache__/
+extracted_ota/
+extracted_partitions/
+out/
