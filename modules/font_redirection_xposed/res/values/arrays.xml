@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="xposed_scope">
+        <item>android</item>
+        <item>system</item>
+        <item>com.android.systemui</item>
+        <item>com.oplus.aod</item>
+        <item>com.oplus.wallpapers</item>
+        <item>com.oplus.subsystem</item>
+        <item>com.oplus.variui</item>
+        <item>com.oplus.uiengine</item>
+        <item>net.oneplus.widget</item>
+        <item>com.coloros.alarmclock</item>
+        <item>com.google.android.deskclock</item>
+        <item>com.oneplus.deskclock</item>
+        <item>com.android.settings</item>
+        <item>com.android.launcher</item>
+        <item>com.oplus.onelauncher</item>
+        <item>net.oneplus.weather</item>
+        <item>com.coloros.weather.service</item>
+    </string-array>
+</resources>

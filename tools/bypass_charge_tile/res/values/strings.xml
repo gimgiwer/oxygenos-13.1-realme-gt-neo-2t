@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Bypass Charge</string>
+    <string name="tile_label_active">Bypass Active</string>
+    <string name="tile_subtitle_active">AC Power (0W)</string>
+    <string name="tile_label_inactive">Standard Charge</string>
+    <string name="tile_subtitle_inactive">Battery charging</string>
+    <string name="tile_subtitle_unavailable">Node unavailable</string>
+</resources>
