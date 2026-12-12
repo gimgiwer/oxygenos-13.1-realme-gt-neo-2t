@@ -16,7 +16,9 @@ import struct
 import subprocess
 import sys
 import tarfile
+import tempfile
 import threading
+import time
 from pathlib import Path
 
 BASE_DIR = Path(os.environ.get("FIRMWARE_WORKSPACE", Path(__file__).resolve().parents[1]))
@@ -39,7 +41,6 @@ PARTITION_MAP = {
 }
 
 DEFAULT_SELINUX_LABEL = b"u:object_r:system_file:s0"
-DEFAULT_TIMESTAMP = 1672531200
 
 EROFS_SUPER_MAGIC_V1 = 0xE0F5E1E2
 EROFS_XATTR_PREFIX_MAP = {
@@ -486,6 +487,10 @@ def _write_raw_pax_entry(tar_obj: tarfile.TarFile, ti: tarfile.TarInfo, pax_byte
 
 
 def package_partition_erofs(part_name: str, output_img: Path):
+    build_timestamp = int(os.environ.get("SOURCE_DATE_EPOCH", time.time()))
+    if output_img.exists() or output_img.is_symlink():
+        raise FileExistsError(output_img)
+
     clean_name = part_name.replace(".img", "")
     src_dir_name = PARTITION_MAP.get(clean_name, f"{clean_name}_extracted")
     src_dir = EXT_PART_DIR / src_dir_name
@@ -499,11 +504,6 @@ def package_partition_erofs(part_name: str, output_img: Path):
         f">>> Packaging {clean_name} partition to {output_img} "
         f"(donor metadata entries: {len(donor_meta)})..."
     )
-
-    fifo_path = Path(f"/tmp/{clean_name}_tar_stream_{os.getpid()}.fifo")
-    if fifo_path.exists():
-        fifo_path.unlink()
-    os.mkfifo(fifo_path)
 
     stream_errors = []
 
@@ -522,7 +522,7 @@ def package_partition_erofs(part_name: str, output_img: Path):
         ti.gid = gid
         ti.uname = ""
         ti.gname = ""
-        ti.mtime = DEFAULT_TIMESTAMP
+        ti.mtime = build_timestamp
 
         if is_symlink:
             ti.type = tarfile.SYMTYPE
@@ -556,7 +556,7 @@ def package_partition_erofs(part_name: str, output_img: Path):
             else:
                 t.addfile(ti)
 
-    def stream_tar():
+    def stream_tar(fifo_path: Path):
         try:
             with tarfile.open(fifo_path, mode="w|", format=tarfile.PAX_FORMAT) as t:
                 # 1. Emit explicit root directory entry "." FIRST so "/" is never 0777 unlabeled
@@ -586,42 +586,41 @@ def package_partition_erofs(part_name: str, output_img: Path):
             stream_errors.append(e)
             print(f"[-] Exception in stream_tar for {clean_name}: {e}", file=sys.stderr)
 
-    writer_thread = threading.Thread(target=stream_tar, daemon=True)
-    writer_thread.start()
-
-    if output_img.exists():
-        output_img.unlink()
-
-    try:
+    with tempfile.TemporaryDirectory(dir=output_img.parent) as temp_dir:
+        fifo_path = Path(temp_dir) / "input.tar"
+        temp_image = Path(temp_dir) / "partition.img"
+        os.mkfifo(fifo_path)
+        writer_thread = threading.Thread(target=stream_tar, args=(fifo_path,), daemon=True)
+        writer_thread.start()
         proc = subprocess.run(
             [
                 "mkfs.erofs",
                 "-z",
                 "lz4hc",
                 "-T",
-                str(DEFAULT_TIMESTAMP),
+                str(build_timestamp),
                 "--tar=f",
-                str(output_img),
+                str(temp_image),
                 str(fifo_path),
             ],
             capture_output=True,
             text=True,
         )
         writer_thread.join(timeout=60)
-    finally:
-        if fifo_path.exists():
-            fifo_path.unlink()
 
-    if stream_errors:
-        print(f"[-] TAR streaming failed for {clean_name}: {stream_errors[0]}", file=sys.stderr)
-        sys.exit(1)
+        if stream_errors or writer_thread.is_alive():
+            detail = stream_errors[0] if stream_errors else "writer timed out"
+            print(f"[-] TAR streaming failed for {clean_name}: {detail}", file=sys.stderr)
+            sys.exit(1)
 
-    if proc.returncode != 0:
-        print(
-            f"[-] mkfs.erofs failed for {clean_name} with code {proc.returncode}:\n{proc.stderr}",
-            file=sys.stderr,
-        )
-        sys.exit(proc.returncode)
+        if proc.returncode != 0:
+            print(
+                f"[-] mkfs.erofs failed for {clean_name} with code {proc.returncode}:\n{proc.stderr}",
+                file=sys.stderr,
+            )
+            sys.exit(proc.returncode)
+
+        os.link(temp_image, output_img)
 
     print(f"    [OK] {output_img.name} packaged ({output_img.stat().st_size} bytes)")
 
