@@ -8,7 +8,7 @@ The assembly step starts with the 15 prepared RMX3357 EROFS images in [the alpha
 
 ### Download and verify the alpha
 
-Download `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` through `part04` into one directory from the [alpha release](https://github.com/gimgiwer/firmware-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1). Allow about 12 GiB free for the downloads and the assembled image. Run these commands in the download directory on Linux.
+Download `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` through `part04` into one directory from the [alpha release](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1). Allow about 12 GiB free for the downloads and the assembled image. Run these commands in the download directory on Linux.
 
 ```bash
 cat RMX3357-OxygenOS-13.1-alpha.1-super.img.part{01,02,03,04} > super.img
@@ -57,7 +57,7 @@ Testers need a known-good rollback image and an unlocked RMX3357. Use regular bo
 
 ### Скачивание и проверка альфа-версии
 
-Скачайте части с `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` по `part04` из [альфа-релиза](https://github.com/gimgiwer/firmware-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1) в одну папку. Для частей и собранного образа потребуется около 12 ГиБ. Выполните в этой папке на Linux.
+Скачайте части с `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` по `part04` из [альфа-релиза](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1) в одну папку. Для частей и собранного образа потребуется около 12 ГиБ. Выполните в этой папке на Linux.
 
 ```bash
 cat RMX3357-OxygenOS-13.1-alpha.1-super.img.part{01,02,03,04} > super.img
