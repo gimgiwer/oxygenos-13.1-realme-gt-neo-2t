@@ -1,6 +1,17 @@
 # Build the alpha image
 
-The assembly step starts with the 15 prepared RMX3357 EROFS images in [the alpha input manifest](manifests/alpha.1-partitions.sha256). Of these, `vendor`, `odm`, `my_company` and `my_engineering` come directly from the [pinned donor inputs](manifests/alpha.1-donor-passthrough.sha256). The other 11 are the partition images from the port workspace. The public source tree cannot regenerate those 11 inputs from the stock OTA alone. The prepared partitions and ready-to-flash image are not distributed here.
+The assembly step starts with the 15 prepared RMX3357 EROFS images in [the alpha input manifest](manifests/alpha.1-partitions.sha256). Of these, `vendor`, `odm`, `my_company` and `my_engineering` come directly from the [pinned donor inputs](manifests/alpha.1-donor-passthrough.sha256). The other 11 are the partition images from the port workspace. The public source tree cannot regenerate those 11 inputs from the stock OTA alone. The prepared partitions are kept in the port workspace.
+
+## Download and verify the alpha
+
+Download `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` through `part04` into one directory from the [alpha release](https://github.com/gimgiwer/firmware-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1). Allow about 12 GiB free for the downloads and the assembled image. Run these commands in the download directory on Linux.
+
+```bash
+cat RMX3357-OxygenOS-13.1-alpha.1-super.img.part{01,02,03,04} > super.img
+printf '%s  %s\n' b17d194128352423ed3847322cae7705067e8c13f5d8d844c1607307d05f05b2 super.img | sha256sum -c
+```
+
+Continue with the device checks below after `super.img: OK`.
 
 ## Assemble super
 
