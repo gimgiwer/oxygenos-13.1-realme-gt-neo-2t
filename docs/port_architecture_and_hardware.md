@@ -1,5 +1,7 @@
 # OxygenOS 13.1 Architecture & Hardware Adaptation Details
 
+> Historical notes · Архивные заметки. [Current build / Актуальная сборка](../BUILD.md)
+
 ## Device Topology
 - Target Device: Realme GT Neo 2T (RMX3357 / RE5469)
 - Donor Device: OnePlus Nord 2T (CPH2399 / Project 21881)

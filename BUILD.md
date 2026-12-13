@@ -1,52 +1,37 @@
-# Build guide / Инструкция по сборке
+# OxygenOS 13.1 · Build and verification / Сборка и проверка
 
-[English](#english) | [Русский](#русский)
+[English](#english) | [Русский](#русский) · [Inputs / Источники](PROVENANCE.md) · [Actions](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/actions/workflows/firmware.yml)
 
 ## English
 
 ### GitHub Actions
 
-Pull requests run syntax, overlay and installer checks. Every push to main also rebuilds the experimental image from the published Alpha on a GitHub-hosted runner. The build verifies all 15 partitions and the final super image, then tests the installer in QEMU using the Android shell. The kernel and hardware still need testing on the RMX3357.
+Pull requests run static checks, installer tests and a simulated release. A push to main also builds `super.img` on a GitHub-hosted runner. [The workflow](.github/workflows/firmware.yml) restores the OnePlus ZIP, the required realme files and the port binaries by manifest hash. On a cache miss it downloads and verifies the inputs again. The cache is disposable. For the original URLs, mirrors and exact hashes see [firmware sources](PROVENANCE.md).
 
 Push an annotated SSH-signed tag such as `v2026.12.13-alpha.2` at the tip of main. The supported suffixes are `-alpha.N`, `-beta.N` and `-rc.N`. GitHub must verify the signature, and the signing key must match [.github/release-signers](.github/release-signers). After the build and QEMU tests, Actions creates a draft with English and Russian notes, verifies the uploaded parts and publishes a prerelease. Pushing main alone never publishes.
 
 To retry, choose **Actions → OxygenOS 13.1 → Run workflow** on main and enter the signed tag. A matching empty draft with release notes can be reused. Inspect partial uploads first. The workflow refuses to replace existing assets or published releases.
 
-[Experimental module fix](docs/module-fix.md) · The local build preserves module removals across reboots by design. Device testing is pending. The Alpha download below is unchanged.
+### Reproduce the image
 
-The assembly step starts with the 15 prepared RMX3357 EROFS images in [the alpha input manifest](manifests/alpha.1-partitions.sha256). Of these, `vendor`, `odm`, `my_company` and `my_engineering` come directly from the [pinned donor inputs](manifests/alpha.1-donor-passthrough.sha256). The other 11 are the partition images from the port workspace. The public source tree cannot regenerate those 11 inputs from the stock OTA alone. The prepared partitions are kept in the port workspace.
-
-### Download and verify the alpha
-
-Download `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` through `part04` into one directory from the [alpha release](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1). Allow about 12 GiB free for the downloads and the assembled image. Run these commands in the download directory on Linux.
+Start at the repository root on Linux with Bash, GNU coreutils, findutils, awk, tar, curl, jq, aria2, brotli, zstd, unzip, Git, Go, GCC, liblzma development headers, Python 3.11+, erofs-utils, e2fsprogs, Android tools including `lpmake`, Bubblewrap, OpenSSH and `qemu-aarch64-static`. Allow 45 GiB for the cache, extracted partitions and output. The workflow uses Arch Linux for packing. A different tool version may change the bytes. Any mismatched partition or final checksum stops the build.
 
 ```bash
-cat RMX3357-OxygenOS-13.1-alpha.1-super.img.part{01,02,03,04} > super.img
-printf '%s  %s\n' b17d194128352423ed3847322cae7705067e8c13f5d8d844c1607307d05f05b2 super.img | sha256sum -c
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+GOBIN="$HOME/.local/bin" CGO_ENABLED=1 go install github.com/ssut/payload-dumper-go@v0.0.0-20260923043722-c3a50ba8d784
+cache="$HOME/.cache/rmx3357-ota"
+out=$(mktemp -d "$HOME/rmx3357.XXXXXXXX")
+scripts/fetch_inputs.sh "$cache"
+scripts/build_ota.sh "$cache" "$out"
+(cd "$out/build" && sha256sum -c "$OLDPWD/manifests/module-fix-super.sha256")
+OOS_SYSTEM="$out/build/root/system" OOS_RUNTIME="$out/build/runtime" python3 -B -m unittest discover -v -s tests
+tests/release.sh
 ```
 
-Continue with the device checks below after `super.img: OK`.
+The result is `$out/build/super.img` (6,214,600,576 bytes sparse, 10,200,547,328 bytes expanded). Keep the cache for repeat builds. The output directory must be empty at the start. For a local realme ZIP, pass `REALME_OTA=/absolute/path/to/realme.zip` to the fetch command with an empty cache. Set `STOCK_SOURCE=ota` to require the Chinese download on a cold cache or `STOCK_SOURCE=kit` to use the verified subset. Automatic mode falls back on download failure. A checksum mismatch stops processing.
 
-### Assemble super
-
-Use Linux with Bash, GNU coreutils, `lpmake` and `fsck.erofs`. The output was verified with Arch Linux `android-tools 37.0.1-1.1` and `erofs-utils 1.9.4-2`.
-
-```bash
-./scripts/build_super.sh /path/to/partition-images ./super.img
-```
-
-The script checks every input against its SHA-256, checks the EROFS images, and publishes the local output only if it matches [the reference super SHA-256](manifests/alpha.1-super.sha256). The result is a sparse image for RMX3357. It expands to 10,200,547,328 bytes.
-
-### Repack a staged partition
-
-The workspace should contain `extracted_ota/<partition>.img` and `extracted_partitions/<partition>_extracted/`. The packer reads ownership, mode and security metadata from the donor image. `SOURCE_DATE_EPOCH` supplies the file timestamp. The published alpha reference used `1672531200`; new upgrades need a new build timestamp so Android rereads APK certificates.
-
-```bash
-FIRMWARE_WORKSPACE=/path/to/workspace SOURCE_DATE_EPOCH=1672531200 \
-  python3 scripts/sync_git_diff_to_extracted.py --package system_ext ./system_ext.img
-```
-
-Repacking a staged tree can change the EROFS image UUID and checksum. The exact-alpha assembly accepts only the pinned partition images.
+To change the port, review [file operations](manifests/ota/changes.json) and update the [overlay hashes](manifests/ota/overlay.sha256) for intentional edits. The packer reads donor metadata and uses [fixed UUIDs and timestamps](manifests/ota/erofs.txt). Review each changed image before updating the output manifests. `scripts/build_super.sh` accepts a directory of 15 verified images and a new output path. Its `--alpha.1` option and `scripts/rebuild_module_fix.sh` are historical tools outside the OTA workflow.
 
 ### Build the app sources
 
@@ -57,55 +42,56 @@ bash modules/font_redirection_xposed/build_module.sh
 bash tools/bypass_charge_tile/build_tile_apk.sh
 ```
 
+### Download and verify the alpha
+
+Download all four parts and `SHA256SUMS` from [Alpha 2](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2) into an empty directory with 12 GiB free. In that directory run the following commands in Bash.
+
+```bash
+set -euo pipefail
+sha256sum --strict -c SHA256SUMS
+test ! -e super.img
+cat RMX3357-OxygenOS-13.1-2026.12.13-alpha.2-super.img.part{01,02,03,04} > super.img
+echo '08ac53d60f06e6789c87b0f42b48f815646eca0069414e38d00faffe6ba06094  super.img' | sha256sum -c -
+```
+
 ### Test on RMX3357
 
 Testers need a known-good rollback image and an unlocked RMX3357. Use regular bootloader fastboot for `super` updates (`adb reboot bootloader`, `is-userspace: no`). Fastbootd lost USB on this device during a checked transfer. The reference live test used a separate NeoCore development kernel and companion that were built together.
+
+Back up data and keep a working matching set of super, boot and companion files for rollback. Verify the model, the hash and `fastboot getvar is-userspace` before writing. Only on an unlocked RMX3357 already running a compatible port with `is-userspace: no`, use `fastboot -S 64M flash super super.img`. Stop on transfer errors and restore the known-good set before retrying. Never flash the donor ZIP or technical archives. The tested update preserved user data. A clean migration from stock has not been validated here.
+
+[NeoCore Development 51cd3b50d](https://github.com/gimgiwer/kernel-realme-gt-neo-2t/actions/runs/49117747070) booted twice with Alpha 2 in Permissive mode. SystemUI, root and all 79 kernel module hashes were checked. Enforcing and actual removal of KernelSU modules remain untested. The QEMU test runs the installer with Android's ARM64 shell and simulated modules. It cannot verify boot or radio, display and camera hardware.
 
 ## Русский
 
 ### GitHub Actions
 
-Для пул-реквестов GitHub проверяет синтаксис, файлы порта и работу установщика модулей. При каждом обновлении main он также собирает экспериментальный образ из опубликованной Alpha, сверяет все 15 разделов и итоговый super, затем запускает тесты установщика в Android shell через QEMU. Ядро и работу оборудования ещё нужно проверить на RMX3357.
+В пул-реквестах проверяются скрипты, файлы порта, установщик и пробная публикация с заглушками. После отправки в main [GitHub Actions](.github/workflows/firmware.yml) собирает `super.img` на сервере GitHub. Ключ кэша зависит от манифестов. В кэше хранятся ZIP OnePlus, нужная часть стока realme и бинарные файлы порта. Если кэш исчезнет, сборщик заново скачает файлы и сверит контрольные суммы. [Оригинальные ссылки, зеркала и хеши](PROVENANCE.md#русский)
 
 Отправьте аннотированный тег с SSH-подписью на текущем коммите main, например `v2026.12.13-alpha.2`. Поддерживаются суффиксы `-alpha.N`, `-beta.N` и `-rc.N`. GitHub должен подтвердить подпись, а ключ должен совпасть с [.github/release-signers](.github/release-signers). После сборки и тестов в QEMU Actions создаёт черновик с описанием на английском и русском языках, проверяет загруженные части и публикует предварительный выпуск. Обычный push в main ничего не публикует.
 
 Для повторной попытки выберите **Actions → OxygenOS 13.1 → Run workflow** на main и введите подписанный тег. Подойдёт существующий черновик с таким же названием и описанием без вложений. После обрыва передачи проверьте вложения. Процесс не заменяет ранее загруженные файлы и опубликованные релизы.
 
-[Исправление установки модулей](docs/module-fix.md) · Локальная тестовая сборка учитывает удаление модулей KernelSU. Проверка на телефоне ещё предстоит. В скачиваемой Alpha этой правки нет.
+### Воспроизведение образа
 
-Для сборки нужны 15 подготовленных образов EROFS под RMX3357 из [манифеста альфа-версии](manifests/alpha.1-partitions.sha256). Разделы `vendor`, `odm`, `my_company` и `my_engineering` совпадают с [донорскими образами](manifests/alpha.1-donor-passthrough.sha256). Остальные 11 подготовлены в рабочем дереве порта. Публичный сборщик пока не восстанавливает эти 11 разделов из заводского OTA.
-
-### Скачивание и проверка альфа-версии
-
-Скачайте части с `RMX3357-OxygenOS-13.1-alpha.1-super.img.part01` по `part04` из [альфа-релиза](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1) в одну папку. Для частей и собранного образа потребуется около 12 ГиБ. Выполните в этой папке на Linux.
+Запускайте команды из корня репозитория в Linux. Понадобятся Bash, GNU coreutils, findutils, awk, tar, curl, jq, aria2, brotli, zstd, unzip, Git, Go, GCC, заголовки liblzma, Python 3.11+, erofs-utils, e2fsprogs, Android tools с `lpmake`, Bubblewrap, OpenSSH и `qemu-aarch64-static`. Оставьте 45 ГиБ под кэш, распаковку и результат. В CI упаковка идёт в Arch Linux. Версия упаковщика может повлиять на содержимое образов. Если хеш хотя бы одного раздела или всего образа отличается, сборка остановится.
 
 ```bash
-cat RMX3357-OxygenOS-13.1-alpha.1-super.img.part{01,02,03,04} > super.img
-printf '%s  %s\n' b17d194128352423ed3847322cae7705067e8c13f5d8d844c1607307d05f05b2 super.img | sha256sum -c
+set -euo pipefail
+export PATH="$HOME/.local/bin:$PATH"
+GOBIN="$HOME/.local/bin" CGO_ENABLED=1 go install github.com/ssut/payload-dumper-go@v0.0.0-20260923043722-c3a50ba8d784
+cache="$HOME/.cache/rmx3357-ota"
+out=$(mktemp -d "$HOME/rmx3357.XXXXXXXX")
+scripts/fetch_inputs.sh "$cache"
+scripts/build_ota.sh "$cache" "$out"
+(cd "$out/build" && sha256sum -c "$OLDPWD/manifests/module-fix-super.sha256")
+OOS_SYSTEM="$out/build/root/system" OOS_RUNTIME="$out/build/runtime" python3 -B -m unittest discover -v -s tests
+tests/release.sh
 ```
 
-Перейдите к проверке на устройстве после сообщения `super.img: OK`.
+Готовый образ лежит в `$out/build/super.img`. Размер sparse-образа составляет 6 214 600 576 байт, после развёртывания — 10 200 547 328 байт. Для повторной сборки оставьте кэш и создайте пустой выходной каталог. При первом заполнении кэша можно указать перед командой загрузки `REALME_OTA=/полный/путь/realme.zip` для своего архива, `STOCK_SOURCE=ota` для обязательной загрузки из Китая или `STOCK_SOURCE=kit` для резервного набора. По умолчанию резерв используется при сбое загрузки. Если контрольная сумма скачанного файла отличается, сборка остановится.
 
-### Сборка super из разделов
-
-Понадобятся Linux, Bash, GNU coreutils, `lpmake` и `fsck.erofs`. Результат проверен на Arch Linux с пакетами `android-tools 37.0.1-1.1` и `erofs-utils 1.9.4-2`.
-
-```bash
-./scripts/build_super.sh /path/to/partition-images ./super.img
-```
-
-Сборщик проверит SHA-256 и EROFS каждого раздела. Он сохранит результат, только если его хеш совпадёт с [эталоном](manifests/alpha.1-super.sha256). На устройстве разрежённый образ займёт 10 200 547 328 байт.
-
-### Перепаковка раздела
-
-В рабочей папке нужны донорский образ `extracted_ota/<раздел>.img` и подготовленное дерево `extracted_partitions/<раздел>_extracted/`. Сборщик берёт из донорского образа владельцев файлов, права доступа и метаданные безопасности. `SOURCE_DATE_EPOCH` задаёт время изменения файлов. У декабрьского образа оно равно `1672531200`. Для следующих обновлений задавайте новое время, чтобы Android перечитал сертификаты APK.
-
-```bash
-FIRMWARE_WORKSPACE=/path/to/workspace SOURCE_DATE_EPOCH=1672531200 \
-  python3 scripts/sync_git_diff_to_extracted.py --package system_ext ./system_ext.img
-```
-
-При перепаковке могут измениться UUID и хеш образа EROFS. Для побайтового воспроизведения альфа-образа сборщик принимает разделы с хешами из манифеста.
+При изменении порта проверьте [операции с файлами](manifests/ota/changes.json) и обновите [хеши изменённых файлов](manifests/ota/overlay.sha256). Упаковщик использует метаданные донора и [фиксированные UUID и время](manifests/ota/erofs.txt). Перед обновлением эталонных сумм проверьте каждый изменённый образ. Для сборки из готовых разделов передайте `scripts/build_super.sh` каталог с 15 проверенными образами и новый путь для результата. Параметр `--alpha.1` и скрипт `scripts/rebuild_module_fix.sh` оставлены для старых сборок. В текущей сборке из OTA они не используются.
 
 ### Сборка приложений
 
@@ -116,6 +102,22 @@ bash modules/font_redirection_xposed/build_module.sh
 bash tools/bypass_charge_tile/build_tile_apk.sh
 ```
 
+### Скачивание и проверка альфа-версии
+
+Скачайте четыре части и `SHA256SUMS` из [Alpha 2](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2) в пустой каталог на диске с 12 ГиБ свободного места. В этом каталоге выполните команды в Bash.
+
+```bash
+set -euo pipefail
+sha256sum --strict -c SHA256SUMS
+test ! -e super.img
+cat RMX3357-OxygenOS-13.1-2026.12.13-alpha.2-super.img.part{01,02,03,04} > super.img
+echo '08ac53d60f06e6789c87b0f42b48f815646eca0069414e38d00faffe6ba06094  super.img' | sha256sum -c -
+```
+
 ### Проверка на RMX3357
 
 Для проверки нужен RMX3357 с разблокированным загрузчиком и рабочий образ для отката. Обновляйте `super` через Fastboot загрузчика (`adb reboot bootloader`, `is-userspace: no`). На этом устройстве при передаче через fastbootd оборвалось USB-соединение. Декабрьский образ проверялся с ядром NeoCore и модулем-компаньоном из одной тестовой сборки.
+
+Сохраните данные и подготовьте совместимые образы super, boot и компаньон для отката. Сверьте модель, хеш и результат `fastboot getvar is-userspace`. Только для обновления совместимого порта на разблокированном RMX3357 при `is-userspace: no` используйте `fastboot -S 64M flash super super.img`. При сбое передачи остановитесь и восстановите рабочий комплект. Донорский ZIP и технические архивы прошивать нельзя. При проверенном обновлении данные сохранились. Чистый переход со стока здесь не проверяли.
+
+С [NeoCore Development 51cd3b50d](https://github.com/gimgiwer/kernel-realme-gt-neo-2t/actions/runs/49117747070) телефон дважды загрузился в Permissive. Проверены SystemUI, root и хеши всех 79 модулей ядра. Enforcing и удаление настоящих модулей KernelSU пока не проверяли. QEMU запускает установщик в оболочке Android ARM64 с заглушками модулей. Загрузку телефона, связь, дисплей и камеру нужно проверять на устройстве.

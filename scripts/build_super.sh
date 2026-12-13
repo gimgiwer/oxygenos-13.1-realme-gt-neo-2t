@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-profile=alpha.1
-if [[ ${1:-} == --module-fix ]]; then
-	profile=module-fix
+profile=module-fix
+if [[ ${1:-} == --alpha.1 ]]; then
+	profile=alpha.1
+	shift
+elif [[ ${1:-} == --module-fix ]]; then
 	shift
 fi
 if [[ $# != 2 ]]; then
-	printf 'Usage: %s [--module-fix] <partition-image-directory> <output-super.img>\n' "$0" >&2
+	printf 'Usage: %s [--module-fix or --alpha.1] <partition-image-directory> <output-super.img>\n' "$0" >&2
 	exit 2
 fi
 

@@ -1,5 +1,7 @@
 # Package Manager Service (PMS) Verification & SystemUI Parity
 
+> Historical notes · Архивные заметки. [Current build / Актуальная сборка](../BUILD.md)
+
 ## 1. Root Cause Resolution: App Installation System Crash
 ### Symptom
 Installing any third-party APK caused an immediate bootloop / crash of `system_server`:

@@ -32,7 +32,7 @@ OxygenOS 13.1 for realme GT Neo 2T (RMX3357). This prerelease contains only the 
 
 $(printf -- '- %s\n' "${en[@]}")
 
-Verify the parts with \`sha256sum -c SHA256SUMS\`, then join them in numeric order. Check the resulting SHA-256 below. [Build and device checks]($repo/blob/$target/BUILD.md#english)
+Verify the parts with \`sha256sum -c SHA256SUMS\`, then join them in numeric order. Check the resulting SHA-256 below. [Build and device checks]($repo/blob/$target/BUILD.md#english) · [Original firmware]($repo/blob/$target/PROVENANCE.md)
 
 ## Русский
 
@@ -40,7 +40,7 @@ OxygenOS 13.1 для realme GT Neo 2T (RMX3357). В предварительны
 
 $(printf -- '- %s\n' "${ru[@]}")
 
-Проверьте части командой \`sha256sum -c SHA256SUMS\`, объедините их по порядку номеров и сверьте SHA-256 образа. [Сборка и проверка на устройстве]($repo/blob/$target/BUILD.md#русский)
+Проверьте части командой \`sha256sum -c SHA256SUMS\`, объедините их по порядку номеров и сверьте SHA-256 образа. [Сборка и проверка на устройстве]($repo/blob/$target/BUILD.md#русский) · [Исходные прошивки]($repo/blob/$target/PROVENANCE.md)
 
 \`$digest  super.img\`
 EOF

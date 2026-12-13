@@ -12,7 +12,7 @@ printf '%s  %s\n' "$expected" "$image" | sha256sum --strict -c -
 releases=$(gh api --paginate "$api/releases?per_page=100" | jq -s 'add')
 id=$(jq -r --arg tag "$TAG" '.[] | select(.tag_name == $tag) | .id' <<<"$releases")
 if [[ -z $id ]]; then
-	base=$(jq -er '[.[] | select(.draft == false)] | max_by(.published_at).tag_name' <<<"$releases")
+	base=$(jq -er '[.[] | select(.draft == false and (.tag_name | startswith("v")))] | max_by(.published_at).tag_name' <<<"$releases")
 	notes=$(scripts/release_notes.sh "$base" "$TAG")
 	id=$(gh api --method POST "$api/releases" -f tag_name="$TAG" -f name="$TAG" \
 		-f target_commitish="$GITHUB_SHA" -f body="$notes" -F draft=true -F prerelease=true --jq .id)

@@ -34,7 +34,7 @@ case "$*" in
 "api "*/commits/main*) echo "${MAIN:-$GITHUB_SHA}" ;;
 "api "*/git/ref/tags/*) git rev-parse "$TAG" ;;
 "api "*/git/tags/*) jq -n --arg sha "$GITHUB_SHA" '{verification:{verified:true},object:{type:"commit",sha:$sha}}' ;;
-"api --paginate "*) echo '[{"tag_name":"v2026.12.12-alpha.1","draft":false,"published_at":"2026-12-12"}]' ;;
+"api --paginate "*) echo '[{"tag_name":"v2026.12.12-alpha.1","draft":false,"published_at":"2026-12-12"},{"tag_name":"port-inputs","draft":false,"published_at":"2026-12-14"}]' ;;
 "api --method POST "*)
 	[[ $* == *'## English'* && $* == *'## Русский'* && $* == *'draft=true'* ]]
 	echo 123 ;;

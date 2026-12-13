@@ -47,6 +47,11 @@ class Provisioning(unittest.TestCase):
             "--symlink",
             "usr/lib64",
             "/lib64",
+            "--tmpfs",
+            "/tmp",
+            "--setenv",
+            "TMPDIR",
+            "/tmp",
             "--dev",
             "/dev",
             "--proc",
@@ -113,4 +118,6 @@ class Provisioning(unittest.TestCase):
         self.assertEqual(self.boot().count("post-fs-data"), 1)
         self.assertTrue((self.adb / EARLY).is_file())
         self.assertTrue((self.adb / "modules/hybrid_mount").is_dir())
+        for name in ("config.toml", "module_blacklist.toml"):
+            self.assertTrue((self.adb / "hybrid-mount" / name).read_text().strip())
         self.assertEqual(self.boot().count("post-fs-data"), 2)

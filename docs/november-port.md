@@ -1,5 +1,7 @@
 # OxygenOS 13.1 Port for Realme GT Neo 2T (RMX3357)
 
+> Historical notes · Архивные заметки. [Current build / Актуальная сборка](../BUILD.md)
+
 Structured diff repository tracking the porting of OxygenOS 13.1 from donor OnePlus Nord 2T (CPH2399, Project 21881) to target device Realme GT Neo 2T (RMX3357 / MT6893 Dimensity 1200).
 
 ## Repository Commit Structure

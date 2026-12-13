@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           # Checking out the tag ref can replace the signed tag object with its commit.
@@ -39,8 +39,7 @@ jobs:
           sh -n partitions/system_ext/bin/ksu_module_installer.sh
           python3 -m compileall -q scripts tests
           for manifest in manifests/*.json; do python3 -m json.tool "$manifest" >/dev/null; done
-          grep -vF '  partitions/system_ext/bin/ksu_module_installer.sh' manifests/alpha.1-overlay.sha256 |
-            sha256sum --quiet --strict -c -
+          sha256sum --quiet --strict -c manifests/ota/overlay.sha256
       - name: Test signed releases without publishing
         run: tests/release.sh
       - name: Exercise module provisioning
@@ -48,39 +47,63 @@ jobs:
 
   build:
     needs: check
-    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 105
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Reserve space for sparse and expanded partition images
+      - name: Reserve space for the OTA and EROFS trees
         run: |
           test "$RUNNER_ENVIRONMENT" = github-hosted
           # These SDKs are disposable on this job's fresh VM.
           sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h "$RUNNER_TEMP"
-          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -ge 32212254720
-      - name: Download the four Alpha parts
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -ge 37580963840
+      - name: Restore verified OTA inputs
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        id: inputs
+        with:
+          path: |
+            ${{ runner.temp }}/ota-cache/*.zip
+            ${{ runner.temp }}/ota-cache/port.tar.zst.??
+            ${{ runner.temp }}/ota-cache/stock
+          key: rmx3357-inputs-${{ hashFiles('manifests/ota/*.sha256') }}
+      - name: Install the pinned payload extractor
         run: |
-          mkdir "$RUNNER_TEMP/build"
-          url=https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/download/v2026.12.12-alpha.1
-          for i in 01 02 03 04; do
-            curl -fsSL --retry 3 --max-time 600 -o "$RUNNER_TEMP/part" \
-              "$url/RMX3357-OxygenOS-13.1-alpha.1-super.img.part$i"
-            cat "$RUNNER_TEMP/part" >> "$RUNNER_TEMP/alpha.img"
-          done
-          rm -- "$RUNNER_TEMP/part"
-      - name: Rebuild system_ext and super
+          sudo apt-get update
+          sudo apt-get install -y liblzma-dev
+          GOBIN="$RUNNER_TEMP" CGO_ENABLED=1 go install github.com/ssut/payload-dumper-go@v0.0.0-20260923043722-c3a50ba8d784
+      - name: Download and verify sources
+        timeout-minutes: 60
         run: |
+          mkdir -p "$RUNNER_TEMP/ota-cache" "$RUNNER_TEMP/output"
           docker run --rm -v "$PWD:/src:ro" -w /src \
-            -v "$RUNNER_TEMP/build:/work" -v "$RUNNER_TEMP/alpha.img:/alpha.img:ro" \
+            -v "$RUNNER_TEMP/ota-cache:/cache" \
             archlinux:base bash -euc '
-              pacman -Syu --noconfirm --needed android-tools erofs-utils python unzip e2fsprogs
+              pacman -Syu --noconfirm --needed unzip brotli python erofs-utils jq zstd aria2
+              exec setpriv --reuid="$1" --regid="$2" --clear-groups scripts/fetch_inputs.sh /cache
+            ' bash "$(id -u)" "$(id -g)"
+      - name: Save the verified inputs
+        if: steps.inputs.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            ${{ runner.temp }}/ota-cache/*.zip
+            ${{ runner.temp }}/ota-cache/port.tar.zst.??
+            ${{ runner.temp }}/ota-cache/stock
+          key: ${{ steps.inputs.outputs.cache-primary-key }}
+      - name: Rebuild all 15 partitions and verify super
+        run: |
+          df -h "$RUNNER_TEMP"
+          docker run --rm -v "$PWD:/src:ro" -w /src \
+            -v "$RUNNER_TEMP/output:/work" -v "$RUNNER_TEMP/ota-cache:/cache:ro" \
+            -v "$RUNNER_TEMP/payload-dumper-go:/usr/local/bin/payload-dumper-go:ro" \
+            archlinux:base bash -euc '
+              pacman -Syu --noconfirm --needed xz android-tools erofs-utils python unzip e2fsprogs zstd
               pacman -Q android-tools erofs-utils python
-              exec setpriv --reuid="$1" --regid="$2" --clear-groups \
-                scripts/rebuild_module_fix.sh /alpha.img /work
+              exec setpriv --reuid="$1" --regid="$2" --clear-groups scripts/build_ota.sh /cache /work
             ' bash "$(id -u)" "$(id -g)"
       - name: Run the installer under the Android ARM64 shell
         run: |
@@ -88,16 +111,16 @@ jobs:
           sudo apt-get install -y qemu-user-static
       - uses: ./.github/actions/provisioning
         env:
-          OOS_SYSTEM: ${{ runner.temp }}/build/root/system
-          OOS_RUNTIME: ${{ runner.temp }}/build/runtime
+          OOS_SYSTEM: ${{ runner.temp }}/output/build/root/system
+          OOS_RUNTIME: ${{ runner.temp }}/output/build/runtime
       - name: Verify the output digest
         run: |
-          (cd "$RUNNER_TEMP/build" && sha256sum --strict -c "$GITHUB_WORKSPACE/manifests/module-fix-super.sha256")
+          (cd "$RUNNER_TEMP/output/build" && sha256sum --strict -c "$GITHUB_WORKSPACE/manifests/module-fix-super.sha256")
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         with:
           name: verified-super
-          path: ${{ runner.temp }}/build/super.img
+          path: ${{ runner.temp }}/output/build/super.img
           compression-level: 0
           retention-days: 1
           if-no-files-found: error
@@ -111,7 +134,7 @@ jobs:
     timeout-minutes: 45
     concurrency: oxygenos-prerelease
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           # Checking out the tag ref can replace the signed tag object with its commit.

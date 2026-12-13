@@ -1,0 +1,9 @@
+{
+  "oneplus": [
+    "https://oxygenos.oneplus.net/9087_sign_CPH2399_11_C_OTA_1300_all_81c2cf_01000100.zip",
+    "https://sourceforge.net/projects/oneplusrollback/files/OnePlus%20Nord%202T/OOS13_CPH2399_11_C.30_EEA/9087_sign_CPH2399_11_C_OTA_1300_all_81c2cf_01000100.zip/download",
+    "https://netix.dl.sourceforge.net/project/oneplusrollback/OnePlus%20Nord%202T/OOS13_CPH2399_11_C.30_EEA/9087_sign_CPH2399_11_C_OTA_1300_all_81c2cf_01000100.zip"
+  ],
+  "realme": "https://gauss-otacostmanual-cn.allawnfs.com/remove-80f4a4d6702f726268b3a13959b6a2a8/component-ota/24/10/22/a00f8dd716474ff98ed55bff105c2ad7.zip",
+  "inputs": "https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/download/port-inputs"
+}
