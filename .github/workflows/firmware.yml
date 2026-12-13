@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          # Checking out the tag ref can replace the signed tag object with its commit.
+          ref: ${{ github.ref_type == 'tag' && github.sha || '' }}
           fetch-depth: 0
       - name: Verify the release tag before building
         if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
@@ -112,6 +114,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          # Checking out the tag ref can replace the signed tag object with its commit.
+          ref: ${{ github.ref_type == 'tag' && github.sha || '' }}
           fetch-depth: 0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
