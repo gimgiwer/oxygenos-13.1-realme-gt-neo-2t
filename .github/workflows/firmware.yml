@@ -149,3 +149,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag || github.ref_name }}
         run: scripts/publish_prerelease.sh "$RUNNER_TEMP/super.img"
+      - name: Update firmware downloads on main after publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        shell: bash
+        run: |
+          python3 scripts/release_docs.py | gh api graphql --input - --jq '.data.createCommitOnBranch.commit.url'

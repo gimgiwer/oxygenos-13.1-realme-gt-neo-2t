@@ -4,11 +4,11 @@
 
 ## English
 
-**[Download Alpha 2](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2)** · [Verify and install](BUILD.md#download-and-verify-the-alpha) · [Original firmware](PROVENANCE.md) · [Build from OTA](BUILD.md#english)
+**[Download Beta 1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.14-beta.1)** · [Verify and install](BUILD.md#download-and-verify-the-image) · [Original firmware](PROVENANCE.md) · [Build from OTA](BUILD.md#english)
 
-OxygenOS 13.1 for the Realme GT Neo 2T (RMX3357), adapted from the OnePlus Nord 2T (CPH2399, build `CPH2399_11.C.30`). This is an alpha release for testers. It changes the donor system to fit the Realme hardware and adds interface, media and customization features.
+OxygenOS 13.1 for the Realme GT Neo 2T (RMX3357), adapted from the OnePlus Nord 2T (CPH2399, build `CPH2399_11.C.30`). This port is intended for testing. It changes the donor system to fit the Realme hardware and adds interface, media and customization features.
 
-The download contains only `super`. Use a matching [NeoCore kernel and companion](https://github.com/gimgiwer/kernel-realme-gt-neo-2t). The [module installer fix](docs/module-fix.md) is included in Alpha 2.
+The download contains only `super`. Use a matching [NeoCore kernel and companion](https://github.com/gimgiwer/kernel-realme-gt-neo-2t). The [module installer fix](docs/module-fix.md) is included.
 
 ### Features compared with stock Realme firmware
 
@@ -26,11 +26,11 @@ The download contains only `super`. Use a matching [NeoCore kernel and companion
 
 ### Before installing
 
-The alpha is for the unlocked RMX3357. Back up your data, download all four parts and verify the assembled image before flashing. Prepare a stock image for recovery. [Download and verification](BUILD.md#download-and-verify-the-alpha) · [Device flashing notes](BUILD.md#test-on-rmx3357)
+The port is for the unlocked RMX3357. Back up your data, download all four parts and verify the assembled image before flashing. Prepare a stock image for recovery. [Download and verification](BUILD.md#download-and-verify-the-image) · [Device flashing notes](BUILD.md#test-on-rmx3357)
 
 ### Known issues
 
-- Alpha 2 booted twice on RMX3357 after an in-place update with NeoCore Development in Permissive mode. SystemUI, root and 79 module hashes were checked. **Enforcing and removal of live modules remain untested on Alpha 2.**
+- The Alpha 2 image, also shipped in Beta 1, booted twice on RMX3357 after an in-place update with NeoCore Development in Permissive mode. SystemUI, root and 79 module hashes were checked. **Enforcing and removal of live modules remain untested on Alpha 2.**
 - The Private Album hangs when moving a photo.
 - Quick Settings can stutter, including at 120 Hz. Smooth 120 Hz operation is not confirmed.
 - NFC and IPv6 hotspot need further testing. AOD media controls and lock-screen camera review need retesting with the release kernel setup.
@@ -39,15 +39,15 @@ Report issues with the device model, ROM and kernel versions, steps to reproduce
 
 ### Build and source
 
-The [build guide](BUILD.md) covers GitHub Actions, local reproduction and rollback. The build uses two [factory firmware sources](PROVENANCE.md), tracked changes and a [binary input set](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/port-inputs). It does not download earlier alpha releases.
+The [build guide](BUILD.md) covers GitHub Actions, local reproduction and rollback. The build uses two [factory firmware sources](PROVENANCE.md), tracked changes and a [binary input set](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/port-inputs). It does not download earlier releases.
 
 ## Русский
 
-**[Скачать Alpha 2](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2)** · [Проверка и установка](BUILD.md#скачивание-и-проверка-альфа-версии) · [Заводские прошивки](PROVENANCE.md) · [Сборка из OTA](BUILD.md#русский)
+**[Скачать Beta 1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.14-beta.1)** · [Проверка и установка](BUILD.md#скачивание-и-проверка-образа) · [Заводские прошивки](PROVENANCE.md) · [Сборка из OTA](BUILD.md#русский)
 
-OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с OnePlus Nord 2T (CPH2399, сборка `CPH2399_11.C.30`) и адаптированная под оборудование Realme. Это альфа-версия для тестирования. В ней изменена система донора и добавлены функции интерфейса, мультимедиа и настройки.
+OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с OnePlus Nord 2T (CPH2399, сборка `CPH2399_11.C.30`) и адаптированная под оборудование Realme. Прошивка предназначена для тестирования. В ней изменена система донора и добавлены функции интерфейса, мультимедиа и настройки.
 
-В выпуск входит только `super`. Нужны совместимые [ядро NeoCore и компаньон](https://github.com/gimgiwer/kernel-realme-gt-neo-2t) из одной сборки. В Alpha 2 уже входит [исправление установщика модулей](docs/module-fix.md#русский).
+В выпуск входит только `super`. Нужны совместимые [ядро NeoCore и компаньон](https://github.com/gimgiwer/kernel-realme-gt-neo-2t) из одной сборки. В прошивку входит [исправление установщика модулей](docs/module-fix.md#русский).
 
 ### Отличия от заводской прошивки Realme
 
@@ -65,11 +65,11 @@ OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с One
 
 ### Перед установкой
 
-Альфа рассчитана на RMX3357 с разблокированным загрузчиком. Сделайте резервную копию данных, скачайте все четыре части и проверьте собранный образ перед прошивкой. Подготовьте заводской образ для отката. [Скачивание и проверка образа](BUILD.md#скачивание-и-проверка-альфа-версии) · [Прошивка на RMX3357](BUILD.md#проверка-на-rmx3357)
+Прошивка рассчитана на RMX3357 с разблокированным загрузчиком. Сделайте резервную копию данных, скачайте все четыре части и проверьте собранный образ перед прошивкой. Подготовьте заводской образ для отката. [Скачивание и проверка образа](BUILD.md#скачивание-и-проверка-образа) · [Прошивка на RMX3357](BUILD.md#проверка-на-rmx3357)
 
 ### Известные проблемы
 
-- После обновления без очистки данных RMX3357 дважды загрузился с NeoCore Development в режиме Permissive. Проверены SystemUI, root и хеши 79 модулей. **Режим Enforcing и удаление реальных модулей на Alpha 2 пока не проверяли.**
+- В Beta 1 используется тот же образ, что и в Alpha 2. После обновления до Alpha 2 без очистки данных RMX3357 дважды загрузился с NeoCore Development в режиме Permissive. Проверены SystemUI, root и хеши 79 модулей. **Режим Enforcing и удаление реальных модулей на Alpha 2 пока не проверяли.**
 - При переносе фотографии зависает личный альбом.
 - Панель быстрых настроек может подёргиваться, в том числе при 120 Гц. Плавность интерфейса на 120 Гц не подтверждена.
 - NFC и IPv6-точку доступа нужно дополнительно проверить. Управление медиа на AOD и камеру с экрана блокировки нужно повторно проверить с конфигурацией ядра для релиза.
@@ -78,7 +78,7 @@ OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с One
 
 ### Сборка и исходники
 
-В [инструкции](BUILD.md#русский) описаны GitHub Actions, локальная сборка и откат. Сборщик использует [две заводские прошивки](PROVENANCE.md), изменения из Git и [бинарные файлы порта](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/port-inputs). Скачивать предыдущие альфа-версии не нужно.
+В [инструкции](BUILD.md#русский) описаны GitHub Actions, локальная сборка и откат. Сборщик использует [две заводские прошивки](PROVENANCE.md), изменения из Git и [бинарные файлы порта](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/port-inputs). Скачивать предыдущие выпуски не нужно.
 
 ## Repository map / Структура репозитория
 

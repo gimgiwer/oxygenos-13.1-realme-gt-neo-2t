@@ -11,7 +11,7 @@
 
 The OnePlus ZIP contains `payload.bin`. The realme ZIP uses Brotli-compressed block data and v4 transfer lists. [The block reader](scripts/realme_blocks.py) handles full updates and rejects incremental operations.
 
-The OnePlus URL did not resolve during validation. The ZIP from SourceForge matched all 13 donor partition hashes. All seven images from the Chinese CDN matched the local factory backup by SHA-256. The forum post records where the link came from. Both archives are build inputs. Install only the [RMX3357 port](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2) with a compatible kernel.
+The OnePlus URL did not resolve during validation. The ZIP from SourceForge matched all 13 donor partition hashes. All seven images from the Chinese CDN matched the local factory backup by SHA-256. The forum post records where the link came from. Both archives are build inputs. Install only the [RMX3357 port](BUILD.md#download-and-verify-the-image) with a compatible kernel.
 
 ### Where each file comes from
 
@@ -28,7 +28,7 @@ Original code, manifests and documentation by gimgiwer are available under [GPL-
 
 В архиве OnePlus лежит `payload.bin`. В архиве realme лежат сжатые Brotli блоки и таблицы размещения версии 4. [Скрипт распаковки](scripts/realme_blocks.py) поддерживает полные обновления и отклоняет инкрементальные.
 
-При проверке домен OnePlus не разрешался. В архиве с SourceForge совпали хеши всех 13 нужных разделов. Все семь образов с китайского сервера realme совпали с локальной заводской копией по SHA-256. На 4PDA сохранилось сообщение с адресом архива. Для установки используйте [порт для RMX3357](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2) и совместимое ядро. Заводские архивы нужны для сборки.
+При проверке домен OnePlus не разрешался. В архиве с SourceForge совпали хеши всех 13 нужных разделов. Все семь образов с китайского сервера realme совпали с локальной заводской копией по SHA-256. На 4PDA сохранилось сообщение с адресом архива. Для установки используйте [порт для RMX3357](BUILD.md#скачивание-и-проверка-образа) и совместимое ядро. Заводские архивы нужны для сборки.
 
 ### Откуда берутся файлы
 

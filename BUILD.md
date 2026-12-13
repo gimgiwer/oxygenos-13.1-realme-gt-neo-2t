@@ -8,7 +8,7 @@
 
 Pull requests run static checks, installer tests and a simulated release. A push to main also builds `super.img` on a GitHub-hosted runner. [The workflow](.github/workflows/firmware.yml) restores the OnePlus ZIP, the required realme files and the port binaries by manifest hash. On a cache miss it downloads and verifies the inputs again. The cache is disposable. For the original URLs, mirrors and exact hashes see [firmware sources](PROVENANCE.md).
 
-Push an annotated SSH-signed tag such as `v2026.12.13-alpha.2` at the tip of main. The supported suffixes are `-alpha.N`, `-beta.N` and `-rc.N`. GitHub must verify the signature, and the signing key must match [.github/release-signers](.github/release-signers). After the build and QEMU tests, Actions creates a draft with English and Russian notes, verifies the uploaded parts and publishes a prerelease. Pushing main alone never publishes.
+Push an annotated SSH-signed tag such as `v2026.12.14-beta.1` at the tip of main. The supported suffixes are `-alpha.N`, `-beta.N` and `-rc.N`. GitHub must verify the signature, and the signing key must match [.github/release-signers](.github/release-signers). After the build and QEMU tests, Actions creates a draft with English and Russian notes, verifies the uploaded parts and publishes a prerelease. After publication, Actions updates the download links, part names and checksum on main if the branch still points to the tagged commit. Pushing main alone never publishes.
 
 To retry, choose **Actions → OxygenOS 13.1 → Run workflow** on main and enter the signed tag. A matching empty draft with release notes can be reused. Inspect partial uploads first. The workflow refuses to replace existing assets or published releases.
 
@@ -29,7 +29,7 @@ OOS_SYSTEM="$out/build/root/system" OOS_RUNTIME="$out/build/runtime" python3 -B 
 tests/release.sh
 ```
 
-The result is `$out/build/super.img` (6,214,600,576 bytes sparse, 10,200,547,328 bytes expanded). Keep the cache for repeat builds. The output directory must be empty at the start. For a local realme ZIP, pass `REALME_OTA=/absolute/path/to/realme.zip` to the fetch command with an empty cache. Set `STOCK_SOURCE=ota` to require the Chinese download on a cold cache or `STOCK_SOURCE=kit` to use the verified subset. Automatic mode falls back on download failure. A checksum mismatch stops processing.
+The result is `$out/build/super.img`. Keep the cache for repeat builds. The output directory must be empty at the start. For a local realme ZIP, pass `REALME_OTA=/absolute/path/to/realme.zip` to the fetch command with an empty cache. Set `STOCK_SOURCE=ota` to require the Chinese download on a cold cache or `STOCK_SOURCE=kit` to use the verified subset. Automatic mode falls back on download failure. A checksum mismatch stops processing.
 
 To change the port, review [file operations](manifests/ota/changes.json) and update the [overlay hashes](manifests/ota/overlay.sha256) for intentional edits. The packer reads donor metadata and uses [fixed UUIDs and timestamps](manifests/ota/erofs.txt). Review each changed image before updating the output manifests. `scripts/build_super.sh` accepts a directory of 15 verified images and a new output path. Its `--alpha.1` option and `scripts/rebuild_module_fix.sh` are historical tools outside the OTA workflow.
 
@@ -42,15 +42,15 @@ bash modules/font_redirection_xposed/build_module.sh
 bash tools/bypass_charge_tile/build_tile_apk.sh
 ```
 
-### Download and verify the alpha
+### Download and verify the image
 
-Download all four parts and `SHA256SUMS` from [Alpha 2](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2) into an empty directory with 12 GiB free. In that directory run the following commands in Bash.
+Download all four parts and `SHA256SUMS` from [Beta 1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.14-beta.1) into an empty directory with 12 GiB free. In that directory run the following commands in Bash.
 
 ```bash
 set -euo pipefail
 sha256sum --strict -c SHA256SUMS
 test ! -e super.img
-cat RMX3357-OxygenOS-13.1-2026.12.13-alpha.2-super.img.part{01,02,03,04} > super.img
+cat RMX3357-OxygenOS-13.1-2026.12.14-beta.1-super.img.part{01,02,03,04} > super.img
 echo '08ac53d60f06e6789c87b0f42b48f815646eca0069414e38d00faffe6ba06094  super.img' | sha256sum -c -
 ```
 
@@ -68,7 +68,7 @@ Back up data and keep a working matching set of super, boot and companion files 
 
 В пул-реквестах проверяются скрипты, файлы порта, установщик и пробная публикация с заглушками. После отправки в main [GitHub Actions](.github/workflows/firmware.yml) собирает `super.img` на сервере GitHub. Ключ кэша зависит от манифестов. В кэше хранятся ZIP OnePlus, нужная часть стока realme и бинарные файлы порта. Если кэш исчезнет, сборщик заново скачает файлы и сверит контрольные суммы. [Оригинальные ссылки, зеркала и хеши](PROVENANCE.md#русский)
 
-Отправьте аннотированный тег с SSH-подписью на текущем коммите main, например `v2026.12.13-alpha.2`. Поддерживаются суффиксы `-alpha.N`, `-beta.N` и `-rc.N`. GitHub должен подтвердить подпись, а ключ должен совпасть с [.github/release-signers](.github/release-signers). После сборки и тестов в QEMU Actions создаёт черновик с описанием на английском и русском языках, проверяет загруженные части и публикует предварительный выпуск. Обычный push в main ничего не публикует.
+Отправьте аннотированный тег с SSH-подписью на текущем коммите main, например `v2026.12.14-beta.1`. Поддерживаются суффиксы `-alpha.N`, `-beta.N` и `-rc.N`. GitHub должен подтвердить подпись, а ключ должен совпасть с [.github/release-signers](.github/release-signers). После сборки и тестов в QEMU Actions создаёт черновик с описанием на английском и русском языках, проверяет загруженные части и публикует предварительный выпуск. После публикации Actions обновляет ссылки, имена частей и хеш в main, если ветка всё ещё указывает на отмеченный тегом коммит. Обычный push в main ничего не публикует.
 
 Для повторной попытки выберите **Actions → OxygenOS 13.1 → Run workflow** на main и введите подписанный тег. Подойдёт существующий черновик с таким же названием и описанием без вложений. После обрыва передачи проверьте вложения. Процесс не заменяет ранее загруженные файлы и опубликованные релизы.
 
@@ -89,7 +89,7 @@ OOS_SYSTEM="$out/build/root/system" OOS_RUNTIME="$out/build/runtime" python3 -B 
 tests/release.sh
 ```
 
-Готовый образ лежит в `$out/build/super.img`. Размер sparse-образа составляет 6 214 600 576 байт, после развёртывания — 10 200 547 328 байт. Для повторной сборки оставьте кэш и создайте пустой выходной каталог. При первом заполнении кэша можно указать перед командой загрузки `REALME_OTA=/полный/путь/realme.zip` для своего архива, `STOCK_SOURCE=ota` для обязательной загрузки из Китая или `STOCK_SOURCE=kit` для резервного набора. По умолчанию резерв используется при сбое загрузки. Если контрольная сумма скачанного файла отличается, сборка остановится.
+Готовый образ лежит в `$out/build/super.img`. Для повторной сборки оставьте кэш и создайте пустой выходной каталог. При первом заполнении кэша можно указать перед командой загрузки `REALME_OTA=/полный/путь/realme.zip` для своего архива, `STOCK_SOURCE=ota` для обязательной загрузки из Китая или `STOCK_SOURCE=kit` для резервного набора. По умолчанию резерв используется при сбое загрузки. Если контрольная сумма скачанного файла отличается, сборка остановится.
 
 При изменении порта проверьте [операции с файлами](manifests/ota/changes.json) и обновите [хеши изменённых файлов](manifests/ota/overlay.sha256). Упаковщик использует метаданные донора и [фиксированные UUID и время](manifests/ota/erofs.txt). Перед обновлением эталонных сумм проверьте каждый изменённый образ. Для сборки из готовых разделов передайте `scripts/build_super.sh` каталог с 15 проверенными образами и новый путь для результата. Параметр `--alpha.1` и скрипт `scripts/rebuild_module_fix.sh` оставлены для старых сборок. В текущей сборке из OTA они не используются.
 
@@ -102,15 +102,15 @@ bash modules/font_redirection_xposed/build_module.sh
 bash tools/bypass_charge_tile/build_tile_apk.sh
 ```
 
-### Скачивание и проверка альфа-версии
+### Скачивание и проверка образа
 
-Скачайте четыре части и `SHA256SUMS` из [Alpha 2](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.13-alpha.2) в пустой каталог на диске с 12 ГиБ свободного места. В этом каталоге выполните команды в Bash.
+Скачайте четыре части и `SHA256SUMS` из [Beta 1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.14-beta.1) в пустой каталог на диске с 12 ГиБ свободного места. В этом каталоге выполните команды в Bash.
 
 ```bash
 set -euo pipefail
 sha256sum --strict -c SHA256SUMS
 test ! -e super.img
-cat RMX3357-OxygenOS-13.1-2026.12.13-alpha.2-super.img.part{01,02,03,04} > super.img
+cat RMX3357-OxygenOS-13.1-2026.12.14-beta.1-super.img.part{01,02,03,04} > super.img
 echo '08ac53d60f06e6789c87b0f42b48f815646eca0069414e38d00faffe6ba06094  super.img' | sha256sum -c -
 ```
 
