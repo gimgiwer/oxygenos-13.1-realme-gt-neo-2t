@@ -24,3 +24,20 @@ __pycache__/
 *.tmp
 temp/
 tmp/
+
+# Android build products and local inputs
+*.jar
+*.jks
+*.keystore
+*.idsig
+extracted_ota/
+extracted_partitions/
+out/
+*.pk8
+*.pem
+*.p12
+*.aab
+.ruff_cache/
+.pytest_cache/
+*.raw
+*.img.part*

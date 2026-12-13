@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Питание от сети</string>
+    <string name="tile_label_active">Питание от сети</string>
+    <string name="tile_subtitle_active">Зарядка отключена</string>
+    <string name="tile_label_inactive">Зарядка батареи</string>
+    <string name="tile_subtitle_inactive">Штатный режим</string>
+    <string name="tile_subtitle_unavailable">Узел недоступен</string>
+</resources>
