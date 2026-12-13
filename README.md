@@ -35,7 +35,9 @@ The port is for the unlocked RMX3357. Back up your data, download all four parts
 - Quick Settings can stutter, including at 120 Hz. Smooth 120 Hz operation is not confirmed.
 - NFC and IPv6 hotspot need further testing. AOD media controls and lock-screen camera review need retesting with the release kernel setup.
 
-Report issues with the device model, ROM and kernel versions, steps to reproduce and a short log with personal data removed in [GitHub Issues](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/issues).
+[Report a bug](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/issues/new?template=bug_en.yml) · [Download collect.py](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/raw/refs/heads/main/diagnostics/collect.py)
+
+On a computer with Python 3.11+ and ADB, connect one phone and authorize USB debugging. Reproduce the issue, then run `python3 collect.py` from the download directory. On Windows use `py -3 collect.py`. For Bluetooth audio, keep playback active. Review `report.json` inside the ZIP and attach it manually. The script needs no root and stores selected system fields and event counts. Raw logs, device names and addresses stay out of the ZIP. Missing values may indicate restricted access. Enter the exact ROM, kernel and companion versions in the form.
 
 ### Build and source
 
@@ -74,7 +76,9 @@ OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с One
 - Панель быстрых настроек может подёргиваться, в том числе при 120 Гц. Плавность интерфейса на 120 Гц не подтверждена.
 - NFC и IPv6-точку доступа нужно дополнительно проверить. Управление медиа на AOD и камеру с экрана блокировки нужно повторно проверить с конфигурацией ядра для релиза.
 
-Об ошибках сообщайте в [GitHub Issues](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/issues), указывая модель устройства, версии прошивки и ядра, шаги воспроизведения и короткий журнал без личных данных.
+[Сообщить об ошибке](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/issues/new?template=bug_ru.yml) · [Скачать collect.py](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/raw/refs/heads/main/diagnostics/collect.py)
+
+Подключите один телефон к компьютеру с Python 3.11+ и ADB и разрешите отладку по USB. Воспроизведите проблему и в каталоге загрузки выполните `python3 collect.py`, в Windows — `py -3 collect.py`. При проблемах со звуком Bluetooth оставьте воспроизведение включённым. Проверьте `report.json` внутри ZIP и прикрепите архив вручную. Скрипт работает без root и сохраняет выбранные параметры системы и счётчики событий. Полные журналы, имена устройств и адреса в ZIP не попадают. Часть значений может быть недоступна. Точные версии прошивки, ядра и компаньона укажите в форме.
 
 ### Сборка и исходники
 
