@@ -30,6 +30,10 @@
 	<app_feature name="com.oplus.director.filter.support" args="boolean:true"/>
 	<app_feature name="com.oplus.photo.master.filter.type.list" args="String:Radiance.cube.rgb.bin,Serenity.cube.rgb.bin,Emerald.cube.rgb.bin"/>
 	<app_feature name="com.oplus.portrait.master.filter.type.list" args="String:Radiance.cube.rgb.bin,Serenity.cube.rgb.bin,Emerald.cube.rgb.bin"/>
+	<!-- Debloat: Disable search entry & enforce clean home swipe defaults -->
+	<app_feature name="com.android.launcher.no_pullup_gsearch" args="boolean:true"/>
+	<app_feature name="com.android.launcher.widget.auto_add_search" args="boolean:false"/>
+
 	<!-- Global Dialer Debloat: Disable Yellow Pages, Business Hall & Ted SDK -->
 	<app_feature name="os.contacts.businesshall.disable"/>
 	<app_feature name="com.android.contacts.disable_roaming_assistant"/>

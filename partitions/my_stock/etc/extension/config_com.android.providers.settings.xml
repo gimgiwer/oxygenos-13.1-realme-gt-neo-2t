@@ -1,4 +1,61 @@
 <settings_provider_config>
     <!-- zhang.neng@SysApp.Settings ColorSettings.Global.CUSTOMIZE_SYSTEM_STABLE_PLAN -->
     <settings_item name="oplus_customize_system_stable_plan_switch" value="0" category="global"/>
+    <!-- System UI / Haptics and Tones Defaults (Muted annoying sounds) -->
+    <settings_item name="dtmf_tone" value="0" category="system"/>
+    <settings_item name="oplus_customize_key_tone" value="0" category="system"/>
+    <settings_item name="lockscreen_sounds_enabled" value="0" category="system"/>
+    <settings_item name="sound_effects_enabled" value="0" category="system"/>
+    <settings_item name="global_delete_sound" value="0" category="secure"/>
+    <settings_item name="disable_screen_capture_sound" value="1" category="secure"/>
+    <!-- Dark Mode for Third-Party Apps Default: Disabled (0) -->
+    <settings_item name="customize_darkmode_opcompat" value="0" category="system"/>
+    <!-- Default Auto-Rotation: Disabled (0) -->
+    <settings_item name="accelerometer_rotation" value="0" category="system"/>
+    <!-- Default Screen Timeout: 2 minutes (120000 ms) -->
+    <settings_item name="screen_off_timeout" value="120000" category="system"/>
+    <!-- Online Caller ID / Strangers: Disabled (0) -->
+    <settings_item name="UpdateStrangers" value="0" category="system"/>
+    <settings_item name="update_strangers" value="0" category="system"/>
+    <settings_item name="online_recognize_switch" value="0" category="system"/>
+    <!-- Russian Smart T9 Search Mode (7 = RUSSIAN_MODE_EXP) -->
+    <settings_item name="DialOption" value="7" category="system"/>
+    <!-- Status Bar / Header Clock Seconds: Enabled (1) -->
+    <settings_item name="clock_seconds" value="1" category="secure"/>
+    <!-- Quick Settings Tiles with Privacy, System Cloner, and Bypass Charging -->
+    <settings_item name="sysui_qs_tiles" value="wifi,bt,cell,ringermode,flashlight,mictoggle,cameratoggle,location,airplane,controls,wallet,rotation,custom(com.android.settings/com.oplus.settings.feature.display.video.Iris5TileService),custom(com.google.android.gms/.nearby.sharing.SharingTileService),vibration,custom(com.oplus.eyeprotect/.services.EyeProtectTileService),battery,custom(com.android.settings/com.oplus.settings.feature.display.darkmode.DarkModeTileService),screenshot,custom(com.oplus.screenrecorder/.floatwindow.services.QuickPanelService),hotspot,dnd,nfc,qr_code_scanner,multisystem,custom(com.neocore.bypasscharge/.BypassTileService)" category="secure"/>
+    <!-- Screen Attention / Adaptive Sleep Defaults (Enabled) -->
+    <settings_item name="adaptive_sleep" value="1" category="secure"/>
+    <settings_item name="oplus_customize_smart_screen_off" value="1" category="secure"/>
+    <!-- Smart Sidebar Defaults: User Agreement Accepted & Smart Features Enabled -->
+    <settings_item name="sidebar_declaration" value="1" category="secure"/>
+    <settings_item name="sidebar_recommend_declaration" value="1" category="secure"/>
+    <settings_item name="file_declaration" value="1" category="secure"/>
+    <settings_item name="edge_panel_dynamic_function" value="1" category="secure"/>
+    <settings_item name="edge_panel_toggle" value="1" category="secure"/>
+    <settings_item name="edge_panel_overlay_show_recent" value="1" category="secure"/>
+    <!-- Live Captions Defaults: Volume Dialog UI Button Enabled (1), Captions Off by Default (0) -->
+    <settings_item name="odi_captions_volume_ui_enabled" value="1" category="secure"/>
+    <settings_item name="odi_captions_enabled" value="0" category="secure"/>
+    <settings_item name="live_caption_volume_panel_button" value="1" category="secure"/>
+    <!-- Face-Based Auto-Rotate Defaults -->
+    <settings_item name="camera_autorotate" value="1" category="secure"/>
+    <settings_item name="face_based_rotation_enabled" value="1" category="secure"/>
+    <settings_item name="show_rotation_suggestions" value="1" category="secure"/>
+    <!-- Home Screen Swipe-Down Default: Notification Center (6) & Disable Global Search -->
+    <settings_item name="launcher_slide_down_type" value="6" category="system"/>
+    <settings_item name="launcher_slide_down_type" value="6" category="secure"/>
+    <settings_item name="launcher_slide_down_type_simple" value="6" category="system"/>
+    <settings_item name="launcher_slide_down_type_simple" value="6" category="secure"/>
+    <settings_item name="launcher_slide_search_disable" value="1" category="secure"/>
+    <settings_item name="launcher_slide_search_disable" value="1" category="system"/>
+    <!-- Setup Wizard Network Immunization: Prevent Captive Portal Loop / Timeout -->
+    <settings_item name="captive_portal_mode" value="0" category="global"/>
+    <settings_item name="captive_portal_detection_enabled" value="0" category="global"/>
+    <!-- Volume Key Torch Defaults: Long Press Volume Down to Toggle Flashlight (1) -->
+    <settings_item name="volume_down_operate_torch" value="1" category="system"/>
+    <!-- Smart AOD Music Controls Defaults (MT6893 Qualcomm HIDL Bypass) -->
+    <settings_item name="aod_media_support" value="1" category="secure"/>
+    <settings_item name="Setting_AodSceneMusicSwitchEnable" value="1" category="secure"/>
+    <settings_item name="Setting_AodSceneInfoSwitchEnable" value="1" category="secure"/>
 </settings_provider_config>

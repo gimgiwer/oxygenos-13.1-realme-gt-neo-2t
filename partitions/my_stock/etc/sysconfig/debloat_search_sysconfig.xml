@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <!-- Declaratively disable Global Search packages in system config -->
+    <disabled-until-used-preinstalled-carrier-associated-app package="com.oppo.quicksearchbox" />
+    <disabled-until-used-preinstalled-carrier-associated-app package="com.heytap.quicksearchbox" />
+    <install-in-user-type package="com.oppo.quicksearchbox">
+        <do-not-install-in user-type="FULL" />
+        <do-not-install-in user-type="SYSTEM" />
+        <do-not-install-in user-type="PROFILE" />
+    </install-in-user-type>
+    <install-in-user-type package="com.heytap.quicksearchbox">
+        <do-not-install-in user-type="FULL" />
+        <do-not-install-in user-type="SYSTEM" />
+        <do-not-install-in user-type="PROFILE" />
+    </install-in-user-type>
+</config>

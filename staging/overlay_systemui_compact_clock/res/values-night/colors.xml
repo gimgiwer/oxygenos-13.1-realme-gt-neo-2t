@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="op_control_accent_color_red">@*android:color/primary_text_default_material_dark</color>
+    <color name="op_control_accent_color_red_light">@*android:color/primary_text_default_material_dark</color>
+    <color name="op_control_accent_color_red_dark">@*android:color/primary_text_default_material_dark</color>
+    <color name="red_clock_hour_color">@*android:color/primary_text_default_material_dark</color>
+    <color name="clock_ten_digit_red">@*android:color/primary_text_default_material_dark</color>
+    <color name="quick_settings_clock_op_accent_color">@*android:color/primary_text_default_material_dark</color>
+</resources>

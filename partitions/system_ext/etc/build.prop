@@ -186,3 +186,6 @@ dalvik.vm.heaptargetutilization=0.70
 dalvik.vm.heapminfree=12m
 dalvik.vm.heapmaxfree=48m
 dalvik.vm.dex2oat64.enabled=true
+
+# Google Smartspace (At a Glance on Lockscreen)
+persist.enable.smartspace.lib=true

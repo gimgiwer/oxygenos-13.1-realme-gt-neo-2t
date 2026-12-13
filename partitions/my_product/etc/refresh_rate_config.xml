@@ -1823,5 +1823,5 @@
   <!--inputMethodLowRate 为true输入法降帧，默认为false
       enableRateOverride 默认为true,为false表示surfaceview，texture场景不降
       enableFodHighRate true表示可以支持指纹高刷新请求，默认false，部分项目指纹闪屏需要配置 -->
-  <config inputMethodLowRate="true" enableFodHighRate="true" />
+  <config inputMethodLowRate="false" enableFodHighRate="true" />
 </refresh_rate_config>

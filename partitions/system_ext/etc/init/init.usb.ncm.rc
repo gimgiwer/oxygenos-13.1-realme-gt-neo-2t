@@ -3,6 +3,7 @@ on boot
     mkdir /config/usb_gadget/g1/functions/ncm.gs4
 
 on property:sys.usb.config=ncm && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "ncm"
     rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2
@@ -13,8 +14,7 @@ on property:sys.usb.config=ncm && property:sys.usb.configfs=1
 
 on property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
     start adbd
-
-on property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "ncm_adb"
     rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2
@@ -26,6 +26,7 @@ on property:sys.usb.config=ncm,adb && property:sys.usb.configfs=1
 
 # Automatic kernel fallback: when legacy rndis is requested, wire CDC NCM
 on property:sys.usb.config=rndis && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "rndis_ncm"
     rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2
@@ -36,8 +37,7 @@ on property:sys.usb.config=rndis && property:sys.usb.configfs=1
 
 on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
     start adbd
-
-on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+    write /config/usb_gadget/g1/UDC "none"
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "rndis_ncm_adb"
     rm /config/usb_gadget/g1/configs/b.1/f1
     rm /config/usb_gadget/g1/configs/b.1/f2

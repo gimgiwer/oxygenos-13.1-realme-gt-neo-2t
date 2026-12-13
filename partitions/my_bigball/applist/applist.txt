@@ -3,13 +3,11 @@ com.android.contacts:Contacts.apk::false
 com.android.mms:Mms.apk::false
 com.coloros.gallery3d:OppoGallery2.apk::false
 com.google.android.as:AndroidSystemIntelligence_Features::true
-com.google.android.apps.nbu.files:Google_Files::true
-com.google.android.apps.setupwizard.searchselector:Google_SearchSelector::true
 com.google.android.as.oss:PrivateComputeServices::true
 com.google.android.calendar:CalendarGoogle::true
-com.google.ar.lens:Google_Lens::true
 com.google.android.inputmethod.latin:LatinImeGoogle::true
-com.google.android.apps.photos:Photos::true
 com.aurora.store:AuroraStore::true
+kqvdie.zeykvw.hpbcyd:KernelSU::true
 org.mozilla.firefox:Firefox::true
 com.oneplus.soundrecorder:NewSoundRecorder::true
+com.google.android.tts:GoogleTTS::true

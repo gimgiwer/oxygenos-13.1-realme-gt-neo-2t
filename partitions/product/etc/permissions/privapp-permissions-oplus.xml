@@ -532,6 +532,11 @@ not add logic in privapp-permission-platform.xml directly.
     </privapp-permissions>
 
     <!--Peilin.Yu@ANDROID.UPDATABILITY,2020/06/22,add for cota app to grant permission -->
+    <privapp-permissions package="com.oplus.screenrecorder">
+        <permission name="android.permission.SYSTEM_ALERT_WINDOW" />
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND" />
+    </privapp-permissions>
+
     <privapp-permissions package="com.oplus.cota">
         <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>

@@ -52,15 +52,36 @@
     <oplus-feature name="com.oplus.software.support.mini_capsule" />
 
     <!-- Smart Sensing & Media Features -->
-    <oplus-feature name="oplus.software.aon_luminance_control" />
     <oplus-feature name="oplus.software.background_stream_tileservice_enabled" />
     <oplus-feature name="oplus.software.sidebar.background_stream_support" />
 
     <!-- LuckyTool Native Feature Unlocks -->
+    <oplus-feature name="oplus.software.multiapp_support_rlm" />
     <oplus-feature name="oplus.software.screen_off_never_support" />
     <oplus-feature name="oplus.software.key_quickoperate_torch" />
     <oplus-feature name="oplus.software.defaultapp.remove_force_launcher" />
     <oplus-feature name="oplus.software.support.zoom.multi_mode" />
     <oplus-feature name="oplus.software.wms.disable_preload_splash" />
     <oplus-feature name="oplus.software.game.cold.start.speedup.enable" />
+    <oplus-feature name="oplus.software.game_bounce_support" />
+    <oplus-feature name="oplus.software.display.rgb_ball_support" />
+    <oplus-feature name="oplus.software.display.color_space_support" />
+    <oplus-feature name="oplus.software.display.sec_max_brightness_rm" />
+    <oplus-feature name="oplus.software.display.reduce_white_point" />
+    <oplus-feature name="oplus.software.multi_app.volume.adjust.support" />
+    <oplus-feature name="com.android.systemui.keep_swipup_gestures" />
+    <!-- Multi-Window & Floating Window Unlocks -->
+    <oplus-feature name="oplus.software.color_split_feature" />
+    <oplus-feature name="oplus.software.split_screen_all_apps" />
+    <oplus-feature name="oplus.software.support.flexdrop" />
+    <oplus-feature name="oplus.software.zoom.support" />
+
+    <!-- Multimedia, OSIE Video & Color Enhancement Unlocks -->
+    <oplus-feature name="oplus.software.video.osie_support" />
+    <oplus-feature name="oplus.software.video.sr_support" />
+    <oplus-feature name="oplus.software.display.osie_aisdr2hdr_support" />
+    <oplus-feature name="oplus.software.view.rgbnormalize" />
+    <oplus-feature name="oplus.software.wlan.net_share" />
+    <oplus-feature name="oplus.software.multiapp_max_open_number_limited" value="false" />
+    <oplus-feature name="oplus.software.audio.super_volume_call_earpiece_disable" value="false" />
 </oplus-config>

@@ -171,3 +171,10 @@ ro.oplus.audio.support.meta_audio_speaker=1
 ro.oplus.audio.support.meta_suspend_effect=1
 persist.sys.oplus.otg_auto_close=0
 ro.oplus.display.brightness.min_settings.rm=1,2,15,4.0,0
+
+# Google Smartspace (At a Glance on Lockscreen)
+persist.enable.smartspace.lib=true
+
+# 32-bit App Execution
+persist.sys.oplus_support_app32_status=1
+ro.vendor.oplus.app32_boost_support=1

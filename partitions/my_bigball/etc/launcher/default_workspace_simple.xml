@@ -191,12 +191,6 @@ File Path:	Oplus_Carrier_Android_Material_Config\stock_module\GDPR\OnePlus\res\c
             launcher:x="1"
             launcher:y="0" />
 
-        <favorite
-            launcher:className="com.google.android.apps.photos.home.HomeActivity"
-            launcher:packageName="com.google.android.apps.photos"
-            launcher:screen="1"
-            launcher:x="0"
-            launcher:y="1" />
 
         <favorite
             launcher:className="com.google.android.apps.googleassistant.AssistantActivity"
@@ -580,7 +574,7 @@ File Path:	Oplus_Carrier_Android_Material_Config\stock_module\GDPR\OnePlus\res\c
 
         <favorite
             launcher:packageName="com.os.docvault"
-            launcher:className="om.coloros.oppodocvault.views.ftu.ui.FTUWelcomeActivity"
+            launcher:className="com.coloros.oppodocvault.views.ftu.ui.FTUWelcomeActivity"
             launcher:screen="1"
             launcher:x="1"
             launcher:y="1"/>

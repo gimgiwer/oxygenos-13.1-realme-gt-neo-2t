@@ -4,11 +4,39 @@
 # Author: gimgiwer (Integrated natively into OxygenOS 13.1 ROM)
 # ==============================================================================
 
+on post-fs-data
+    mkdir /data/neocore 0755 root root
+    exec_start ksu_early_seed
+
 on boot
+    # Hardware Bypass Charging sysfs permissions
+    chown system system /sys/class/oplus_chg/battery/mmi_charging_enable
+    chmod 0666 /sys/class/oplus_chg/battery/mmi_charging_enable
+
     # Virtual Memory & ZRAM Tuning
     write /proc/sys/vm/swappiness 100
     write /proc/sys/vm/watermark_scale_factor 150
     write /proc/sys/vm/vfs_cache_pressure 100
+
+    # VFS Security Hardening & Kernel Scheduler Tuning
+    write /proc/sys/fs/protected_symlinks 1
+    write /proc/sys/fs/protected_hardlinks 1
+    write /proc/sys/fs/protected_fifos 2
+    write /proc/sys/fs/protected_regular 2
+    write /proc/sys/kernel/timer_migration 1
+    write /proc/sys/kernel/sched_migration_cost_ns 200000
+
+    # Block device alias for legacy opporeserve3 path
+    symlink /dev/block/by-name/oplusreserve3 /dev/block/by-name/opporeserve3
+
+    # Static baseline properties enforced by PID 1 init
+    setprop persist.vendor.aee.log.status 0
+    setprop persist.sys.dcs.enable false
+    setprop persist.sys.assert.panic false
+    setprop persist.sys.hans.enable false
+    setprop sys.hans.enable false
+    setprop persist.vendor.enable.hans false
+    setprop persist.bluetooth.a2dp_offload.disabled false
 
     # Default Balanced Profile Initialization
     write /proc/sys/kernel/sched_power_profile 2
@@ -53,14 +81,48 @@ on property:sys.neocore.power_profile=2
     write /proc/ppm/policy/forcelimit_cpu_core "-1 -1 -1 -1 -1 -1"
     write /proc/touchpanel/game_switch_enable 1
 
-# One-time post-boot native optimization service (runs once after boot_completed)
-service neocore_init /system/bin/sh /system_ext/bin/neocore_init.sh
+# Keep AEE logging disabled after init.aee.rc boot_completed trigger
+on property:persist.vendor.aee.log.status=1
+    setprop persist.vendor.aee.log.status 0
+
+# Proxy charger warm-boot trigger from neocore_init domain to PID 1 init
+on property:sys.neocore.charger_boot=1
+    setprop sys.boot_from_charger_mode 1
+
+# Two-stage KernelSU module provisioning (Stage 1 pre-zygote synchronous seed, Stage 2 post-boot)
+service ksu_early_seed /system_ext/bin/ksu_module_installer.sh --post-fs-data
+    class core
+    user root
+    group root system shell
+    oneshot
+    disabled
+
+service ksu_module_installer /system_ext/bin/ksu_module_installer.sh --boot-completed
+    class late_start
+    user root
+    group root system shell package_info
+    oneshot
+    disabled
+
+# Post-boot native optimization & settings sync service
+service neocore_init /system_ext/bin/neocore_init.sh
     class late_start
     user root
     group root system
     oneshot
     disabled
-    seclabel u:r:init:s0
 
 on property:sys.boot_completed=1
+    start ksu_module_installer
     start neocore_init
+
+# Auto-power-on when connected to charger with sufficient battery (Stock Realme UI behavior)
+on charger
+    start auto_power_on
+
+service auto_power_on /system_ext/bin/auto_power_on.sh
+    class charger
+    user root
+    group root system
+    oneshot
+    disabled

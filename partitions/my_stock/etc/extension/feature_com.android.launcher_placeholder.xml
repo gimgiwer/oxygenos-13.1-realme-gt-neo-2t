@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extend_features>
+    <!-- Debloat: Launcher-specific search disabling and notification drawer default -->
+    <app_feature name="com.android.launcher.no_pullup_gsearch" args="boolean:true"/>
+    <app_feature name="com.android.launcher.widget.auto_add_search" args="boolean:false"/>
+</extend_features>

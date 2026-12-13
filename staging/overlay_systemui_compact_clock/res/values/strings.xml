@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Map all OPlus / OnePlus custom clock font families to system sans-serif (Geist) -->
+    <string name="op_control_font_display_h1">sans-serif</string>
+    <string name="op_control_font_display_h2">sans-serif</string>
+    <string name="op_control_font_display_h3">sans-serif</string>
+    <string name="op_control_font_text_h4">sans-serif</string>
+    <string name="op_control_font_text_h5">sans-serif</string>
+    <string name="op_control_font_text_h6">sans-serif</string>
+    <string name="op_control_font_text_body1">sans-serif</string>
+    <string name="op_control_font_text_button">sans-serif</string>
+    <string name="op_control_font_text_descriptions">sans-serif</string>
+    <string name="op_control_font_text_subtitle">sans-serif</string>
+    <string name="oplus_contorl_font_family_body1">sans-serif</string>
+    <string name="oplus_contorl_font_family_body2">sans-serif</string>
+    <string name="oplus_contorl_font_family_button">sans-serif</string>
+    <string name="oplus_contorl_font_family_descriptions">sans-serif</string>
+    <string name="oplus_contorl_font_family_display1">sans-serif</string>
+    <string name="oplus_contorl_font_family_display2">sans-serif</string>
+    <string name="oplus_contorl_font_family_display3">sans-serif</string>
+    <string name="oplus_contorl_font_family_display4">sans-serif</string>
+    <string name="oplus_contorl_font_family_headline">sans-serif</string>
+    <string name="oplus_contorl_font_family_highlight">sans-serif</string>
+    <string name="oplus_contorl_font_family_subheading">sans-serif</string>
+    <string name="oplus_contorl_font_family_subtitle">sans-serif</string>
+    <string name="oplus_contorl_font_family_title">sans-serif</string>
+    <string name="oplus_contorl_font_family_title_extended">sans-serif</string>
+</resources>

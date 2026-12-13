@@ -74,82 +74,6 @@
             <axis tag="wght" stylevalue="900"/>
         </font>
     </family>
-    <family name="sys-sans-en">
-        <font weight="100" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="100"/>
-        </font>
-        <font weight="200" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="200"/>
-        </font>
-        <font weight="300" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="300"/>
-        </font>
-        <font weight="400" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="400"/>
-        </font>
-        <font weight="500" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="500"/>
-        </font>
-        <font weight="600" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="600"/>
-        </font>
-        <font weight="700" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="700"/>
-        </font>
-        <font weight="800" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="800"/>
-        </font>
-        <font weight="900" style="normal" postScriptName="OPlusSans3.1_En">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="900"/>
-        </font>
-    </family>
-    <family name="op-sans-en">
-        <font weight="100" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="100"/>
-        </font>
-        <font weight="200" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="200"/>
-        </font>
-        <font weight="300" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="300"/>
-        </font>
-        <font weight="400" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="400"/>
-        </font>
-        <font weight="500" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="500"/>
-        </font>
-        <font weight="600" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="600"/>
-        </font>
-        <font weight="700" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="700"/>
-        </font>
-        <font weight="800" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="800"/>
-        </font>
-        <font weight="900" style="normal" postScriptName="OSans">
-            Geist-Regular.ttf
-            <axis tag="wght" stylevalue="900"/>
-        </font>
-    </family>
     <family name="serif">
         <font weight="200" style="normal" postScriptName="SourceSerif4-Regular">
             SourceSerif4-Regular.ttf
@@ -506,9 +430,31 @@
     <alias name="Droid Sans" to="sans-serif"/>
     <alias name="androidclock" to="sans-serif"/>
     <alias name="AndroidClock" to="sans-serif"/>
+    <!-- Direct alias routing to sans-serif (Geist) -->
+    <alias name="clockgx" to="sans-serif"/>
+    <alias name="clockpgx" to="sans-serif"/>
+    <alias name="clockproportional" to="sans-serif"/>
+    <alias name="nhg_display" to="sans-serif"/>
+    <alias name="oneplus_font_display" to="sans-serif"/>
+    <alias name="oneplus_font" to="sans-serif"/>
+    <alias name="sysfont" to="sans-serif"/>
+    <alias name="syssans" to="sans-serif"/>
     <alias name="OPlusSans 3.0" to="sans-serif"/>
     <alias name="OPlusSans 3.0-medium" to="sans-serif" weight="500"/>
+    <alias name="OPlusSans 2.0" to="sans-serif"/>
+    <alias name="OPlusSans 2.0-medium" to="sans-serif" weight="500"/>
+    <alias name="OPlusSans" to="sans-serif"/>
+    <alias name="oplussans" to="sans-serif"/>
+    <alias name="OnePlusSans" to="sans-serif"/>
+    <alias name="oneplussans" to="sans-serif"/>
+    <alias name="OnePlus Sans" to="sans-serif"/>
+    <alias name="oneplus-sans" to="sans-serif"/>
+    <alias name="oplus-sans" to="sans-serif"/>
     <alias name="OplusSans2.14_No" to="sans-serif"/>
+    <alias name="OplusSans2.07_No" to="sans-serif"/>
+    <alias name="OPlusSans3_NoGX" to="sans-serif"/>
+    <alias name="sys-sans-en" to="sans-serif"/>
+    <alias name="op-sans-en" to="sans-serif"/>
     <alias name="system-ui" to="sans-serif"/>
     <alias name="ui-sans-serif" to="sans-serif"/>
     <alias name="Google Sans" to="sans-serif"/>

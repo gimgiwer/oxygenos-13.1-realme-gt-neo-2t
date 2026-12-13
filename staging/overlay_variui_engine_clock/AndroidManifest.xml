@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.oplus.uiengine.adaptive_clock.overlay"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33" />
+
+    <overlay
+        android:priority="1000"
+        android:targetPackage="com.oplus.uiengine"
+        android:isStatic="true" />
+
+    <application android:hasCode="false" />
+</manifest>

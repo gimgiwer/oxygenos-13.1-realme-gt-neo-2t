@@ -88,4 +88,15 @@
     <boolean name="haptic_improvement_long_press_effect" value="true" />
     <boolean name="haptic_improvement_key_release_effect" value="true" />
     <long name="config_haptic_cutoff" value="200" />
+
+    <!-- Smart Screenshot Clipboard & Image Suggestions -->
+    <boolean name="enable_screenshot_in_clipboard" value="true" />
+    <boolean name="enable_screenshot_context" value="true" />
+    <boolean name="clipboard_screenshot_enabled_at_least_once" value="true" />
+    <boolean name="writing_tools_v2_enable_screenshot_context" value="true" />
+    <boolean name="enable_image_suggestion" value="true" />
+    <boolean name="enable_image_auto_pasting" value="true" />
+    <boolean name="enable_image_clipboard" value="true" />
+    <boolean name="clipboard_opt_in" value="true" />
+    <boolean name="clipboard_opt_in_dialog_shown" value="true" />
 </map>

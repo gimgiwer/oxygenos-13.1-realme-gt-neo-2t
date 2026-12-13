@@ -269,10 +269,6 @@
         <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
     </privapp-permissions>
 
-    <!--Chenboqi@App.GlobalSearch,2022/11/3,add for GlobalSearch app to grant permission -->
-    <privapp-permissions package="com.oppo.quicksearchbox">
-        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
-    </privapp-permissions>
 
     <privapp-permissions package="com.oplus.games">
         <permission name="android.permission.PACKAGE_USAGE_STATS" />
@@ -282,5 +278,66 @@
     <privapp-permissions package="com.heytap.colorfulengine">
         <permission name="android.permission.SET_WALLPAPER_COMPONENT" />
         <permission name="android.permission.INTERACT_ACROSS_USERS" />
+    </privapp-permissions>
+
+    <!-- Elevated SmartSideBar to privileged app with full OEM system permissions -->
+    <privapp-permissions package="com.coloros.smartsidebar">
+        <permission name="android.permission.PACKAGE_USAGE_STATS"/>
+        <permission name="android.permission.INTERACT_ACROSS_USERS"/>
+        <permission name="android.permission.START_TASKS_FROM_RECENTS"/>
+        <permission name="com.oplus.permission.safe.WINDOW"/>
+        <permission name="com.oplus.permission.safe.PHONE"/>
+        <permission name="com.oplus.permission.safe.SETTINGS"/>
+        <permission name="com.oplus.permission.safe.APP_MANAGER"/>
+        <permission name="com.oplus.permission.safe.SAFE_MANAGER"/>
+        <permission name="com.oplus.permission.safe.PROTECT"/>
+        <permission name="com.oplus.permission.safe.LOG"/>
+        <permission name="com.oplus.permission.safe.PICTURE"/>
+        <permission name="com.oppo.permission.safe.PICTURE"/>
+        <permission name="com.oppo.permission.safe.LOG"/>
+        <permission name="com.oppo.permission.safe.PROTECT"/>
+        <permission name="com.oppo.permission.safe.SETTINGS"/>
+        <permission name="com.oppo.permission.safe.APP_MANAGER"/>
+        <permission name="com.oppo.permission.safe.SAFE_MANAGER"/>
+        <permission name="com.oppo.permission.safe.PHONE"/>
+    </privapp-permissions>
+
+    <!-- Privileged permissions for FindMyPhone and ScreenRecorder in my_stock -->
+    <privapp-permissions package="com.coloros.findmyphone">
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+        <permission name="android.permission.ACCESS_KEYGUARD_SECURE_STORAGE"/>
+        <permission name="android.permission.ACCESS_BACKGROUND_LOCATION"/>
+        <permission name="android.permission.BIND_CARRIER_SERVICES"/>
+        <permission name="android.permission.FORCE_STOP_PACKAGES"/>
+        <permission name="android.permission.MASTER_CLEAR"/>
+        <permission name="android.permission.MODIFY_PHONE_STATE"/>
+        <permission name="android.permission.STATUS_BAR"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+
+    <privapp-permissions package="com.oplus.screenrecorder">
+        <permission name="android.permission.INTERNAL_SYSTEM_WINDOW"/>
+        <permission name="android.permission.STATUS_BAR_SERVICE"/>
+        <permission name="android.permission.READ_SEARCH_INDEXABLES"/>
+        <permission name="android.permission.WRITE_INTERNAL_STORAGE"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="android.permission.INTERACT_ACROSS_USERS"/>
+        <permission name="android.permission.CAPTURE_AUDIO_OUTPUT"/>
+        <permission name="android.permission.STOP_APP_SWITCHES"/>
+    </privapp-permissions>
+
+    <privapp-permissions package="com.coloros.oshare">
+        <permission name="android.permission.BLUETOOTH_PRIVILEGED"/>
+        <permission name="android.permission.LOCAL_MAC_ADDRESS"/>
+        <permission name="android.permission.MANAGE_USERS"/>
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+        <permission name="android.permission.STATUS_BAR"/>
+        <permission name="android.permission.WRITE_APN_SETTINGS"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </privapp-permissions>
+
+    <privapp-permissions package="com.coloros.gallery3d">
+        <permission name="android.permission.WRITE_MEDIA_STORAGE"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
     </privapp-permissions>
 </permissions>

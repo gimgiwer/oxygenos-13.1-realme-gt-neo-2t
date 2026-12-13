@@ -541,12 +541,13 @@
       ]
     },
     "my_bigball": {
-      "deleted_count": 30,
+      "deleted_count": 32,
       "deleted_files": [
         "app/AssistantScreen/AssistantScreen.apk",
         "app/AssistantScreen/oat/arm64/AssistantScreen.vdex",
         "app/GoogleContacts/GoogleContacts.apk",
         "app/Google_AssistantShell/Google_AssistantShell.apk",
+        "app/Google_Lens/Google_Lens.apk",
         "app/Google_Pay/Google_Pay.apk",
         "app/OplusPhoneActivation/OplusPhoneActivation.apk",
         "app/OplusPhoneActivation/oat/arm64/OplusPhoneActivation.vdex",
@@ -562,6 +563,7 @@
         "del-app/NewSoundRecorder/NewSoundRecorder.apk",
         "del-app/NewSoundRecorder/lib/arm64/libSlienceDetect.so",
         "del-app/NewSoundRecorder/lib/arm64/libsilenceWrapper.so",
+        "etc/permissions/oplus_google_lens_config.xml",
         "overlay/GmsConfigOverlayComms/GmsConfigOverlayComms.apk",
         "priv-app/GoogleDialer/GoogleDialer.apk",
         "priv-app/GoogleDialer/oat/arm64/GoogleDialer.vdex",

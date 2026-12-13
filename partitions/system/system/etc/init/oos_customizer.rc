@@ -1,6 +1,6 @@
-# OOS14 customizer boot service (Realme GT Neo 2T port)
-# No seclabel: inherits u:r:init:s0 (permissive boot; settings/binder calls OK)
-service oos_customizer /system/bin/sh /system/bin/oos_customizer.sh
+# OxygenOS 13.1 customizer boot service (Realme GT Neo 2T port)
+# Direct execution transitions via neocore_init_exec into u:r:neocore_init:s0
+service oos_customizer /system/bin/oos_customizer.sh
     user root
     group root shell
     oneshot

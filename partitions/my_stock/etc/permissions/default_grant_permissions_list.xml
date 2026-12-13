@@ -158,6 +158,16 @@
     <default-grant-permissions package="com.oplus.screenrecorder">
         <permission name="android.permission.POST_NOTIFICATIONS" />
         <permission name="android.permission.READ_PHONE_STATE" />
+        <permission name="android.permission.RECORD_AUDIO" />
+        <permission name="android.permission.CAMERA" />
+    </default-grant-permissions>
+
+    <default-grant-permissions package="com.oneplus.soundrecorder">
+        <permission name="android.permission.POST_NOTIFICATIONS" />
+        <permission name="android.permission.RECORD_AUDIO" />
+        <permission name="android.permission.READ_MEDIA_AUDIO" />
+        <permission name="android.permission.READ_MEDIA_IMAGES" />
+        <permission name="android.permission.READ_MEDIA_VIDEO" />
     </default-grant-permissions>
 
     <default-grant-permissions package="com.coloros.lockassistant">

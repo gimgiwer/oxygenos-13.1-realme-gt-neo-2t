@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dynamic text color adaptation: do NOT force clock digits to static #ffffffff.
+         Clock digits dynamically inherit the live text color of surrounding digits. -->
+    <color name="op_control_accent_color_red">@*android:color/primary_text_default_material_light</color>
+    <color name="op_control_accent_color_red_light">@*android:color/primary_text_default_material_light</color>
+    <color name="op_control_accent_color_red_dark">@*android:color/primary_text_default_material_dark</color>
+    <color name="red_clock_hour_color">@*android:color/primary_text_default_material_light</color>
+    <color name="clock_ten_digit_red">@*android:color/primary_text_default_material_light</color>
+    <color name="quick_settings_clock_op_accent_color">@*android:color/primary_text_default_material_light</color>
+</resources>

@@ -208,3 +208,8 @@ ro.adb.secure=1
 ro.debuggable=0
 # Do not write image version and type prop for /system.system_patch.release
 ro.oplus.image.system.version=.6262fe85
+
+# Smart Rotation Configuration (MediaPipe BlazeFace CNN)
+persist.sys.oplus.smartrotation=false
+persist.sys.oplus.smartrotation.timegap=0
+sys.oplus.smartrotation.testmode=false

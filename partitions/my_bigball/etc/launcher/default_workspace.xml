@@ -18,9 +18,9 @@ Repo Name:	Oplus_Carrier_Android_Material_Config
 File Path:	Oplus_Carrier_Android_Material_Config\stock_module\GDPR\OnePlus\res\copy_modules\etc\launcher\default_workspace.xml
   -->
 <favorites xmlns:launcher="http://schemas.android.com/apk/res-auto/com.android.launcher3">
-    <!-- OP Widget -->
+    <!-- OP Widget (Weather & Clock) -->
     <appwidget
-        launcher:className="net.oneplus.widget.appwidget.ClockWidgetProvider"
+        launcher:className="net.oneplus.widget.appwidget.WeatherClockWidgetProvider"
         launcher:packageName="net.oneplus.widget"
         launcher:screen="0"
         launcher:spanX="5"
@@ -29,7 +29,7 @@ File Path:	Oplus_Carrier_Android_Material_Config\stock_module\GDPR\OnePlus\res\c
         launcher:y="0" />
     <!-- Digital clock Widget - plan B -->
     <appwidget
-        launcher:className="com.oneplus.alarmclock.DigitalAppWidgetProvider"
+        launcher:className="com.coloros.alarmclock.widget.DigitalAppWidgetProvider"
         launcher:packageName="com.oneplus.deskclock"
         launcher:screen="0"
         launcher:spanX="3"
@@ -106,12 +106,6 @@ File Path:	Oplus_Carrier_Android_Material_Config\stock_module\GDPR\OnePlus\res\c
             launcher:x="0"
             launcher:y="2" />
 
-        <favorite
-            launcher:className="com.google.android.apps.photos.home.HomeActivity"
-            launcher:packageName="com.google.android.apps.photos"
-            launcher:screen="0"
-            launcher:x="1"
-            launcher:y="2" />
 
         <resolve
             launcher:screen="0"

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<filter-conf>
+  <version>20261122</version>
+  <isOpen>0</isOpen>
+  <filter-name>sys_dark_mode_third_app_managed</filter-name>
+  <p attr="org.telegram.messenger" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="org.thunderdog.challegram" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.whatsapp" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.viber.voip" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.vkontakte.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.discord" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="ru.sberbankmobile" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.idamob.tinkoff.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="ru.alfabank.mobile.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="ru.vtb24.mobilebanking.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="ru.yandex.taxi" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="ru.yandex.yandexmaps" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="ru.ozon.app.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.wildberries.ru" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.avito.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="org.mozilla.firefox" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.aurora.store" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="kqvdie.zeykvw.hpbcyd" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.google.android.apps.photos" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.google.android.calendar" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.instagram.android" ver="0" isRec="0" oldType="0" curType="0" />
+  <p attr="com.facebook.katana" ver="0" isRec="0" oldType="0" curType="0" />
+</filter-conf>

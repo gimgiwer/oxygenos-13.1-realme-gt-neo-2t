@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oneplus_accent_color">#ffffffff</color>
+    <color name="oneplus_accent_text_color">#ffffffff</color>
+    <color name="oneplus_red_color">#ffffffff</color>
+    <color name="op_control_accent_color_red_dark">#ffffffff</color>
+    <color name="op_control_accent_color_red_default">#ffffffff</color>
+    <color name="op_control_accent_color_red_light">#ffffffff</color>
+    <color name="op_control_text_color_red_dark">#ffffffff</color>
+    <color name="op_control_text_color_red_default">#ffffffff</color>
+    <color name="op_control_text_color_red_light">#ffffffff</color>
+    <color name="redcColorPrimary">#ffffffff</color>
+    <color name="redcColorSecondary">#d8ffffff</color>
+    <color name="op_control_text_color_primary_dark">#ffffffff</color>
+    <color name="op_control_text_color_primary_default">#ffffffff</color>
+</resources>

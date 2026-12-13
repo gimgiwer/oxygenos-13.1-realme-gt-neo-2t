@@ -9,6 +9,8 @@
     <!-- Battery health display & 80% charge threshold -->
     <app_feature name="os.charge.settings.batterysettings.batteryhealth"/>
     <app_feature name="com.oplus.battery.one_key_power_save"/>
+    <!-- Screen on time display in battery settings -->
+    <app_feature name="com.oplus.battery.phoneusage.screenon.hide" args="Boolean:false"/>
     <!-- Never screen timeout in Settings -->
     <app_feature name="com.android.settings.show_never_timeout" args="Boolean:true"/>
     <!-- Remove persistent developer mode notification -->

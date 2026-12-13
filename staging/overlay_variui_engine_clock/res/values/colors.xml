@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Override hardcoded red digit '1' in AOD clock to match white digits -->
+    <color name="op_control_accent_color_red_light">#ffffffff</color>
+</resources>

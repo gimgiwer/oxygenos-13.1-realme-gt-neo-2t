@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="net.oneplus.widget.adaptive_clock.overlay"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="33" />
+
+    <overlay
+        android:priority="999"
+        android:targetPackage="net.oneplus.widget"
+        android:isStatic="true" />
+
+    <application android:hasCode="false" />
+</manifest>
