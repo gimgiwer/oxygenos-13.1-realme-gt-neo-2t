@@ -1,0 +1,106 @@
+name: OxygenOS 13.1
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag at main with an empty draft prerelease
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check scripts and manifests
+        run: |
+          for script in scripts/*.sh; do bash -n "$script"; done
+          sh -n partitions/system_ext/bin/ksu_module_installer.sh
+          python3 -m compileall -q scripts tests
+          for manifest in manifests/*.json; do python3 -m json.tool "$manifest" >/dev/null; done
+          grep -vF '  partitions/system_ext/bin/ksu_module_installer.sh' manifests/alpha.1-overlay.sha256 |
+            sha256sum --quiet --strict -c -
+      - name: Exercise module provisioning
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+          python3 -B -m unittest discover -v -s tests
+
+  build:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Download the four Alpha parts
+        run: |
+          df -h "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/build"
+          url=https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/download/v2026.12.12-alpha.1
+          for i in 01 02 03 04; do
+            curl -fsSL --retry 3 --max-time 600 -o "$RUNNER_TEMP/part" \
+              "$url/RMX3357-OxygenOS-13.1-alpha.1-super.img.part$i"
+            cat "$RUNNER_TEMP/part" >> "$RUNNER_TEMP/alpha.img"
+          done
+          rm -- "$RUNNER_TEMP/part"
+      - name: Rebuild system_ext and super
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src \
+            -v "$RUNNER_TEMP/build:/work" -v "$RUNNER_TEMP/alpha.img:/alpha.img:ro" \
+            archlinux:base bash -euc '
+              pacman -Syu --noconfirm --needed android-tools erofs-utils python unzip e2fsprogs
+              pacman -Q android-tools erofs-utils python
+              exec setpriv --reuid="$1" --regid="$2" --clear-groups \
+                scripts/rebuild_module_fix.sh /alpha.img /work
+            ' bash "$(id -u)" "$(id -g)"
+      - name: Run the installer under the Android ARM64 shell
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap qemu-user-static
+          export OOS_SYSTEM="$RUNNER_TEMP/build/root/system"
+          export OOS_RUNTIME="$RUNNER_TEMP/build/runtime"
+          python3 -B -m unittest discover -v -s tests
+          (cd "$RUNNER_TEMP/build" && sha256sum --strict -c "$GITHUB_WORKSPACE/manifests/module-fix-super.sha256")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: verified-super
+          path: ${{ runner.temp }}/build/super.img
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    concurrency: oxygenos-prerelease
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: verified-super
+          path: ${{ runner.temp }}
+      - name: Verify the draft, upload parts and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: scripts/publish_prerelease.sh "$RUNNER_TEMP/super.img"
