@@ -4,10 +4,11 @@ on:
   pull_request:
   push:
     branches: [main]
+    tags: ['v*.*.*-alpha.*', 'v*.*.*-beta.*', 'v*.*.*-rc.*']
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag at main with an empty draft prerelease
+        description: Signed prerelease tag at main
         required: true
         type: string
 
@@ -16,12 +17,20 @@ permissions:
 
 jobs:
   check:
+    if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Verify the release tag before building
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: scripts/check_release_tag.sh
       - name: Check scripts and manifests
         run: |
           for script in scripts/*.sh; do bash -n "$script"; done
@@ -30,12 +39,14 @@ jobs:
           for manifest in manifests/*.json; do python3 -m json.tool "$manifest" >/dev/null; done
           grep -vF '  partitions/system_ext/bin/ksu_module_installer.sh' manifests/alpha.1-overlay.sha256 |
             sha256sum --quiet --strict -c -
+      - name: Test signed releases without publishing
+        run: tests/release.sh
       - name: Exercise module provisioning
         uses: ./.github/actions/provisioning
 
   build:
     needs: check
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.ref_type == 'tag'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -81,7 +92,7 @@ jobs:
         run: |
           (cd "$RUNNER_TEMP/build" && sha256sum --strict -c "$GITHUB_WORKSPACE/manifests/module-fix-super.sha256")
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: github.event_name == 'workflow_dispatch'
+        if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
         with:
           name: verified-super
           path: ${{ runner.temp }}/build/super.img
@@ -90,7 +101,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
     needs: build
     permissions:
       contents: write
@@ -101,6 +112,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: verified-super
@@ -108,5 +120,5 @@ jobs:
       - name: Verify the draft, upload parts and publish
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: scripts/publish_prerelease.sh "$RUNNER_TEMP/super.img"

@@ -8,7 +8,9 @@
 
 Pull requests run syntax, overlay and installer checks. Every push to main also rebuilds the experimental image from the published Alpha on a GitHub-hosted runner. The build verifies all 15 partitions and the final super image, then tests the installer in QEMU using the Android shell. The kernel and hardware still need testing on the RMX3357.
 
-For a prerelease, push a tag such as `vYYYY.MM.DD-alpha.2` at the current main commit. Create an empty draft prerelease with that exact tag and title, add release notes, then select **Actions → OxygenOS 13.1 → Run workflow** on main and enter the tag. Only this manual run can publish. A failed upload leaves the draft intact. Inspect any partial files before retrying with an empty draft.
+Push an annotated SSH-signed tag such as `v2026.12.13-alpha.2` at the tip of main. The supported suffixes are `-alpha.N`, `-beta.N` and `-rc.N`. GitHub must verify the signature, and the signing key must match [.github/release-signers](.github/release-signers). After the build and QEMU tests, Actions creates a draft with English and Russian notes, verifies the uploaded parts and publishes a prerelease. Pushing main alone never publishes.
+
+To retry, choose **Actions → OxygenOS 13.1 → Run workflow** on main and enter the signed tag. A matching empty draft with release notes can be reused. Inspect partial uploads first. The workflow refuses to replace existing assets or published releases.
 
 [Experimental module fix](docs/module-fix.md) · The local build preserves module removals across reboots by design. Device testing is pending. The Alpha download below is unchanged.
 
@@ -65,7 +67,9 @@ Testers need a known-good rollback image and an unlocked RMX3357. Use regular bo
 
 Для пул-реквестов GitHub проверяет синтаксис, файлы порта и работу установщика модулей. При каждом обновлении main он также собирает экспериментальный образ из опубликованной Alpha, сверяет все 15 разделов и итоговый super, затем запускает тесты установщика в Android shell через QEMU. Ядро и работу оборудования ещё нужно проверить на RMX3357.
 
-Для предварительного выпуска отправьте тег вида `vYYYY.MM.DD-alpha.2` на текущий коммит main. Создайте черновик предварительного выпуска без вложений, укажите тег и такое же название, добавьте описание. В **Actions → OxygenOS 13.1 → Run workflow** выберите main и введите тег. Публикация доступна только при ручном запуске. Если передача оборвалась, проверьте вложения в черновике. Для повторного запуска нужен черновик без файлов.
+Отправьте аннотированный тег с SSH-подписью на текущем коммите main, например `v2026.12.13-alpha.2`. Поддерживаются суффиксы `-alpha.N`, `-beta.N` и `-rc.N`. GitHub должен подтвердить подпись, а ключ должен совпасть с [.github/release-signers](.github/release-signers). После сборки и тестов в QEMU Actions создаёт черновик с описанием на английском и русском языках, проверяет загруженные части и публикует предварительный выпуск. Обычный push в main ничего не публикует.
+
+Для повторной попытки выберите **Actions → OxygenOS 13.1 → Run workflow** на main и введите подписанный тег. Подойдёт существующий черновик с таким же названием и описанием без вложений. После обрыва передачи проверьте вложения. Процесс не заменяет ранее загруженные файлы и опубликованные релизы.
 
 [Исправление установки модулей](docs/module-fix.md) · Локальная тестовая сборка учитывает удаление модулей KernelSU. Проверка на телефоне ещё предстоит. В скачиваемой Alpha этой правки нет.
 
