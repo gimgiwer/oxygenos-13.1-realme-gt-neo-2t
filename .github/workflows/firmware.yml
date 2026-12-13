@@ -31,10 +31,7 @@ jobs:
           grep -vF '  partitions/system_ext/bin/ksu_module_installer.sh' manifests/alpha.1-overlay.sha256 |
             sha256sum --quiet --strict -c -
       - name: Exercise module provisioning
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y bubblewrap
-          python3 -B -m unittest discover -v -s tests
+        uses: ./.github/actions/provisioning
 
   build:
     needs: check
@@ -69,10 +66,13 @@ jobs:
       - name: Run the installer under the Android ARM64 shell
         run: |
           sudo apt-get update
-          sudo apt-get install -y bubblewrap qemu-user-static
-          export OOS_SYSTEM="$RUNNER_TEMP/build/root/system"
-          export OOS_RUNTIME="$RUNNER_TEMP/build/runtime"
-          python3 -B -m unittest discover -v -s tests
+          sudo apt-get install -y qemu-user-static
+      - uses: ./.github/actions/provisioning
+        env:
+          OOS_SYSTEM: ${{ runner.temp }}/build/root/system
+          OOS_RUNTIME: ${{ runner.temp }}/build/runtime
+      - name: Verify the output digest
+        run: |
           (cd "$RUNNER_TEMP/build" && sha256sum --strict -c "$GITHUB_WORKSPACE/manifests/module-fix-super.sha256")
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: github.event_name == 'workflow_dispatch'

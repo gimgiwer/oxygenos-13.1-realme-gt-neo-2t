@@ -1,0 +1,19 @@
+name: Test module provisioning
+description: Run the installer in isolated namespaces on a GitHub-hosted Ubuntu VM.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y bubblewrap
+        # Ubuntu restricts unprivileged namespaces to programs with an AppArmor profile.
+        if ! bwrap --unshare-all --ro-bind / / /usr/bin/true; then
+          sudo apparmor_parser -r <<'PROFILE'
+        abi <abi/4.0>,
+        profile oos-bwrap /usr/bin/bwrap flags=(unconfined) {
+          userns,
+        }
+        PROFILE
+        fi
+        python3 -B -m unittest discover -v -s tests
