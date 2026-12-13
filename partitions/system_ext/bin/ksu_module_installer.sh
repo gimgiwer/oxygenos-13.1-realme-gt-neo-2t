@@ -27,6 +27,12 @@ fi
 # STAGE 1: --post-fs-data (Synchronous before zygote-start, <1.0s execution)
 # ----------------------------------------------------------------------------
 if [ "$STAGE" = "--post-fs-data" ]; then
+    # Keep the normal boot hook without restoring modules removed by the owner.
+    if [ -f "$MARKER_EARLY" ] || [ -f "$MARKER_LATE" ]; then
+        "$KSUD" post-fs-data >/dev/null 2>&1 || true
+        exit 0
+    fi
+
     # 1. Ensure /data/adb base hierarchy & ksud symlink
     mkdir -p /data/adb/ksu/bin /data/adb/modules /data/adb/hybrid-mount /data/adb/lspd/config /data/adb/post-fs-data.d
     chmod 0700 /data/adb
