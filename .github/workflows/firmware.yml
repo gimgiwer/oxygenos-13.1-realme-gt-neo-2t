@@ -42,9 +42,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Reserve space for sparse and expanded partition images
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          # These SDKs are disposable on this job's fresh VM.
+          sudo rm -rf -- /usr/local/lib/android/sdk /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h "$RUNNER_TEMP"
+          test "$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)" -ge 32212254720
       - name: Download the four Alpha parts
         run: |
-          df -h "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/build"
           url=https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/download/v2026.12.12-alpha.1
           for i in 01 02 03 04; do
