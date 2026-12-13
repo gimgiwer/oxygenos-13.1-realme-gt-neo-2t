@@ -4,6 +4,8 @@
 
 ## English
 
+[Experimental module fix](docs/module-fix.md) · The local build preserves module removals across reboots by design. Device testing is pending. The Alpha download below is unchanged.
+
 The assembly step starts with the 15 prepared RMX3357 EROFS images in [the alpha input manifest](manifests/alpha.1-partitions.sha256). Of these, `vendor`, `odm`, `my_company` and `my_engineering` come directly from the [pinned donor inputs](manifests/alpha.1-donor-passthrough.sha256). The other 11 are the partition images from the port workspace. The public source tree cannot regenerate those 11 inputs from the stock OTA alone. The prepared partitions are kept in the port workspace.
 
 ### Download and verify the alpha
@@ -52,6 +54,8 @@ bash tools/bypass_charge_tile/build_tile_apk.sh
 Testers need a known-good rollback image and an unlocked RMX3357. Use regular bootloader fastboot for `super` updates (`adb reboot bootloader`, `is-userspace: no`). Fastbootd lost USB on this device during a checked transfer. The reference live test used a separate NeoCore development kernel and companion that were built together.
 
 ## Русский
+
+[Исправление установки модулей](docs/module-fix.md) · Локальная тестовая сборка учитывает удаление модулей KernelSU. Проверка на телефоне ещё предстоит. В скачиваемой Alpha этой правки нет.
 
 Для сборки нужны 15 подготовленных образов EROFS под RMX3357 из [манифеста альфа-версии](manifests/alpha.1-partitions.sha256). Разделы `vendor`, `odm`, `my_company` и `my_engineering` совпадают с [донорскими образами](manifests/alpha.1-donor-passthrough.sha256). Остальные 11 подготовлены в рабочем дереве порта. Публичный сборщик пока не восстанавливает эти 11 разделов из заводского OTA.
 

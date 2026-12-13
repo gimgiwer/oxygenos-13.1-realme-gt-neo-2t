@@ -4,6 +4,8 @@
 
 ## English
 
+[Experimental module fix](docs/module-fix.md) · The local build preserves module removals across reboots by design. Device testing is pending. The Alpha download below is unchanged.
+
 OxygenOS 13.1 for the Realme GT Neo 2T (RMX3357), adapted from the OnePlus Nord 2T (CPH2399, build `CPH2399_11.C.30`). This is an alpha release for testers. It changes the donor system to fit the Realme hardware and adds interface, media and customization features.
 
 Download the tested `super` image from [alpha release v2026.12.12-alpha.1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1). Join its four parts and verify the image by following the [download guide](BUILD.md#download-and-verify-the-alpha). The original [OnePlus Nord 2T donor OTA](https://sourceforge.net/projects/oneplusrollback/files/OnePlus%20Nord%202T/OOS13_CPH2399_11_C.30_EEA/9087_sign_CPH2399_11_C_OTA_1300_all_81c2cf_01000100.zip/download) is available separately. The [NeoCore kernel](https://github.com/gimgiwer/kernel-realme-gt-neo-2t) is maintained in its own repository. The alpha release contains `super`, so use a compatible boot image and companion from the kernel release instructions.
@@ -41,6 +43,8 @@ The repository contains source for the font and clock hook, charging tile, parti
 
 ## Русский
 
+[Исправление установки модулей](docs/module-fix.md) · Локальная тестовая сборка учитывает удаление модулей KernelSU. Проверка на телефоне ещё предстоит. В скачиваемой Alpha этой правки нет.
+
 OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с OnePlus Nord 2T (CPH2399, сборка `CPH2399_11.C.30`) и адаптированная под оборудование Realme. Это альфа-версия для тестирования. В ней изменена система донора и добавлены функции интерфейса, мультимедиа и настройки.
 
 Проверенный образ `super` доступен в [альфа-релизе v2026.12.12-alpha.1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.12-alpha.1). Объедините четыре части и проверьте образ по [инструкции](BUILD.md#скачивание-и-проверка-альфа-версии). Исходный [OTA OnePlus Nord 2T](https://sourceforge.net/projects/oneplusrollback/files/OnePlus%20Nord%202T/OOS13_CPH2399_11_C.30_EEA/9087_sign_CPH2399_11_C_OTA_1300_all_81c2cf_01000100.zip/download) доступен отдельно. Ядро [NeoCore](https://github.com/gimgiwer/kernel-realme-gt-neo-2t) ведётся в отдельном репозитории. В альфа-релиз входит `super`, поэтому для прошивки нужны совместимые boot-образ и модуль-компаньон согласно инструкции к релизу ядра.
@@ -75,3 +79,18 @@ OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с One
 ### Сборка и исходники
 
 В репозитории опубликованы исходники хука шрифтов и часов, плитки зарядки, инструменты сборки разделов и манифесты. Для воспроизведения опубликованного `super` нужны подготовленные образы разделов из [инструкции по сборке](BUILD.md). Публичный сборщик не восстанавливает все разделы только из донорского OTA. Авторские материалы проекта распространяются по [GPL-3.0-or-later](LICENSE). Для донорской прошивки и сторонних компонентов действуют их собственные условия, описанные в [происхождении исходников](PROVENANCE.md#лицензия).
+
+## Repository map / Структура репозитория
+
+| Path | Contents / Содержимое |
+| --- | --- |
+| [partitions](partitions) | Text files overlaid on the donor partitions · Изменённые файлы разделов |
+| [staging](staging) | Android overlay resources · Ресурсы оверлеев |
+| [modules](modules) · [tools](tools) | Font and clock hook, charging tile · Хук шрифтов и часов, плитка зарядки |
+| [scripts](scripts) · [manifests](manifests) | Active build scripts and pinned inputs · Сборочные скрипты и контрольные суммы |
+| [tests](tests) | Offline module provisioning tests · Проверки установки модулей |
+| [archive/november](archive/november) | Historical files only. Do not run the old flashers · Архив. Старые прошивальщики не запускать |
+
+The [Alpha overlay manifest](manifests/alpha.1-overlay.sha256) describes the 1,246 text files at `8282b27`. The [external file list](manifests/alpha.1-external.sha256) records 41 binary dependencies from the local development snapshot. It is a partial inventory. The [build guide](BUILD.md) identifies the 15 complete images required for assembly. Vendor files and third-party assets retain their original rights and notices.
+
+[Манифест Alpha](manifests/alpha.1-overlay.sha256) соответствует 1 246 текстовым файлам коммита `8282b27`. В [списке внешних компонентов](manifests/alpha.1-external.sha256) указаны хеши 41 двоичного файла из локальной истории. Это частичный список. Для сборки нужны 15 подготовленных образов из [инструкции](BUILD.md). Права на сторонние файлы и ресурсы сохраняются за их владельцами.
