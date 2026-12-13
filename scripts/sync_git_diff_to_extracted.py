@@ -6,6 +6,7 @@ SELinux extended attributes (security.selinux), and POSIX capabilities
 (security.capability) before EROFS / super.img repackaging.
 """
 
+import contextlib
 import hashlib
 import mmap
 import os
@@ -53,16 +54,14 @@ EROFS_XATTR_PREFIX_MAP = {
 
 
 def set_selinux(target_path: Path, label: bytes):
-    try:
+    with contextlib.suppress(OSError):
         os.setxattr(str(target_path), "security.selinux", label, follow_symlinks=False)
-    except Exception:
-        pass
 
 
 def get_selinux(target_path: Path):
     try:
         return os.getxattr(str(target_path), "security.selinux", follow_symlinks=False)
-    except Exception:
+    except OSError:
         return None
 
 
@@ -106,10 +105,7 @@ def sync_partitions():
             target_dir.mkdir(parents=True, exist_ok=True)
 
             # Ensure directory permissions and SELinux label
-            try:
-                target_dir.chmod(0o755)
-            except Exception:
-                pass
+            target_dir.chmod(0o755)
             if get_selinux(target_dir) is None:
                 set_selinux(target_dir, DEFAULT_SELINUX_LABEL)
                 total_xattrs += 1
@@ -376,12 +372,11 @@ def resolve_fallback_metadata(part_name: str, rel_path: str, is_dir: bool, is_sy
         mode = 0o777
     elif is_dir:
         uid = 0
-        gid = 2000 if (p == "bin" or p.startswith("bin/") or p == "system/bin" or p.startswith("system/bin/")) else 0
+        gid = 2000 if (p in ("bin", "system/bin") or p.startswith(("bin/", "system/bin/"))) else 0
         mode = 0o755
     else:
         is_bin = (
-            p.startswith("bin/")
-            or p.startswith("system/bin/")
+            p.startswith(("bin/", "system/bin/"))
             or "/bin/" in f"/{p}"
         )
         uid = 0
@@ -475,7 +470,7 @@ def _write_raw_pax_entry(tar_obj: tarfile.TarFile, ti: tarfile.TarInfo, pax_byte
         while copied < ti.size:
             chunk = fileobj.read(min(65536, ti.size - copied))
             if not chunk:
-                raise IOError(f"Unexpected EOF while streaming {ti.name}")
+                raise OSError(f"Unexpected EOF while streaming {ti.name}")
             raw_stream.write(chunk)
             copied += len(chunk)
         tar_obj.offset += copied
@@ -506,6 +501,7 @@ def package_partition_erofs(part_name: str, output_img: Path):
     )
 
     stream_errors = []
+    stream_complete = threading.Event()
 
     def get_meta(rel_path: str, is_dir: bool, is_symlink: bool):
         if rel_path in donor_meta:
@@ -582,7 +578,8 @@ def package_partition_erofs(part_name: str, output_img: Path):
                         rel = f if str(rel_dir) == "." else (rel_dir / f).as_posix()
                         is_lnk = fp.is_symlink()
                         emit_tar_entry(t, rel, fp, is_dir=False, is_symlink=is_lnk)
-        except Exception as e:
+            stream_complete.set()
+        except (OSError, ValueError, tarfile.TarError, struct.error) as e:
             stream_errors.append(e)
             print(f"[-] Exception in stream_tar for {clean_name}: {e}", file=sys.stderr)
 
@@ -599,17 +596,19 @@ def package_partition_erofs(part_name: str, output_img: Path):
                 "lz4hc",
                 "-T",
                 str(build_timestamp),
+                *(["-U", os.environ["EROFS_UUID"]] if os.environ.get("EROFS_UUID") else []),
                 "--tar=f",
                 str(temp_image),
                 str(fifo_path),
             ],
+            check=False,
             capture_output=True,
             text=True,
         )
         writer_thread.join(timeout=60)
 
-        if stream_errors or writer_thread.is_alive():
-            detail = stream_errors[0] if stream_errors else "writer timed out"
+        if stream_errors or writer_thread.is_alive() or not stream_complete.is_set():
+            detail = stream_errors[0] if stream_errors else "writer failed or timed out"
             print(f"[-] TAR streaming failed for {clean_name}: {detail}", file=sys.stderr)
             sys.exit(1)
 
@@ -630,9 +629,11 @@ def package_product_erofs(output_img: Path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 2 and sys.argv[1] == "--package-product":
+    if len(sys.argv) == 3 and sys.argv[1] == "--package-product":
         package_partition_erofs("product", Path(sys.argv[2]))
-    elif len(sys.argv) > 3 and sys.argv[1] == "--package":
+    elif len(sys.argv) == 4 and sys.argv[1] == "--package" and sys.argv[2] in PARTITION_MAP:
         package_partition_erofs(sys.argv[2], Path(sys.argv[3]))
-    else:
+    elif sys.argv[1:] == ["--sync"] and os.environ.get("FIRMWARE_WORKSPACE"):
         sync_partitions()
+    else:
+        sys.exit("Provide --package PARTITION OUTPUT or set FIRMWARE_WORKSPACE and use --sync")
