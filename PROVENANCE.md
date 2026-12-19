@@ -22,7 +22,7 @@ The OnePlus URL did not resolve during validation. The ZIP from SourceForge matc
 
 ### Licensing
 
-Original code, manifests and documentation by gimgiwer are available under [GPL-3.0-or-later](LICENSE). Earlier copies distributed under MIT retain those permissions. OnePlus, OPPO, realme and other third parties retain their rights in the firmware, apps and other assets.
+Original code, manifests and documentation by gimgiwer are available under [GPL-3.0-or-later](LICENSE). Alternative or commercial licensing terms are available upon request for portions owned by the project author. Please contact [gimgiwer](https://github.com/gimgiwer). Earlier copies distributed under MIT retain those permissions. OnePlus, OPPO, realme and other third parties retain their rights in the firmware, apps and other assets.
 
 ## Русский
 
@@ -39,7 +39,7 @@ Original code, manifests and documentation by gimgiwer are available under [GPL-
 
 ### Лицензия
 
-Авторский код, манифесты и документация gimgiwer доступны по [GPL-3.0-or-later](LICENSE). Ранее распространённые копии сохраняют права по MIT. Права на компоненты прошивки, приложения и другие сторонние материалы остаются у OnePlus, OPPO, realme и других правообладателей.
+Авторский код, манифесты и документация gimgiwer доступны по [GPL-3.0-or-later](LICENSE). Для частей, принадлежащих автору проекта, по запросу доступны альтернативные или коммерческие условия лицензирования — свяжитесь с [gimgiwer](https://github.com/gimgiwer). Ранее распространённые копии сохраняют права по MIT. Права на компоненты прошивки, приложения и другие сторонние материалы остаются у OnePlus, OPPO, realme и других правообладателей.
 
 ## Tools / Инструменты
 

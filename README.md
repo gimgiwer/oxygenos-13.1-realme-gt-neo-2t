@@ -43,6 +43,10 @@ On a computer with Python 3.11+ and ADB, connect one phone and authorize USB deb
 
 The [build guide](BUILD.md) covers GitHub Actions, local reproduction and rollback. The build uses two [factory firmware sources](PROVENANCE.md), tracked changes and a [binary input set](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/port-inputs). It does not download earlier releases.
 
+### License
+
+Original code, build scripts, manifests, and documentation by the project author are licensed under the GNU General Public License v3.0 or later ([LICENSE](LICENSE)). Alternative or commercial licensing terms are available upon request for portions owned by the project author. Please contact [gimgiwer](https://github.com/gimgiwer). Earlier copies distributed under MIT retain those permissions; OnePlus, OPPO, realme, and other third parties retain their rights in the firmware, apps, and assets (see [PROVENANCE.md](PROVENANCE.md)).
+
 ## Русский
 
 **[Скачать Beta 1](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/v2026.12.14-beta.1)** · [Проверка и установка](BUILD.md#скачивание-и-проверка-образа) · [Заводские прошивки](PROVENANCE.md) · [Сборка из OTA](BUILD.md#русский)
@@ -83,6 +87,10 @@ OxygenOS 13.1 для Realme GT Neo 2T (RMX3357), перенесённая с One
 ### Сборка и исходники
 
 В [инструкции](BUILD.md#русский) описаны GitHub Actions, локальная сборка и откат. Сборщик использует [две заводские прошивки](PROVENANCE.md), изменения из Git и [бинарные файлы порта](https://github.com/gimgiwer/oxygenos-13.1-realme-gt-neo-2t/releases/tag/port-inputs). Скачивать предыдущие выпуски не нужно.
+
+### Лицензия
+
+Оригинальный код, сборочные скрипты, манифесты и документация автора проекта распространяются под лицензией GNU General Public License v3.0 или более поздней версии ([LICENSE](LICENSE)). Для частей, принадлежащих автору проекта, по запросу доступны альтернативные или коммерческие условия лицензирования — свяжитесь с [gimgiwer](https://github.com/gimgiwer). Ранее распространённые копии сохраняют права по MIT; права на компоненты прошивки, приложения и сторонние материалы остаются у OnePlus, OPPO, realme и других правообладателей (см. [PROVENANCE.md](PROVENANCE.md)).
 
 ## Repository map / Структура репозитория
 
